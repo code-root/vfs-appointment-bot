@@ -1,0 +1,1836 @@
+[2025-12-10 07:25:18,229] INFO [run_vfs_bot.py:294] المحاولة رقم 1
+[2025-12-10 07:25:18,232] INFO [vfs_bot.py:148] Starting VFS Bot for AE-PT
+[2025-12-10 07:25:19,194] INFO [vfs_bot.py:853] Deleting old profile 5697333a-4d43-4866-bb10-0be64159bb52 before creating new one...
+[2025-12-10 07:25:19,199] INFO [vfs_bot.py:945] Successfully deleted profile 5697333a-4d43-4866-bb10-0be64159bb52
+[2025-12-10 07:25:21,200] INFO [vfs_bot.py:861] Creating new Firefox profile in GPM...
+[2025-12-10 07:25:21,201] INFO [vfs_bot.py:963] Creating new Firefox profile with name: VFS_Bot_20251210_072521
+[2025-12-10 07:25:21,296] INFO [vfs_bot.py:981] Could not get available versions, using GPM random version selection
+[2025-12-10 07:25:21,297] INFO [vfs_bot.py:1013] Creating Firefox profile with GPM random version selection
+[2025-12-10 07:25:21,297] INFO [vfs_bot.py:1016] Attempting to create Firefox profile with random version selection...
+[2025-12-10 07:25:22,517] INFO [vfs_bot.py:1037] ✅ Successfully created and saved Firefox profile 'VFS_Bot_20251210_072521' (ID: f25c9d7e-0b89-4fd2-a5b4-38e0864f03be) with random version (selected by GPM)
+[2025-12-10 07:25:25,541] INFO [vfs_bot.py:1045] ✅ Profile f25c9d7e-0b89-4fd2-a5b4-38e0864f03be verified in GPM
+[2025-12-10 07:25:25,558] INFO [vfs_bot.py:870] Firefox profile verified successfully: f25c9d7e-0b89-4fd2-a5b4-38e0864f03be
+[2025-12-10 07:25:25,558] INFO [vfs_bot.py:551] Starting profile f25c9d7e-0b89-4fd2-a5b4-38e0864f03be via GPM API...
+[2025-12-10 07:25:27,646] ERROR [run_vfs_bot.py:330] حدث خطأ غير متوقع: Failed to connect to GPM: GPM API error: Can not connect to proxy
+Traceback (most recent call last):
+  File "C:\Users\Administrator\Desktop\vfs-appointment-bot-main-master\vfs_appointment_bot\vfs_bot\vfs_bot.py", line 567, in _connect_via_gpm_selenium
+    raise GpmClientError(f"GPM API error: {error_message}")
+utils.gpm_client.GpmClientError: GPM API error: Can not connect to proxy
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\Administrator\Desktop\vfs-appointment-bot-main-master\vfs_appointment_bot\run_vfs_bot.py", line 303, in main
+    appointment_found = vfs_bot.run(args)
+  File "C:\Users\Administrator\Desktop\vfs-appointment-bot-main-master\vfs_appointment_bot\vfs_bot\vfs_bot.py", line 189, in run
+    ) = self._connect_via_gpm_selenium(playwright_runner, gpm_section)
+        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Administrator\Desktop\vfs-appointment-bot-main-master\vfs_appointment_bot\vfs_bot\vfs_bot.py", line 678, in _connect_via_gpm_selenium
+    raise GpmClientError(f"Failed to connect to GPM: {e}") from e
+utils.gpm_client.GpmClientError: Failed to connect to GPM: GPM API error: Can not connect to proxy
+[2025-12-10 07:26:26,561] INFO [run_vfs_bot.py:294] المحاولة رقم 1
+[2025-12-10 07:26:26,566] INFO [vfs_bot.py:148] Starting VFS Bot for AE-PT
+[2025-12-10 07:26:27,216] INFO [vfs_bot.py:853] Deleting old profile f25c9d7e-0b89-4fd2-a5b4-38e0864f03be before creating new one...
+[2025-12-10 07:26:27,229] INFO [vfs_bot.py:945] Successfully deleted profile f25c9d7e-0b89-4fd2-a5b4-38e0864f03be
+[2025-12-10 07:26:29,230] INFO [vfs_bot.py:861] Creating new Firefox profile in GPM...
+[2025-12-10 07:26:29,231] INFO [vfs_bot.py:963] Creating new Firefox profile with name: VFS_Bot_20251210_072629
+[2025-12-10 07:26:29,297] INFO [vfs_bot.py:981] Could not get available versions, using GPM random version selection
+[2025-12-10 07:26:29,298] INFO [vfs_bot.py:1013] Creating Firefox profile with GPM random version selection
+[2025-12-10 07:26:29,298] INFO [vfs_bot.py:1016] Attempting to create Firefox profile with random version selection...
+[2025-12-10 07:26:30,498] INFO [vfs_bot.py:1037] ✅ Successfully created and saved Firefox profile 'VFS_Bot_20251210_072629' (ID: fd533a3d-a0e6-4ed6-90a7-55ff163ddfbf) with random version (selected by GPM)
+[2025-12-10 07:26:33,510] INFO [vfs_bot.py:1045] ✅ Profile fd533a3d-a0e6-4ed6-90a7-55ff163ddfbf verified in GPM
+[2025-12-10 07:26:33,528] INFO [vfs_bot.py:870] Firefox profile verified successfully: fd533a3d-a0e6-4ed6-90a7-55ff163ddfbf
+[2025-12-10 07:26:33,528] INFO [vfs_bot.py:551] Starting profile fd533a3d-a0e6-4ed6-90a7-55ff163ddfbf via GPM API...
+[2025-12-10 07:26:35,621] ERROR [run_vfs_bot.py:330] حدث خطأ غير متوقع: Failed to connect to GPM: GPM API error: Can not connect to proxy
+Traceback (most recent call last):
+  File "C:\Users\Administrator\Desktop\vfs-appointment-bot-main-master\vfs_appointment_bot\vfs_bot\vfs_bot.py", line 567, in _connect_via_gpm_selenium
+    raise GpmClientError(f"GPM API error: {error_message}")
+utils.gpm_client.GpmClientError: GPM API error: Can not connect to proxy
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\Administrator\Desktop\vfs-appointment-bot-main-master\vfs_appointment_bot\run_vfs_bot.py", line 303, in main
+    appointment_found = vfs_bot.run(args)
+  File "C:\Users\Administrator\Desktop\vfs-appointment-bot-main-master\vfs_appointment_bot\vfs_bot\vfs_bot.py", line 189, in run
+    ) = self._connect_via_gpm_selenium(playwright_runner, gpm_section)
+        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Administrator\Desktop\vfs-appointment-bot-main-master\vfs_appointment_bot\vfs_bot\vfs_bot.py", line 678, in _connect_via_gpm_selenium
+    raise GpmClientError(f"Failed to connect to GPM: {e}") from e
+utils.gpm_client.GpmClientError: Failed to connect to GPM: GPM API error: Can not connect to proxy
+[2025-12-10 07:27:50,740] INFO [run_vfs_bot.py:294] المحاولة رقم 1
+[2025-12-10 07:27:50,747] INFO [vfs_bot.py:148] Starting VFS Bot for AE-PT
+[2025-12-10 07:27:51,425] INFO [vfs_bot.py:853] Deleting old profile fd533a3d-a0e6-4ed6-90a7-55ff163ddfbf before creating new one...
+[2025-12-10 07:27:51,429] INFO [vfs_bot.py:945] Successfully deleted profile fd533a3d-a0e6-4ed6-90a7-55ff163ddfbf
+[2025-12-10 07:27:53,431] INFO [vfs_bot.py:861] Creating new Firefox profile in GPM...
+[2025-12-10 07:27:53,432] INFO [vfs_bot.py:963] Creating new Firefox profile with name: VFS_Bot_20251210_072753
+[2025-12-10 07:27:53,531] INFO [vfs_bot.py:981] Could not get available versions, using GPM random version selection
+[2025-12-10 07:27:53,532] INFO [vfs_bot.py:1013] Creating Firefox profile with GPM random version selection
+[2025-12-10 07:27:53,534] INFO [vfs_bot.py:1016] Attempting to create Firefox profile with random version selection...
+[2025-12-10 07:27:54,404] INFO [vfs_bot.py:1037] ✅ Successfully created and saved Firefox profile 'VFS_Bot_20251210_072753' (ID: 0715a824-9678-4d37-bee6-221b748fad33) with random version (selected by GPM)
+[2025-12-10 07:27:57,409] INFO [vfs_bot.py:1045] ✅ Profile 0715a824-9678-4d37-bee6-221b748fad33 verified in GPM
+[2025-12-10 07:27:57,413] INFO [vfs_bot.py:870] Firefox profile verified successfully: 0715a824-9678-4d37-bee6-221b748fad33
+[2025-12-10 07:27:57,413] INFO [vfs_bot.py:551] Starting profile 0715a824-9678-4d37-bee6-221b748fad33 via GPM API...
+[2025-12-10 07:27:59,483] ERROR [run_vfs_bot.py:330] حدث خطأ غير متوقع: Failed to connect to GPM: GPM API error: Can not connect to proxy
+Traceback (most recent call last):
+  File "C:\Users\Administrator\Desktop\vfs-appointment-bot-main-master\vfs_appointment_bot\vfs_bot\vfs_bot.py", line 567, in _connect_via_gpm_selenium
+    raise GpmClientError(f"GPM API error: {error_message}")
+utils.gpm_client.GpmClientError: GPM API error: Can not connect to proxy
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\Administrator\Desktop\vfs-appointment-bot-main-master\vfs_appointment_bot\run_vfs_bot.py", line 303, in main
+    appointment_found = vfs_bot.run(args)
+  File "C:\Users\Administrator\Desktop\vfs-appointment-bot-main-master\vfs_appointment_bot\vfs_bot\vfs_bot.py", line 189, in run
+    ) = self._connect_via_gpm_selenium(playwright_runner, gpm_section)
+        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Administrator\Desktop\vfs-appointment-bot-main-master\vfs_appointment_bot\vfs_bot\vfs_bot.py", line 678, in _connect_via_gpm_selenium
+    raise GpmClientError(f"Failed to connect to GPM: {e}") from e
+utils.gpm_client.GpmClientError: Failed to connect to GPM: GPM API error: Can not connect to proxy
+[2025-12-10 07:31:24,266] INFO [run_vfs_bot.py:294] المحاولة رقم 1
+[2025-12-10 07:31:24,268] INFO [vfs_bot.py:148] Starting VFS Bot for AE-PT
+[2025-12-10 07:31:32,289] INFO [vfs_bot.py:882] Deleting old profile 0715a824-9678-4d37-bee6-221b748fad33 before creating new one...
+[2025-12-10 07:31:32,293] INFO [vfs_bot.py:1033] Successfully deleted profile 0715a824-9678-4d37-bee6-221b748fad33
+[2025-12-10 07:31:34,296] INFO [vfs_bot.py:890] Creating new Firefox profile in GPM...
+[2025-12-10 07:31:34,298] INFO [vfs_bot.py:1051] Creating new Firefox profile with name: VFS_Bot_20251210_073134
+[2025-12-10 07:31:34,393] INFO [vfs_bot.py:1069] Could not get available versions, using GPM random version selection
+[2025-12-10 07:31:34,398] INFO [vfs_bot.py:1101] Creating Firefox profile with GPM random version selection
+[2025-12-10 07:31:34,400] INFO [vfs_bot.py:1104] Attempting to create Firefox profile with random version selection...
+[2025-12-10 07:31:35,058] INFO [vfs_bot.py:1135] ✅ Successfully created and saved Firefox profile 'VFS_Bot_20251210_073134' (ID: a1691f45-a121-4a27-9e36-fe75aac4d0a8) with random version (selected by GPM) with proxy: HttpProxy | p.webshare.io:80...
+[2025-12-10 07:31:37,064] INFO [vfs_bot.py:1143] ✅ Profile a1691f45-a121-4a27-9e36-fe75aac4d0a8 verified in GPM
+[2025-12-10 07:31:37,068] INFO [vfs_bot.py:899] Firefox profile verified successfully: a1691f45-a121-4a27-9e36-fe75aac4d0a8
+[2025-12-10 07:31:37,068] INFO [vfs_bot.py:557] Starting profile a1691f45-a121-4a27-9e36-fe75aac4d0a8 via GPM API...
+[2025-12-10 07:31:40,133] WARNING [vfs_bot.py:575] ⚠️ Proxy error detected: Can not connect to proxy
+[2025-12-10 07:31:40,135] INFO [vfs_bot.py:576] Attempting to update profile without proxy and retry...
+[2025-12-10 07:31:40,144] INFO [vfs_bot.py:1005] ✅ Successfully updated profile a1691f45-a121-4a27-9e36-fe75aac4d0a8 proxy
+[2025-12-10 07:31:42,145] INFO [vfs_bot.py:557] Starting profile a1691f45-a121-4a27-9e36-fe75aac4d0a8 via GPM API...
+[2025-12-10 07:31:44,242] ERROR [run_vfs_bot.py:330] حدث خطأ غير متوقع: Failed to connect to GPM: GPM API error: Can not connect to proxy
+Traceback (most recent call last):
+  File "C:\Users\Administrator\Desktop\vfs-appointment-bot-main-master\vfs_appointment_bot\vfs_bot\vfs_bot.py", line 581, in _connect_via_gpm_selenium
+    raise GpmClientError(f"GPM API error: {error_message}")
+utils.gpm_client.GpmClientError: GPM API error: Can not connect to proxy
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\Administrator\Desktop\vfs-appointment-bot-main-master\vfs_appointment_bot\run_vfs_bot.py", line 303, in main
+    appointment_found = vfs_bot.run(args)
+  File "C:\Users\Administrator\Desktop\vfs-appointment-bot-main-master\vfs_appointment_bot\vfs_bot\vfs_bot.py", line 189, in run
+    ) = self._connect_via_gpm_selenium(playwright_runner, gpm_section)
+        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Administrator\Desktop\vfs-appointment-bot-main-master\vfs_appointment_bot\vfs_bot\vfs_bot.py", line 707, in _connect_via_gpm_selenium
+    raise GpmClientError(f"Failed to connect to GPM: {e}") from e
+utils.gpm_client.GpmClientError: Failed to connect to GPM: GPM API error: Can not connect to proxy
+[2025-12-10 07:32:21,471] INFO [run_vfs_bot.py:294] المحاولة رقم 1
+[2025-12-10 07:32:21,473] INFO [vfs_bot.py:148] Starting VFS Bot for AE-PT
+[2025-12-10 07:32:22,066] INFO [vfs_bot.py:882] Deleting old profile a1691f45-a121-4a27-9e36-fe75aac4d0a8 before creating new one...
+[2025-12-10 07:32:22,098] INFO [vfs_bot.py:1033] Successfully deleted profile a1691f45-a121-4a27-9e36-fe75aac4d0a8
+[2025-12-10 07:32:24,103] INFO [vfs_bot.py:890] Creating new Firefox profile in GPM...
+[2025-12-10 07:32:24,105] INFO [vfs_bot.py:1051] Creating new Firefox profile with name: VFS_Bot_20251210_073224
+[2025-12-10 07:32:24,182] INFO [vfs_bot.py:1069] Could not get available versions, using GPM random version selection
+[2025-12-10 07:32:24,185] INFO [vfs_bot.py:1101] Creating Firefox profile with GPM random version selection
+[2025-12-10 07:32:24,186] INFO [vfs_bot.py:1104] Attempting to create Firefox profile with random version selection...
+[2025-12-10 07:32:24,829] INFO [vfs_bot.py:1135] ✅ Successfully created and saved Firefox profile 'VFS_Bot_20251210_073224' (ID: 15b28cbd-782b-40c2-b908-78979859b13f) with random version (selected by GPM) with proxy: p.webshare.io:80...
+[2025-12-10 07:32:26,833] INFO [vfs_bot.py:1143] ✅ Profile 15b28cbd-782b-40c2-b908-78979859b13f verified in GPM
+[2025-12-10 07:32:26,838] INFO [vfs_bot.py:899] Firefox profile verified successfully: 15b28cbd-782b-40c2-b908-78979859b13f
+[2025-12-10 07:32:26,838] INFO [vfs_bot.py:557] Starting profile 15b28cbd-782b-40c2-b908-78979859b13f via GPM API...
+[2025-12-10 07:32:28,923] WARNING [vfs_bot.py:575] ⚠️ Proxy error detected: Can not connect to proxy
+[2025-12-10 07:32:28,924] INFO [vfs_bot.py:576] Attempting to update profile without proxy and retry...
+[2025-12-10 07:32:28,947] INFO [vfs_bot.py:1005] ✅ Successfully updated profile 15b28cbd-782b-40c2-b908-78979859b13f proxy
+[2025-12-10 07:32:30,953] INFO [vfs_bot.py:557] Starting profile 15b28cbd-782b-40c2-b908-78979859b13f via GPM API...
+[2025-12-10 07:32:34,072] ERROR [run_vfs_bot.py:330] حدث خطأ غير متوقع: Failed to connect to GPM: GPM API error: Can not connect to proxy
+Traceback (most recent call last):
+  File "C:\Users\Administrator\Desktop\vfs-appointment-bot-main-master\vfs_appointment_bot\vfs_bot\vfs_bot.py", line 581, in _connect_via_gpm_selenium
+    raise GpmClientError(f"GPM API error: {error_message}")
+utils.gpm_client.GpmClientError: GPM API error: Can not connect to proxy
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\Administrator\Desktop\vfs-appointment-bot-main-master\vfs_appointment_bot\run_vfs_bot.py", line 303, in main
+    appointment_found = vfs_bot.run(args)
+  File "C:\Users\Administrator\Desktop\vfs-appointment-bot-main-master\vfs_appointment_bot\vfs_bot\vfs_bot.py", line 189, in run
+    ) = self._connect_via_gpm_selenium(playwright_runner, gpm_section)
+        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Administrator\Desktop\vfs-appointment-bot-main-master\vfs_appointment_bot\vfs_bot\vfs_bot.py", line 707, in _connect_via_gpm_selenium
+    raise GpmClientError(f"Failed to connect to GPM: {e}") from e
+utils.gpm_client.GpmClientError: Failed to connect to GPM: GPM API error: Can not connect to proxy
+[2025-12-10 07:33:34,083] INFO [run_vfs_bot.py:294] المحاولة رقم 1
+[2025-12-10 07:33:34,086] INFO [vfs_bot.py:148] Starting VFS Bot for AE-PT
+[2025-12-10 07:33:34,845] INFO [vfs_bot.py:882] Deleting old profile 15b28cbd-782b-40c2-b908-78979859b13f before creating new one...
+[2025-12-10 07:33:34,848] INFO [vfs_bot.py:1033] Successfully deleted profile 15b28cbd-782b-40c2-b908-78979859b13f
+[2025-12-10 07:33:36,849] INFO [vfs_bot.py:890] Creating new Firefox profile in GPM...
+[2025-12-10 07:33:36,851] INFO [vfs_bot.py:1051] Creating new Firefox profile with name: VFS_Bot_20251210_073336
+[2025-12-10 07:33:36,921] INFO [vfs_bot.py:1069] Could not get available versions, using GPM random version selection
+[2025-12-10 07:33:36,928] INFO [vfs_bot.py:1101] Creating Firefox profile with GPM random version selection
+[2025-12-10 07:33:36,929] INFO [vfs_bot.py:1104] Attempting to create Firefox profile with random version selection...
+[2025-12-10 07:33:37,664] INFO [vfs_bot.py:1135] ✅ Successfully created and saved Firefox profile 'VFS_Bot_20251210_073336' (ID: 99559296-a66b-4e7c-9f61-eafd99b500f1) with random version (selected by GPM) with proxy: p.webshare.io:80:topqdsqw-AE-1...
+[2025-12-10 07:33:39,685] INFO [vfs_bot.py:1143] ✅ Profile 99559296-a66b-4e7c-9f61-eafd99b500f1 verified in GPM
+[2025-12-10 07:33:39,689] INFO [vfs_bot.py:899] Firefox profile verified successfully: 99559296-a66b-4e7c-9f61-eafd99b500f1
+[2025-12-10 07:33:39,690] INFO [vfs_bot.py:557] Starting profile 99559296-a66b-4e7c-9f61-eafd99b500f1 via GPM API...
+[2025-12-10 07:33:40,984] INFO [vfs_bot.py:611] ✅ Profile is using Chrome/Chromium
+[2025-12-10 07:33:40,985] INFO [vfs_bot.py:615] Extracted remote address: 127.0.0.1:56411, normalized to: http://127.0.0.1:56411
+[2025-12-10 07:33:40,986] INFO [vfs_bot.py:618] Waiting for browser to start...
+[2025-12-10 07:33:46,987] INFO [vfs_bot.py:633] ✅ Port 56411 is available and ready
+[2025-12-10 07:33:46,987] INFO [vfs_bot.py:640] Connecting to Chrome/Chromium via CDP: http://127.0.0.1:56411
+[2025-12-10 07:33:47,330] INFO [vfs_bot.py:653] Using existing browser context
+[2025-12-10 07:33:47,330] INFO [vfs_bot.py:665] Found 1 existing page(s) in context
+[2025-12-10 07:33:47,330] INFO [vfs_bot.py:669] ✅ Successfully connected to GPM profile 99559296-a66b-4e7c-9f61-eafd99b500f1 via API/Playwright (Chrome/Chromium)
+[2025-12-10 07:33:47,330] INFO [vfs_bot.py:206] Opening registration page after profile creation...
+[2025-12-10 07:33:47,442] INFO [vfs_bot.py:1702] Opening registration page: https://visa.vfsglobal.com/are/en/prt/register
+[2025-12-10 07:33:47,683] INFO [vfs_bot.py:1708] Waiting for page to fully load...
+[2025-12-10 07:33:53,185] INFO [vfs_bot.py:1716] ✅ Registration page opened successfully
+[2025-12-10 07:33:53,186] INFO [vfs_bot.py:212] Starting automatic registration and activation...
+[2025-12-10 07:33:53,186] INFO [vfs_bot.py:1664] Opening registration window 1/4
+[2025-12-10 07:33:53,295] INFO [vfs_bot.py:1414] Using saved account: kozxiukv@storage-te.com
+[2025-12-10 07:33:53,296] INFO [vfs_bot.py:1454] Navigating to registration page: https://visa.vfsglobal.com/are/en/prt/register
+[2025-12-10 07:33:53,467] INFO [vfs_bot.py:1458] Waiting for page to fully load...
+[2025-12-10 07:33:58,972] INFO [vfs_bot.py:1467] Filling registration form with email: kozxiukv@storage-te.com
+[2025-12-10 07:33:59,108] ERROR [vfs_bot.py:1486] Email input field not found
+[2025-12-10 07:33:59,108] WARNING [vfs_bot.py:1678] ⚠️ Window 1/4 registration/activation failed
+[2025-12-10 07:33:59,108] INFO [vfs_bot.py:1664] Opening registration window 2/4
+[2025-12-10 07:34:02,233] INFO [vfs_bot.py:1414] Using saved account: kozxiukv@storage-te.com
+[2025-12-10 07:34:02,233] INFO [vfs_bot.py:1454] Navigating to registration page: https://visa.vfsglobal.com/are/en/prt/register
+[2025-12-10 07:34:02,359] INFO [vfs_bot.py:1458] Waiting for page to fully load...
+[2025-12-10 07:34:07,873] INFO [vfs_bot.py:1467] Filling registration form with email: kozxiukv@storage-te.com
+[2025-12-10 07:34:08,011] ERROR [vfs_bot.py:1486] Email input field not found
+[2025-12-10 07:34:08,012] WARNING [vfs_bot.py:1678] ⚠️ Window 2/4 registration/activation failed
+[2025-12-10 07:34:08,013] INFO [vfs_bot.py:1664] Opening registration window 3/4
+[2025-12-10 07:34:11,139] INFO [vfs_bot.py:1414] Using saved account: kozxiukv@storage-te.com
+[2025-12-10 07:34:11,141] INFO [vfs_bot.py:1454] Navigating to registration page: https://visa.vfsglobal.com/are/en/prt/register
+[2025-12-10 07:34:11,302] INFO [vfs_bot.py:1458] Waiting for page to fully load...
+[2025-12-10 07:34:16,350] INFO [run_vfs_bot.py:326] تم إيقاف البوت بواسطة المستخدم
+[2025-12-10 07:34:16,501] ERROR [base_events.py:1875] Task exception was never retrieved
+future: <Task finished name='Task-31' coro=<Browser.close() done, defined at C:\Python314\Lib\site-packages\playwright\_impl\_browser.py:232> exception=KeyboardInterrupt()>
+Traceback (most recent call last):
+  File "C:\Users\Administrator\Desktop\vfs-appointment-bot-main-master\vfs_appointment_bot\vfs_bot\vfs_bot.py", line 256, in run
+    browser.close()
+    ~~~~~~~~~~~~~^^
+  File "C:\Python314\Lib\site-packages\playwright\sync_api\_generated.py", line 14335, in close
+    return mapping.from_maybe_impl(self._sync(self._impl_obj.close(reason=reason)))
+                                   ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\site-packages\playwright\_impl\_sync_base.py", line 113, in _sync
+    self._dispatcher_fiber.switch()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Python314\Lib\site-packages\playwright\sync_api\_context_manager.py", line 56, in greenlet_main
+    self._loop.run_until_complete(self._connection.run_as_sync())
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\asyncio\base_events.py", line 706, in run_until_complete
+    self.run_forever()
+    ~~~~~~~~~~~~~~~~^^
+  File "C:\Python314\Lib\asyncio\base_events.py", line 677, in run_forever
+    self._run_once()
+    ~~~~~~~~~~~~~~^^
+  File "C:\Python314\Lib\asyncio\base_events.py", line 2046, in _run_once
+    handle._run()
+    ~~~~~~~~~~~^^
+  File "C:\Python314\Lib\asyncio\events.py", line 94, in _run
+    self._context.run(self._callback, *self._args)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\site-packages\playwright\_impl\_browser.py", line 238, in close
+    await self._channel.send("close", None, {"reason": reason})
+  File "C:\Python314\Lib\site-packages\playwright\_impl\_connection.py", line 69, in send
+    return await self._connection.wrap_api_call(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<3 lines>...
+    )
+    ^
+  File "C:\Python314\Lib\site-packages\playwright\_impl\_connection.py", line 557, in wrap_api_call
+    return await cb()
+           ^^^^^^^^^^
+  File "C:\Python314\Lib\site-packages\playwright\_impl\_connection.py", line 120, in _inner_send
+    callback = self._connection._send_message_to_server(
+        self._object, method, _augment_params(params, timeout_calculator)
+    )
+  File "C:\Python314\Lib\site-packages\playwright\_impl\_connection.py", line 369, in _send_message_to_server
+    getattr(task, "__pw_stack_trace__", traceback.extract_stack(limit=10)),
+                                        ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "C:\Python314\Lib\traceback.py", line 262, in extract_stack
+    stack = StackSummary.extract(walk_stack(f), limit=limit)
+  File "C:\Python314\Lib\traceback.py", line 455, in extract
+    return klass._extract_from_extended_frame_gen(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        extended_frame_gen(), limit=limit, lookup_lines=lookup_lines,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        capture_locals=capture_locals)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\traceback.py", line 506, in _extract_from_extended_frame_gen
+    f.line
+  File "C:\Python314\Lib\traceback.py", line 375, in line
+    self._set_lines()
+    ~~~~~~~~~~~~~~~^^
+  File "C:\Python314\Lib\traceback.py", line 353, in _set_lines
+    line = linecache.getline(self.filename, lineno).rstrip()
+           ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\linecache.py", line 26, in getline
+    lines = getlines(filename, module_globals)
+  File "C:\Python314\Lib\linecache.py", line 42, in getlines
+    return updatecache(filename, module_globals)
+  File "C:\Python314\Lib\linecache.py", line 188, in updatecache
+    with tokenize.open(fullname) as fp:
+         ~~~~~~~~~~~~~^^^^^^^^^^
+  File "C:\Python314\Lib\tokenize.py", line 455, in open
+    buffer = _builtin_open(filename, 'rb')
+KeyboardInterrupt
+[2025-12-10 07:34:59,221] INFO [run_vfs_bot.py:294] المحاولة رقم 1
+[2025-12-10 07:34:59,225] INFO [vfs_bot.py:148] Starting VFS Bot for AE-PT
+[2025-12-10 07:35:00,286] INFO [vfs_bot.py:913] Deleting old profile 99559296-a66b-4e7c-9f61-eafd99b500f1 before creating new one...
+[2025-12-10 07:35:00,296] INFO [vfs_bot.py:1064] Successfully deleted profile 99559296-a66b-4e7c-9f61-eafd99b500f1
+[2025-12-10 07:35:02,299] INFO [vfs_bot.py:921] Creating new Firefox profile in GPM...
+[2025-12-10 07:35:02,300] INFO [vfs_bot.py:1082] Creating new Firefox profile with name: VFS_Bot_20251210_073502
+[2025-12-10 07:35:02,346] INFO [vfs_bot.py:1100] Could not get available versions, using GPM random version selection
+[2025-12-10 07:35:02,361] INFO [vfs_bot.py:1132] Creating Firefox profile with GPM random version selection
+[2025-12-10 07:35:02,361] INFO [vfs_bot.py:1135] Attempting to create Firefox profile with random version selection...
+[2025-12-10 07:35:03,164] INFO [vfs_bot.py:1166] ✅ Successfully created and saved Firefox profile 'VFS_Bot_20251210_073502' (ID: 0a03efa2-90d4-4d04-9be8-2209f3d120b3) with random version (selected by GPM) with proxy: p.webshare.io:80:topqdsqw-AE-1...
+[2025-12-10 07:35:05,171] INFO [vfs_bot.py:1174] ✅ Profile 0a03efa2-90d4-4d04-9be8-2209f3d120b3 verified in GPM
+[2025-12-10 07:35:05,175] INFO [vfs_bot.py:930] Firefox profile verified successfully: 0a03efa2-90d4-4d04-9be8-2209f3d120b3
+[2025-12-10 07:35:05,175] INFO [vfs_bot.py:560] Starting profile 0a03efa2-90d4-4d04-9be8-2209f3d120b3 via GPM API...
+[2025-12-10 07:35:05,991] INFO [vfs_bot.py:614] ✅ Profile is using Chrome/Chromium
+[2025-12-10 07:35:06,000] INFO [vfs_bot.py:618] Extracted remote address: 127.0.0.1:64089, normalized to: http://127.0.0.1:64089
+[2025-12-10 07:35:06,000] INFO [vfs_bot.py:621] Waiting for browser to start...
+[2025-12-10 07:35:12,001] INFO [vfs_bot.py:636] ✅ Port 64089 is available and ready
+[2025-12-10 07:35:12,012] INFO [vfs_bot.py:643] Connecting to Chrome/Chromium via CDP: http://127.0.0.1:64089
+[2025-12-10 07:35:12,460] INFO [vfs_bot.py:656] Using existing browser context
+[2025-12-10 07:35:12,482] WARNING [vfs_bot.py:705] Connection attempt 1/6 failed. Retrying after 2 seconds...
+[2025-12-10 07:35:14,520] INFO [vfs_bot.py:656] Using existing browser context
+[2025-12-10 07:35:14,520] WARNING [vfs_bot.py:705] Connection attempt 2/6 failed. Retrying after 2 seconds...
+[2025-12-10 07:35:16,553] INFO [vfs_bot.py:656] Using existing browser context
+[2025-12-10 07:35:16,553] WARNING [vfs_bot.py:705] Connection attempt 3/6 failed. Retrying after 2 seconds...
+[2025-12-10 07:35:18,599] INFO [vfs_bot.py:656] Using existing browser context
+[2025-12-10 07:35:18,603] WARNING [vfs_bot.py:705] Connection attempt 4/6 failed. Retrying after 2 seconds...
+[2025-12-10 07:35:20,634] INFO [vfs_bot.py:656] Using existing browser context
+[2025-12-10 07:35:20,635] WARNING [vfs_bot.py:705] Connection attempt 5/6 failed. Retrying after 2 seconds...
+[2025-12-10 07:35:22,703] INFO [vfs_bot.py:656] Using existing browser context
+[2025-12-10 07:35:22,703] INFO [vfs_bot.py:560] Starting profile 0a03efa2-90d4-4d04-9be8-2209f3d120b3 via GPM API...
+[2025-12-10 07:35:22,717] INFO [vfs_bot.py:614] ✅ Profile is using Chrome/Chromium
+[2025-12-10 07:35:22,719] INFO [vfs_bot.py:618] Extracted remote address: 127.0.0.1:64089, normalized to: http://127.0.0.1:64089
+[2025-12-10 07:35:22,719] INFO [vfs_bot.py:621] Waiting for browser to start...
+[2025-12-10 07:35:28,721] INFO [vfs_bot.py:636] ✅ Port 64089 is available and ready
+[2025-12-10 07:35:28,721] INFO [vfs_bot.py:643] Connecting to Chrome/Chromium via CDP: http://127.0.0.1:64089
+[2025-12-10 07:35:28,792] INFO [vfs_bot.py:656] Using existing browser context
+[2025-12-10 07:35:28,792] WARNING [vfs_bot.py:705] Connection attempt 1/6 failed. Retrying after 2 seconds...
+[2025-12-10 07:35:30,831] INFO [vfs_bot.py:656] Using existing browser context
+[2025-12-10 07:35:30,832] WARNING [vfs_bot.py:705] Connection attempt 2/6 failed. Retrying after 2 seconds...
+[2025-12-10 07:35:32,885] INFO [vfs_bot.py:656] Using existing browser context
+[2025-12-10 07:35:32,885] WARNING [vfs_bot.py:705] Connection attempt 3/6 failed. Retrying after 2 seconds...
+[2025-12-10 07:35:34,912] INFO [vfs_bot.py:656] Using existing browser context
+[2025-12-10 07:35:34,913] WARNING [vfs_bot.py:705] Connection attempt 4/6 failed. Retrying after 2 seconds...
+[2025-12-10 07:35:36,956] INFO [vfs_bot.py:656] Using existing browser context
+[2025-12-10 07:35:36,956] WARNING [vfs_bot.py:705] Connection attempt 5/6 failed. Retrying after 2 seconds...
+[2025-12-10 07:35:39,011] INFO [vfs_bot.py:656] Using existing browser context
+[2025-12-10 07:35:39,029] ERROR [run_vfs_bot.py:330] حدث خطأ غير متوقع: Failed to connect to GPM: Failed to connect via CDP to http://127.0.0.1:64089 after 6 attempts: 'VfsBotPt' object has no attribute '_apply_enhanced_stealth_to_context'
+Traceback (most recent call last):
+  File "C:\Users\Administrator\Desktop\vfs-appointment-bot-main-master\vfs_appointment_bot\vfs_bot\vfs_bot.py", line 690, in _connect_via_gpm_selenium
+    }
+    
+AttributeError: 'VfsBotPt' object has no attribute '_apply_enhanced_stealth_to_context'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\Administrator\Desktop\vfs-appointment-bot-main-master\vfs_appointment_bot\vfs_bot\vfs_bot.py", line 717, in _connect_via_gpm_selenium
+    // إخفاء automation من __driver_unwrapped
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+utils.gpm_client.GpmClientError: Failed to connect via CDP to http://127.0.0.1:64089 after 6 attempts: 'VfsBotPt' object has no attribute '_apply_enhanced_stealth_to_context'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\Administrator\Desktop\vfs-appointment-bot-main-master\vfs_appointment_bot\run_vfs_bot.py", line 303, in main
+    appointment_found = vfs_bot.run(args)
+  File "C:\Users\Administrator\Desktop\vfs-appointment-bot-main-master\vfs_appointment_bot\vfs_bot\vfs_bot.py", line 189, in run
+    ) = self._connect_via_gpm_selenium(playwright_runner, gpm_section)
+        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Administrator\Desktop\vfs-appointment-bot-main-master\vfs_appointment_bot\vfs_bot\vfs_bot.py", line 738, in _connect_via_gpm_selenium
+    if (window.__driver_unwrapped) {
+utils.gpm_client.GpmClientError: Failed to connect to GPM: Failed to connect via CDP to http://127.0.0.1:64089 after 6 attempts: 'VfsBotPt' object has no attribute '_apply_enhanced_stealth_to_context'
+[2025-12-10 07:43:43,836] INFO [run_vfs_bot.py:294] المحاولة رقم 1
+[2025-12-10 07:43:43,841] INFO [vfs_bot.py:148] Starting VFS Bot for AE-PT
+[2025-12-10 07:43:44,454] INFO [vfs_bot.py:1079] Deleting old profile 0a03efa2-90d4-4d04-9be8-2209f3d120b3 before creating new one...
+[2025-12-10 07:43:44,457] INFO [vfs_bot.py:1230] Successfully deleted profile 0a03efa2-90d4-4d04-9be8-2209f3d120b3
+[2025-12-10 07:43:46,457] INFO [vfs_bot.py:1087] Creating new Firefox profile in GPM...
+[2025-12-10 07:43:46,458] INFO [vfs_bot.py:1248] Creating new Firefox profile with name: VFS_Bot_20251210_074346
+[2025-12-10 07:43:46,569] INFO [vfs_bot.py:1266] Could not get available versions, using GPM random version selection
+[2025-12-10 07:43:46,570] INFO [vfs_bot.py:1299] Creating Firefox profile with GPM random version selection
+[2025-12-10 07:43:46,570] INFO [vfs_bot.py:1302] Attempting to create Firefox profile with random version selection...
+[2025-12-10 07:43:47,470] INFO [vfs_bot.py:1333] ✅ Successfully created and saved Firefox profile 'VFS_Bot_20251210_074346' (ID: aedd7953-c54b-4ab9-b0d8-8cd66007ad18) with random version (selected by GPM) with proxy: p.webshare.io:80:topqdsqw-AE-1...
+[2025-12-10 07:43:49,484] INFO [vfs_bot.py:1341] ✅ Profile aedd7953-c54b-4ab9-b0d8-8cd66007ad18 verified in GPM
+[2025-12-10 07:43:49,488] INFO [vfs_bot.py:1096] Firefox profile verified successfully: aedd7953-c54b-4ab9-b0d8-8cd66007ad18
+[2025-12-10 07:43:49,489] INFO [vfs_bot.py:726] Starting profile aedd7953-c54b-4ab9-b0d8-8cd66007ad18 via GPM API...
+[2025-12-10 07:43:51,888] INFO [vfs_bot.py:780] ✅ Profile is using Chrome/Chromium
+[2025-12-10 07:43:51,893] INFO [vfs_bot.py:784] Extracted remote address: 127.0.0.1:65179, normalized to: http://127.0.0.1:65179
+[2025-12-10 07:43:51,894] INFO [vfs_bot.py:787] Waiting for browser to start...
+[2025-12-10 07:43:57,895] INFO [vfs_bot.py:802] ✅ Port 65179 is available and ready
+[2025-12-10 07:43:57,896] INFO [vfs_bot.py:809] Connecting to Chrome/Chromium via CDP: http://127.0.0.1:65179
+[2025-12-10 07:43:58,073] INFO [vfs_bot.py:822] Using existing browser context
+[2025-12-10 07:43:58,084] INFO [vfs_bot.py:862] Found 1 existing page(s) in context
+[2025-12-10 07:43:58,092] INFO [vfs_bot.py:866] ✅ Successfully connected to GPM profile aedd7953-c54b-4ab9-b0d8-8cd66007ad18 via API/Playwright (Chrome/Chromium)
+[2025-12-10 07:43:58,093] INFO [vfs_bot.py:206] Opening registration page after profile creation...
+[2025-12-10 07:43:58,198] INFO [vfs_bot.py:1900] Opening registration page: https://visa.vfsglobal.com/are/en/prt/register
+[2025-12-10 07:43:58,476] INFO [vfs_bot.py:1906] Waiting for page to fully load...
+[2025-12-10 07:44:03,979] INFO [vfs_bot.py:1914] ✅ Registration page opened successfully
+[2025-12-10 07:44:03,980] INFO [vfs_bot.py:212] Starting automatic registration and activation...
+[2025-12-10 07:44:03,980] INFO [vfs_bot.py:1862] Opening registration window 1/4
+[2025-12-10 07:44:04,270] INFO [vfs_bot.py:1612] Using saved account: kozxiukv@storage-te.com
+[2025-12-10 07:44:04,279] INFO [vfs_bot.py:1652] Navigating to registration page: https://visa.vfsglobal.com/are/en/prt/register
+[2025-12-10 07:44:04,472] INFO [vfs_bot.py:1656] Waiting for page to fully load...
+[2025-12-10 07:44:09,983] INFO [vfs_bot.py:1665] Filling registration form with email: kozxiukv@storage-te.com
+[2025-12-10 07:44:10,085] ERROR [vfs_bot.py:1684] Email input field not found
+[2025-12-10 07:44:10,085] WARNING [vfs_bot.py:1876] ⚠️ Window 1/4 registration/activation failed
+[2025-12-10 07:44:10,086] INFO [vfs_bot.py:1862] Opening registration window 2/4
+[2025-12-10 07:44:13,181] INFO [vfs_bot.py:1612] Using saved account: kozxiukv@storage-te.com
+[2025-12-10 07:44:13,182] INFO [vfs_bot.py:1652] Navigating to registration page: https://visa.vfsglobal.com/are/en/prt/register
+[2025-12-10 07:44:13,312] INFO [vfs_bot.py:1656] Waiting for page to fully load...
+[2025-12-10 07:44:13,455] INFO [run_vfs_bot.py:326] تم إيقاف البوت بواسطة المستخدم
+[2025-12-10 07:44:45,005] INFO [run_vfs_bot.py:294] المحاولة رقم 1
+[2025-12-10 07:44:45,009] INFO [vfs_bot.py:148] Starting VFS Bot for AE-PT
+[2025-12-10 07:44:45,572] INFO [vfs_bot.py:1079] Deleting old profile aedd7953-c54b-4ab9-b0d8-8cd66007ad18 before creating new one...
+[2025-12-10 07:44:45,575] INFO [vfs_bot.py:1230] Successfully deleted profile aedd7953-c54b-4ab9-b0d8-8cd66007ad18
+[2025-12-10 07:44:47,576] INFO [vfs_bot.py:1087] Creating new Firefox profile in GPM...
+[2025-12-10 07:44:47,578] INFO [vfs_bot.py:1248] Creating new Firefox profile with name: VFS_Bot_20251210_074447
+[2025-12-10 07:44:47,620] INFO [vfs_bot.py:1266] Could not get available versions, using GPM random version selection
+[2025-12-10 07:44:47,621] INFO [vfs_bot.py:1299] Creating Firefox profile with GPM random version selection
+[2025-12-10 07:44:47,621] INFO [vfs_bot.py:1302] Attempting to create Firefox profile with random version selection...
+[2025-12-10 07:44:47,648] INFO [vfs_bot.py:1333] ✅ Successfully created and saved Firefox profile 'VFS_Bot_20251210_074447' (ID: 2f2ce825-868a-4149-9145-bf95b23a47c6) with random version (selected by GPM) with proxy: p.webshare.io:80:topqdsqw-AE-1...
+[2025-12-10 07:44:49,656] INFO [vfs_bot.py:1341] ✅ Profile 2f2ce825-868a-4149-9145-bf95b23a47c6 verified in GPM
+[2025-12-10 07:44:49,662] INFO [vfs_bot.py:1096] Firefox profile verified successfully: 2f2ce825-868a-4149-9145-bf95b23a47c6
+[2025-12-10 07:44:49,662] INFO [vfs_bot.py:726] Starting profile 2f2ce825-868a-4149-9145-bf95b23a47c6 via GPM API...
+[2025-12-10 07:44:49,670] INFO [vfs_bot.py:726] Starting profile 2f2ce825-868a-4149-9145-bf95b23a47c6 via GPM API...
+[2025-12-10 07:44:49,696] ERROR [run_vfs_bot.py:330] حدث خطأ غير متوقع: Failed to connect to GPM: GPM API error: Please update browser [Firefox] [142]
+Traceback (most recent call last):
+  File "C:\Users\Administrator\Desktop\vfs-appointment-bot-main-master\vfs_appointment_bot\vfs_bot\vfs_bot.py", line 750, in _connect_via_gpm_selenium
+    raise GpmClientError(f"GPM API error: {error_message}")
+utils.gpm_client.GpmClientError: GPM API error: Please update browser [Firefox] [142]
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\Administrator\Desktop\vfs-appointment-bot-main-master\vfs_appointment_bot\run_vfs_bot.py", line 303, in main
+    appointment_found = vfs_bot.run(args)
+  File "C:\Users\Administrator\Desktop\vfs-appointment-bot-main-master\vfs_appointment_bot\vfs_bot\vfs_bot.py", line 189, in run
+    ) = self._connect_via_gpm_selenium(playwright_runner, gpm_section)
+        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Administrator\Desktop\vfs-appointment-bot-main-master\vfs_appointment_bot\vfs_bot\vfs_bot.py", line 904, in _connect_via_gpm_selenium
+    raise GpmClientError(f"Failed to connect to GPM: {e}") from e
+utils.gpm_client.GpmClientError: Failed to connect to GPM: GPM API error: Please update browser [Firefox] [142]
+[2025-12-10 07:44:56,236] INFO [run_vfs_bot.py:294] المحاولة رقم 1
+[2025-12-10 07:44:56,251] INFO [vfs_bot.py:148] Starting VFS Bot for AE-PT
+[2025-12-10 07:44:56,832] INFO [vfs_bot.py:1079] Deleting old profile 2f2ce825-868a-4149-9145-bf95b23a47c6 before creating new one...
+[2025-12-10 07:44:56,836] INFO [vfs_bot.py:1230] Successfully deleted profile 2f2ce825-868a-4149-9145-bf95b23a47c6
+[2025-12-10 07:44:58,837] INFO [vfs_bot.py:1087] Creating new Firefox profile in GPM...
+[2025-12-10 07:44:58,838] INFO [vfs_bot.py:1248] Creating new Firefox profile with name: VFS_Bot_20251210_074458
+[2025-12-10 07:44:58,910] INFO [vfs_bot.py:1266] Could not get available versions, using GPM random version selection
+[2025-12-10 07:44:58,911] INFO [vfs_bot.py:1299] Creating Firefox profile with GPM random version selection
+[2025-12-10 07:44:58,911] INFO [vfs_bot.py:1302] Attempting to create Firefox profile with random version selection...
+[2025-12-10 07:44:58,944] INFO [vfs_bot.py:1333] ✅ Successfully created and saved Firefox profile 'VFS_Bot_20251210_074458' (ID: 9661fb53-20d4-471b-ad0d-8b5311337c89) with random version (selected by GPM) with proxy: p.webshare.io:80:topqdsqw-AE-1...
+[2025-12-10 07:45:00,950] INFO [vfs_bot.py:1341] ✅ Profile 9661fb53-20d4-471b-ad0d-8b5311337c89 verified in GPM
+[2025-12-10 07:45:00,981] INFO [vfs_bot.py:1096] Firefox profile verified successfully: 9661fb53-20d4-471b-ad0d-8b5311337c89
+[2025-12-10 07:45:00,982] INFO [vfs_bot.py:726] Starting profile 9661fb53-20d4-471b-ad0d-8b5311337c89 via GPM API...
+[2025-12-10 07:45:00,987] INFO [vfs_bot.py:726] Starting profile 9661fb53-20d4-471b-ad0d-8b5311337c89 via GPM API...
+[2025-12-10 07:45:01,009] ERROR [run_vfs_bot.py:330] حدث خطأ غير متوقع: Failed to connect to GPM: GPM API error: Please update browser [Firefox] [142]
+Traceback (most recent call last):
+  File "C:\Users\Administrator\Desktop\vfs-appointment-bot-main-master\vfs_appointment_bot\vfs_bot\vfs_bot.py", line 750, in _connect_via_gpm_selenium
+    raise GpmClientError(f"GPM API error: {error_message}")
+utils.gpm_client.GpmClientError: GPM API error: Please update browser [Firefox] [142]
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\Administrator\Desktop\vfs-appointment-bot-main-master\vfs_appointment_bot\run_vfs_bot.py", line 303, in main
+    appointment_found = vfs_bot.run(args)
+  File "C:\Users\Administrator\Desktop\vfs-appointment-bot-main-master\vfs_appointment_bot\vfs_bot\vfs_bot.py", line 189, in run
+    ) = self._connect_via_gpm_selenium(playwright_runner, gpm_section)
+        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Administrator\Desktop\vfs-appointment-bot-main-master\vfs_appointment_bot\vfs_bot\vfs_bot.py", line 904, in _connect_via_gpm_selenium
+    raise GpmClientError(f"Failed to connect to GPM: {e}") from e
+utils.gpm_client.GpmClientError: Failed to connect to GPM: GPM API error: Please update browser [Firefox] [142]
+[2025-12-10 07:45:24,044] INFO [run_vfs_bot.py:294] المحاولة رقم 1
+[2025-12-10 07:45:24,046] INFO [vfs_bot.py:148] Starting VFS Bot for AE-PT
+[2025-12-10 07:45:24,711] INFO [vfs_bot.py:1079] Deleting old profile 9661fb53-20d4-471b-ad0d-8b5311337c89 before creating new one...
+[2025-12-10 07:45:24,730] INFO [vfs_bot.py:1230] Successfully deleted profile 9661fb53-20d4-471b-ad0d-8b5311337c89
+[2025-12-10 07:45:26,730] INFO [vfs_bot.py:1087] Creating new Firefox profile in GPM...
+[2025-12-10 07:45:26,732] INFO [vfs_bot.py:1248] Creating new Firefox profile with name: VFS_Bot_20251210_074526
+[2025-12-10 07:45:26,812] INFO [vfs_bot.py:1266] Could not get available versions, using GPM random version selection
+[2025-12-10 07:45:26,813] INFO [vfs_bot.py:1300] Creating Firefox profile with GPM random version selection
+[2025-12-10 07:45:26,813] INFO [vfs_bot.py:1303] Attempting to create Firefox profile with random version selection...
+[2025-12-10 07:45:26,832] INFO [vfs_bot.py:1334] ✅ Successfully created and saved Firefox profile 'VFS_Bot_20251210_074526' (ID: c3554284-0cbb-4b23-8524-bc4e848be966) with random version (selected by GPM) with proxy: p.webshare.io:80:topqdsqw-AE-1...
+[2025-12-10 07:45:28,842] INFO [vfs_bot.py:1342] ✅ Profile c3554284-0cbb-4b23-8524-bc4e848be966 verified in GPM
+[2025-12-10 07:45:28,872] INFO [vfs_bot.py:1096] Firefox profile verified successfully: c3554284-0cbb-4b23-8524-bc4e848be966
+[2025-12-10 07:45:28,894] INFO [vfs_bot.py:726] Starting profile c3554284-0cbb-4b23-8524-bc4e848be966 via GPM API...
+[2025-12-10 07:45:28,901] INFO [vfs_bot.py:726] Starting profile c3554284-0cbb-4b23-8524-bc4e848be966 via GPM API...
+[2025-12-10 07:45:28,947] ERROR [run_vfs_bot.py:330] حدث خطأ غير متوقع: Failed to connect to GPM: GPM API error: Please update browser [Firefox] [142]
+Traceback (most recent call last):
+  File "C:\Users\Administrator\Desktop\vfs-appointment-bot-main-master\vfs_appointment_bot\vfs_bot\vfs_bot.py", line 750, in _connect_via_gpm_selenium
+    raise GpmClientError(f"GPM API error: {error_message}")
+utils.gpm_client.GpmClientError: GPM API error: Please update browser [Firefox] [142]
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\Administrator\Desktop\vfs-appointment-bot-main-master\vfs_appointment_bot\run_vfs_bot.py", line 303, in main
+    appointment_found = vfs_bot.run(args)
+  File "C:\Users\Administrator\Desktop\vfs-appointment-bot-main-master\vfs_appointment_bot\vfs_bot\vfs_bot.py", line 189, in run
+    ) = self._connect_via_gpm_selenium(playwright_runner, gpm_section)
+        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Administrator\Desktop\vfs-appointment-bot-main-master\vfs_appointment_bot\vfs_bot\vfs_bot.py", line 904, in _connect_via_gpm_selenium
+    raise GpmClientError(f"Failed to connect to GPM: {e}") from e
+utils.gpm_client.GpmClientError: Failed to connect to GPM: GPM API error: Please update browser [Firefox] [142]
+[2025-12-10 07:46:18,429] INFO [run_vfs_bot.py:294] المحاولة رقم 1
+[2025-12-10 07:46:18,436] INFO [vfs_bot.py:148] Starting VFS Bot for AE-PT
+[2025-12-10 07:46:19,068] INFO [vfs_bot.py:1079] Deleting old profile c3554284-0cbb-4b23-8524-bc4e848be966 before creating new one...
+[2025-12-10 07:46:19,071] INFO [vfs_bot.py:1230] Successfully deleted profile c3554284-0cbb-4b23-8524-bc4e848be966
+[2025-12-10 07:46:21,072] INFO [vfs_bot.py:1087] Creating new Firefox profile in GPM...
+[2025-12-10 07:46:21,073] INFO [vfs_bot.py:1248] Creating new Firefox profile with name: VFS_Bot_20251210_074621
+[2025-12-10 07:46:21,145] INFO [vfs_bot.py:1266] Could not get available versions, using GPM random version selection
+[2025-12-10 07:46:21,146] INFO [vfs_bot.py:1301] Creating Firefox profile with GPM random version selection
+[2025-12-10 07:46:21,146] INFO [vfs_bot.py:1304] Attempting to create Firefox profile with random version selection...
+[2025-12-10 07:46:21,157] ERROR [vfs_bot.py:1360] Failed to create profile: Not found browser version
+[2025-12-10 07:46:21,175] ERROR [vfs_bot.py:1360] Failed to create profile: Not found browser version
+[2025-12-10 07:46:21,175] INFO [vfs_bot.py:1400] Attempting to create profile via Selenium as fallback...
+[2025-12-10 07:46:24,147] INFO [gpm_selenium_client.py:56] تم الاتصال بـ GPM على http://127.0.0.1:14517
+[2025-12-10 07:46:31,011] INFO [run_vfs_bot.py:326] تم إيقاف البوت بواسطة المستخدم
+[2025-12-10 07:46:47,329] INFO [run_vfs_bot.py:294] المحاولة رقم 1
+[2025-12-10 07:46:47,331] INFO [vfs_bot.py:148] Starting VFS Bot for AE-PT
+[2025-12-10 07:46:48,024] INFO [vfs_bot.py:1079] Deleting old profile c3554284-0cbb-4b23-8524-bc4e848be966 before creating new one...
+[2025-12-10 07:46:48,029] INFO [vfs_bot.py:1230] Successfully deleted profile c3554284-0cbb-4b23-8524-bc4e848be966
+[2025-12-10 07:46:50,032] INFO [vfs_bot.py:1087] Creating new Firefox profile in GPM...
+[2025-12-10 07:46:50,033] INFO [vfs_bot.py:1248] Creating new Firefox profile with name: VFS_Bot_20251210_074650
+[2025-12-10 07:46:50,099] INFO [vfs_bot.py:1266] Could not get available versions, using GPM random version selection
+[2025-12-10 07:46:50,101] INFO [vfs_bot.py:1301] Creating Firefox profile with GPM random version selection
+[2025-12-10 07:46:50,101] INFO [vfs_bot.py:1304] Attempting to create Firefox profile with random version selection...
+[2025-12-10 07:46:50,109] ERROR [vfs_bot.py:1360] Failed to create profile: Not found browser version
+[2025-12-10 07:46:50,130] ERROR [vfs_bot.py:1360] Failed to create profile: Not found browser version
+[2025-12-10 07:46:50,131] INFO [vfs_bot.py:1400] Attempting to create profile via Selenium as fallback...
+[2025-12-10 07:46:51,925] INFO [gpm_selenium_client.py:56] تم الاتصال بـ GPM على http://127.0.0.1:14517
+[2025-12-10 07:46:56,825] INFO [run_vfs_bot.py:326] تم إيقاف البوت بواسطة المستخدم
+[2025-12-10 07:47:30,526] INFO [run_vfs_bot.py:294] المحاولة رقم 1
+[2025-12-10 07:47:30,529] INFO [vfs_bot.py:148] Starting VFS Bot for AE-PT
+[2025-12-10 07:47:31,134] INFO [vfs_bot.py:1079] Deleting old profile c3554284-0cbb-4b23-8524-bc4e848be966 before creating new one...
+[2025-12-10 07:47:31,151] INFO [vfs_bot.py:1230] Successfully deleted profile c3554284-0cbb-4b23-8524-bc4e848be966
+[2025-12-10 07:47:33,152] INFO [vfs_bot.py:1087] Creating new Firefox profile in GPM...
+[2025-12-10 07:47:33,153] INFO [vfs_bot.py:1248] Creating new Firefox profile with name: VFS_Bot_20251210_074733
+[2025-12-10 07:47:33,231] INFO [vfs_bot.py:1266] Could not get available versions, using GPM random version selection
+[2025-12-10 07:47:33,232] INFO [vfs_bot.py:1301] Creating Firefox profile with GPM random version selection
+[2025-12-10 07:47:33,233] INFO [vfs_bot.py:1304] Attempting to create Firefox profile with random version selection...
+[2025-12-10 07:47:33,246] ERROR [vfs_bot.py:1360] Failed to create profile: Not found browser version
+[2025-12-10 07:47:33,265] ERROR [vfs_bot.py:1360] Failed to create profile: Not found browser version
+[2025-12-10 07:47:33,265] INFO [vfs_bot.py:1400] Attempting to create profile via Selenium as fallback...
+[2025-12-10 07:47:34,745] INFO [gpm_selenium_client.py:56] تم الاتصال بـ GPM على http://127.0.0.1:14517
+[2025-12-10 07:47:37,993] INFO [run_vfs_bot.py:326] تم إيقاف البوت بواسطة المستخدم
+[2025-12-10 07:47:50,508] INFO [run_vfs_bot.py:294] المحاولة رقم 1
+[2025-12-10 07:47:50,510] INFO [vfs_bot.py:148] Starting VFS Bot for AE-PT
+[2025-12-10 07:47:51,183] INFO [vfs_bot.py:1079] Deleting old profile c3554284-0cbb-4b23-8524-bc4e848be966 before creating new one...
+[2025-12-10 07:47:51,186] INFO [vfs_bot.py:1230] Successfully deleted profile c3554284-0cbb-4b23-8524-bc4e848be966
+[2025-12-10 07:47:53,187] INFO [vfs_bot.py:1087] Creating new Firefox profile in GPM...
+[2025-12-10 07:47:53,188] INFO [vfs_bot.py:1248] Creating new Firefox profile with name: VFS_Bot_20251210_074753
+[2025-12-10 07:47:53,298] INFO [vfs_bot.py:1266] Could not get available versions, using GPM random version selection
+[2025-12-10 07:47:53,300] INFO [vfs_bot.py:1301] Creating Firefox profile with GPM random version selection
+[2025-12-10 07:47:53,300] INFO [vfs_bot.py:1304] Attempting to create Firefox profile with random version selection...
+[2025-12-10 07:47:53,314] ERROR [vfs_bot.py:1360] Failed to create profile: Not found browser version
+[2025-12-10 07:47:53,326] ERROR [vfs_bot.py:1360] Failed to create profile: Not found browser version
+[2025-12-10 07:47:53,326] INFO [vfs_bot.py:1400] Attempting to create profile via Selenium as fallback...
+[2025-12-10 07:47:55,241] INFO [gpm_selenium_client.py:56] تم الاتصال بـ GPM على http://127.0.0.1:14517
+[2025-12-10 07:47:58,404] INFO [run_vfs_bot.py:326] تم إيقاف البوت بواسطة المستخدم
+[2025-12-10 07:48:05,066] INFO [run_vfs_bot.py:294] المحاولة رقم 1
+[2025-12-10 07:48:05,071] INFO [vfs_bot.py:148] Starting VFS Bot for AE-PT
+[2025-12-10 07:48:05,713] INFO [vfs_bot.py:1079] Deleting old profile c3554284-0cbb-4b23-8524-bc4e848be966 before creating new one...
+[2025-12-10 07:48:05,717] INFO [vfs_bot.py:1230] Successfully deleted profile c3554284-0cbb-4b23-8524-bc4e848be966
+[2025-12-10 07:48:07,718] INFO [vfs_bot.py:1087] Creating new Firefox profile in GPM...
+[2025-12-10 07:48:07,719] INFO [vfs_bot.py:1248] Creating new Firefox profile with name: VFS_Bot_20251210_074807
+[2025-12-10 07:48:07,787] INFO [vfs_bot.py:1266] Could not get available versions, using GPM random version selection
+[2025-12-10 07:48:07,788] INFO [vfs_bot.py:1301] Creating Firefox profile with GPM random version selection
+[2025-12-10 07:48:07,789] INFO [vfs_bot.py:1304] Attempting to create Firefox profile with random version selection...
+[2025-12-10 07:48:07,810] ERROR [vfs_bot.py:1360] Failed to create profile: Not found browser version
+[2025-12-10 07:48:07,821] ERROR [vfs_bot.py:1360] Failed to create profile: Not found browser version
+[2025-12-10 07:48:07,822] INFO [vfs_bot.py:1400] Attempting to create profile via Selenium as fallback...
+[2025-12-10 07:48:09,611] INFO [gpm_selenium_client.py:56] تم الاتصال بـ GPM على http://127.0.0.1:14517
+[2025-12-10 07:48:13,355] INFO [run_vfs_bot.py:326] تم إيقاف البوت بواسطة المستخدم
+[2025-12-10 07:50:14,177] INFO [run_vfs_bot.py:294] المحاولة رقم 1
+[2025-12-10 07:50:14,187] INFO [vfs_bot.py:148] Starting VFS Bot for AE-PT
+[2025-12-10 07:50:14,800] INFO [vfs_bot.py:1079] Deleting old profile c3554284-0cbb-4b23-8524-bc4e848be966 before creating new one...
+[2025-12-10 07:50:14,821] INFO [vfs_bot.py:1230] Successfully deleted profile c3554284-0cbb-4b23-8524-bc4e848be966
+[2025-12-10 07:50:16,822] INFO [vfs_bot.py:1087] Creating new Firefox profile in GPM...
+[2025-12-10 07:50:16,823] INFO [vfs_bot.py:1248] Creating new Firefox profile with name: VFS_Bot_20251210_075016
+[2025-12-10 07:50:16,918] INFO [vfs_bot.py:1266] Could not get available versions, using GPM random version selection
+[2025-12-10 07:50:16,919] INFO [vfs_bot.py:1301] Creating Firefox profile with GPM random version selection
+[2025-12-10 07:50:16,920] INFO [vfs_bot.py:1304] Attempting to create Firefox profile with random version selection...
+[2025-12-10 07:50:16,932] ERROR [vfs_bot.py:1360] Failed to create profile: Not found browser version
+[2025-12-10 07:50:16,944] ERROR [vfs_bot.py:1360] Failed to create profile: Not found browser version
+[2025-12-10 07:50:16,944] INFO [vfs_bot.py:1400] Attempting to create profile via Selenium as fallback...
+[2025-12-10 07:50:18,764] INFO [gpm_selenium_client.py:56] تم الاتصال بـ GPM على http://127.0.0.1:14517
+[2025-12-10 07:50:23,007] INFO [run_vfs_bot.py:326] تم إيقاف البوت بواسطة المستخدم
+[2025-12-10 07:50:35,207] INFO [run_vfs_bot.py:294] المحاولة رقم 1
+[2025-12-10 07:50:35,210] INFO [vfs_bot.py:148] Starting VFS Bot for AE-PT
+[2025-12-10 07:50:35,972] INFO [vfs_bot.py:1079] Deleting old profile c3554284-0cbb-4b23-8524-bc4e848be966 before creating new one...
+[2025-12-10 07:50:35,976] INFO [vfs_bot.py:1230] Successfully deleted profile c3554284-0cbb-4b23-8524-bc4e848be966
+[2025-12-10 07:50:37,977] INFO [vfs_bot.py:1087] Creating new Firefox profile in GPM...
+[2025-12-10 07:50:37,978] INFO [vfs_bot.py:1248] Creating new Firefox profile with name: VFS_Bot_20251210_075037
+[2025-12-10 07:50:38,036] INFO [vfs_bot.py:1266] Could not get available versions, using GPM random version selection
+[2025-12-10 07:50:38,037] INFO [vfs_bot.py:1301] Creating Firefox profile with GPM random version selection
+[2025-12-10 07:50:38,037] INFO [vfs_bot.py:1304] Attempting to create Firefox profile with random version selection...
+[2025-12-10 07:50:38,048] ERROR [vfs_bot.py:1360] Failed to create profile: Not found browser version
+[2025-12-10 07:50:38,076] ERROR [vfs_bot.py:1360] Failed to create profile: Not found browser version
+[2025-12-10 07:50:38,076] INFO [vfs_bot.py:1400] Attempting to create profile via Selenium as fallback...
+[2025-12-10 07:50:39,942] INFO [gpm_selenium_client.py:56] تم الاتصال بـ GPM على http://127.0.0.1:14517
+[2025-12-10 07:50:43,093] INFO [run_vfs_bot.py:326] تم إيقاف البوت بواسطة المستخدم
+[2025-12-10 07:51:03,008] INFO [run_vfs_bot.py:294] المحاولة رقم 1
+[2025-12-10 07:51:03,011] INFO [vfs_bot.py:148] Starting VFS Bot for AE-PT
+[2025-12-10 07:51:03,730] INFO [vfs_bot.py:1079] Deleting old profile c3554284-0cbb-4b23-8524-bc4e848be966 before creating new one...
+[2025-12-10 07:51:03,750] INFO [vfs_bot.py:1230] Successfully deleted profile c3554284-0cbb-4b23-8524-bc4e848be966
+[2025-12-10 07:51:05,751] INFO [vfs_bot.py:1087] Creating new Firefox profile in GPM...
+[2025-12-10 07:51:05,752] INFO [vfs_bot.py:1248] Creating new Firefox profile with name: VFS_Bot_20251210_075105
+[2025-12-10 07:51:05,833] INFO [vfs_bot.py:1266] Could not get available versions, using GPM random version selection
+[2025-12-10 07:51:05,834] INFO [vfs_bot.py:1301] Creating Firefox profile with GPM random version selection
+[2025-12-10 07:51:05,834] INFO [vfs_bot.py:1304] Attempting to create Firefox profile with random version selection...
+[2025-12-10 07:51:05,857] ERROR [vfs_bot.py:1360] Failed to create profile: Not found browser version
+[2025-12-10 07:51:05,869] ERROR [vfs_bot.py:1360] Failed to create profile: Not found browser version
+[2025-12-10 07:51:05,935] INFO [vfs_bot.py:1400] Attempting to create profile via Selenium as fallback...
+[2025-12-10 07:51:07,605] INFO [gpm_selenium_client.py:56] تم الاتصال بـ GPM على http://127.0.0.1:14517
+[2025-12-10 07:51:11,462] INFO [run_vfs_bot.py:326] تم إيقاف البوت بواسطة المستخدم
+[2025-12-10 07:52:31,060] INFO [run_vfs_bot.py:294] المحاولة رقم 1
+[2025-12-10 07:52:31,062] INFO [vfs_bot.py:148] Starting VFS Bot for AE-PT
+[2025-12-10 07:52:31,678] INFO [vfs_bot.py:1079] Deleting old profile c3554284-0cbb-4b23-8524-bc4e848be966 before creating new one...
+[2025-12-10 07:52:31,682] INFO [vfs_bot.py:1230] Successfully deleted profile c3554284-0cbb-4b23-8524-bc4e848be966
+[2025-12-10 07:52:33,683] INFO [vfs_bot.py:1087] Creating new Firefox profile in GPM...
+[2025-12-10 07:52:33,684] INFO [vfs_bot.py:1248] Creating new Firefox profile with name: VFS_Bot_20251210_075233
+[2025-12-10 07:52:33,750] INFO [vfs_bot.py:1266] Could not get available versions, using GPM random version selection
+[2025-12-10 07:52:33,751] INFO [vfs_bot.py:1301] Creating Firefox profile with GPM random version selection
+[2025-12-10 07:52:33,751] INFO [vfs_bot.py:1304] Attempting to create Firefox profile with random version selection...
+[2025-12-10 07:52:33,761] ERROR [vfs_bot.py:1360] Failed to create profile: Not found browser version
+[2025-12-10 07:52:33,805] ERROR [vfs_bot.py:1360] Failed to create profile: Not found browser version
+[2025-12-10 07:52:33,808] INFO [vfs_bot.py:1400] Attempting to create profile via Selenium as fallback...
+[2025-12-10 07:52:35,847] INFO [gpm_selenium_client.py:56] تم الاتصال بـ GPM على http://127.0.0.1:14517
+[2025-12-10 07:52:38,745] INFO [run_vfs_bot.py:326] تم إيقاف البوت بواسطة المستخدم
+[2025-12-10 07:53:40,276] INFO [run_vfs_bot.py:294] المحاولة رقم 1
+[2025-12-10 07:53:40,281] INFO [vfs_bot.py:148] Starting VFS Bot for AE-PT
+[2025-12-10 07:53:40,949] INFO [vfs_bot.py:1079] Deleting old profile c3554284-0cbb-4b23-8524-bc4e848be966 before creating new one...
+[2025-12-10 07:53:40,953] INFO [vfs_bot.py:1230] Successfully deleted profile c3554284-0cbb-4b23-8524-bc4e848be966
+[2025-12-10 07:53:42,954] INFO [vfs_bot.py:1087] Creating new Firefox profile in GPM...
+[2025-12-10 07:53:42,955] INFO [vfs_bot.py:1248] Creating new Firefox profile with name: VFS_Bot_20251210_075342
+[2025-12-10 07:53:43,020] INFO [vfs_bot.py:1266] Could not get available versions, using GPM random version selection
+[2025-12-10 07:53:43,021] INFO [vfs_bot.py:1301] Creating Firefox profile with GPM random version selection
+[2025-12-10 07:53:43,022] INFO [vfs_bot.py:1304] Attempting to create Firefox profile with random version selection...
+[2025-12-10 07:53:43,567] INFO [vfs_bot.py:1335] ✅ Successfully created and saved Firefox profile 'VFS_Bot_20251210_075342' (ID: fc573cc2-36d6-47ed-99d2-6cc08f759350) with random version (selected by GPM) with proxy: p.webshare.io:80:topqdsqw-AE-1...
+[2025-12-10 07:53:45,589] INFO [vfs_bot.py:1343] ✅ Profile fc573cc2-36d6-47ed-99d2-6cc08f759350 verified in GPM
+[2025-12-10 07:53:45,592] INFO [vfs_bot.py:1096] Firefox profile verified successfully: fc573cc2-36d6-47ed-99d2-6cc08f759350
+[2025-12-10 07:53:45,593] INFO [vfs_bot.py:726] Starting profile fc573cc2-36d6-47ed-99d2-6cc08f759350 via GPM API...
+[2025-12-10 07:53:46,315] INFO [vfs_bot.py:780] ✅ Profile is using Chrome/Chromium
+[2025-12-10 07:53:46,318] INFO [vfs_bot.py:784] Extracted remote address: 127.0.0.1:49227, normalized to: http://127.0.0.1:49227
+[2025-12-10 07:53:46,320] INFO [vfs_bot.py:787] Waiting for browser to start...
+[2025-12-10 07:53:52,321] INFO [vfs_bot.py:802] ✅ Port 49227 is available and ready
+[2025-12-10 07:53:52,321] INFO [vfs_bot.py:809] Connecting to Chrome/Chromium via CDP: http://127.0.0.1:49227
+[2025-12-10 07:53:52,452] INFO [vfs_bot.py:822] Using existing browser context
+[2025-12-10 07:53:52,468] INFO [vfs_bot.py:862] Found 1 existing page(s) in context
+[2025-12-10 07:53:52,468] INFO [vfs_bot.py:866] ✅ Successfully connected to GPM profile fc573cc2-36d6-47ed-99d2-6cc08f759350 via API/Playwright (Chrome/Chromium)
+[2025-12-10 07:53:52,468] INFO [vfs_bot.py:206] Opening registration page after profile creation...
+[2025-12-10 07:53:52,612] INFO [vfs_bot.py:1902] Opening registration page: https://visa.vfsglobal.com/are/en/prt/register
+[2025-12-10 07:53:52,894] INFO [vfs_bot.py:1908] Waiting for page to fully load...
+[2025-12-10 07:53:58,394] INFO [vfs_bot.py:1916] ✅ Registration page opened successfully
+[2025-12-10 07:53:58,401] INFO [vfs_bot.py:212] Starting automatic registration and activation...
+[2025-12-10 07:53:58,402] INFO [vfs_bot.py:1864] Opening registration window 1/4
+[2025-12-10 07:53:58,497] INFO [vfs_bot.py:1614] Using saved account: kozxiukv@storage-te.com
+[2025-12-10 07:53:58,498] INFO [vfs_bot.py:1654] Navigating to registration page: https://visa.vfsglobal.com/are/en/prt/register
+[2025-12-10 07:53:58,737] INFO [vfs_bot.py:1658] Waiting for page to fully load...
+[2025-12-10 07:54:03,707] INFO [vfs_bot.py:271] Stopped profile fc573cc2-36d6-47ed-99d2-6cc08f759350
+[2025-12-10 07:54:03,723] INFO [run_vfs_bot.py:326] تم إيقاف البوت بواسطة المستخدم
+[2025-12-10 07:54:09,330] INFO [run_vfs_bot.py:294] المحاولة رقم 1
+[2025-12-10 07:54:09,347] INFO [vfs_bot.py:148] Starting VFS Bot for AE-PT
+[2025-12-10 07:54:10,076] INFO [vfs_bot.py:1079] Deleting old profile fc573cc2-36d6-47ed-99d2-6cc08f759350 before creating new one...
+[2025-12-10 07:54:10,080] INFO [vfs_bot.py:1230] Successfully deleted profile fc573cc2-36d6-47ed-99d2-6cc08f759350
+[2025-12-10 07:54:12,081] INFO [vfs_bot.py:1087] Creating new Firefox profile in GPM...
+[2025-12-10 07:54:12,082] INFO [vfs_bot.py:1248] Creating new Firefox profile with name: VFS_Bot_20251210_075412
+[2025-12-10 07:54:12,138] INFO [vfs_bot.py:1266] Could not get available versions, using GPM random version selection
+[2025-12-10 07:54:12,143] INFO [vfs_bot.py:1301] Creating Firefox profile with GPM random version selection
+[2025-12-10 07:54:12,149] INFO [vfs_bot.py:1304] Attempting to create Firefox profile with random version selection...
+[2025-12-10 07:54:12,960] INFO [vfs_bot.py:1335] ✅ Successfully created and saved Firefox profile 'VFS_Bot_20251210_075412' (ID: fc9e9262-6b9d-489e-80d6-94df49ab32d0) with random version (selected by GPM) with proxy: p.webshare.io:80:topqdsqw-AE-1...
+[2025-12-10 07:54:14,976] INFO [vfs_bot.py:1343] ✅ Profile fc9e9262-6b9d-489e-80d6-94df49ab32d0 verified in GPM
+[2025-12-10 07:54:14,982] INFO [vfs_bot.py:1096] Firefox profile verified successfully: fc9e9262-6b9d-489e-80d6-94df49ab32d0
+[2025-12-10 07:54:14,982] INFO [vfs_bot.py:726] Starting profile fc9e9262-6b9d-489e-80d6-94df49ab32d0 via GPM API...
+[2025-12-10 07:54:16,170] INFO [vfs_bot.py:780] ✅ Profile is using Chrome/Chromium
+[2025-12-10 07:54:16,173] INFO [vfs_bot.py:784] Extracted remote address: 127.0.0.1:56472, normalized to: http://127.0.0.1:56472
+[2025-12-10 07:54:16,173] INFO [vfs_bot.py:787] Waiting for browser to start...
+[2025-12-10 07:54:22,174] INFO [vfs_bot.py:802] ✅ Port 56472 is available and ready
+[2025-12-10 07:54:22,175] INFO [vfs_bot.py:809] Connecting to Chrome/Chromium via CDP: http://127.0.0.1:56472
+[2025-12-10 07:54:22,272] INFO [vfs_bot.py:822] Using existing browser context
+[2025-12-10 07:54:22,321] INFO [vfs_bot.py:862] Found 1 existing page(s) in context
+[2025-12-10 07:54:22,321] INFO [vfs_bot.py:866] ✅ Successfully connected to GPM profile fc9e9262-6b9d-489e-80d6-94df49ab32d0 via API/Playwright (Chrome/Chromium)
+[2025-12-10 07:54:22,321] INFO [vfs_bot.py:206] Opening registration page after profile creation...
+[2025-12-10 07:54:22,464] INFO [vfs_bot.py:1902] Opening registration page: https://visa.vfsglobal.com/are/en/prt/register
+[2025-12-10 07:54:22,741] INFO [vfs_bot.py:1908] Waiting for page to fully load...
+[2025-12-10 07:54:25,843] INFO [vfs_bot.py:271] Stopped profile fc9e9262-6b9d-489e-80d6-94df49ab32d0
+[2025-12-10 07:54:25,856] INFO [run_vfs_bot.py:326] تم إيقاف البوت بواسطة المستخدم
+[2025-12-10 07:56:34,892] INFO [run_vfs_bot.py:294] المحاولة رقم 1
+[2025-12-10 07:56:34,894] INFO [vfs_bot.py:148] Starting VFS Bot for AE-PT
+[2025-12-10 07:56:35,538] INFO [vfs_bot.py:1079] Deleting old profile fc9e9262-6b9d-489e-80d6-94df49ab32d0 before creating new one...
+[2025-12-10 07:56:35,541] INFO [vfs_bot.py:1230] Successfully deleted profile fc9e9262-6b9d-489e-80d6-94df49ab32d0
+[2025-12-10 07:56:37,542] INFO [vfs_bot.py:1087] Creating new Firefox profile in GPM...
+[2025-12-10 07:56:37,543] INFO [vfs_bot.py:1248] Creating new Firefox profile with name: VFS_Bot_20251210_075637
+[2025-12-10 07:56:37,612] INFO [vfs_bot.py:1266] Could not get available versions, using GPM random version selection
+[2025-12-10 07:56:37,613] INFO [vfs_bot.py:1301] Creating Firefox profile with GPM random version selection
+[2025-12-10 07:56:37,614] INFO [vfs_bot.py:1304] Attempting to create Firefox profile with random version selection...
+[2025-12-10 07:56:38,283] INFO [vfs_bot.py:1335] ✅ Successfully created and saved Firefox profile 'VFS_Bot_20251210_075637' (ID: 6e6cbd22-eb94-4d4e-9417-85c05b63375a) with random version (selected by GPM) with proxy: p.webshare.io:80:topqdsqw-AE-1...
+[2025-12-10 07:56:40,288] INFO [vfs_bot.py:1343] ✅ Profile 6e6cbd22-eb94-4d4e-9417-85c05b63375a verified in GPM
+[2025-12-10 07:56:40,291] INFO [vfs_bot.py:1096] Firefox profile verified successfully: 6e6cbd22-eb94-4d4e-9417-85c05b63375a
+[2025-12-10 07:56:40,292] INFO [vfs_bot.py:726] Starting profile 6e6cbd22-eb94-4d4e-9417-85c05b63375a via GPM API...
+[2025-12-10 07:56:41,148] INFO [vfs_bot.py:780] ✅ Profile is using Chrome/Chromium
+[2025-12-10 07:56:41,148] INFO [vfs_bot.py:784] Extracted remote address: 127.0.0.1:64656, normalized to: http://127.0.0.1:64656
+[2025-12-10 07:56:41,149] INFO [vfs_bot.py:787] Waiting for browser to start...
+[2025-12-10 07:56:47,150] INFO [vfs_bot.py:802] ✅ Port 64656 is available and ready
+[2025-12-10 07:56:47,150] INFO [vfs_bot.py:809] Connecting to Chrome/Chromium via CDP: http://127.0.0.1:64656
+[2025-12-10 07:56:47,296] INFO [vfs_bot.py:822] Using existing browser context
+[2025-12-10 07:56:47,315] INFO [vfs_bot.py:862] Found 1 existing page(s) in context
+[2025-12-10 07:56:47,316] INFO [vfs_bot.py:866] ✅ Successfully connected to GPM profile 6e6cbd22-eb94-4d4e-9417-85c05b63375a via API/Playwright (Chrome/Chromium)
+[2025-12-10 07:56:47,320] INFO [vfs_bot.py:206] Opening registration page after profile creation...
+[2025-12-10 07:56:47,461] INFO [vfs_bot.py:1902] Opening registration page: https://visa.vfsglobal.com/are/en/prt/register
+[2025-12-10 07:56:47,738] INFO [vfs_bot.py:1908] Waiting for page to fully load...
+[2025-12-10 07:56:53,250] INFO [vfs_bot.py:1916] ✅ Registration page opened successfully
+[2025-12-10 07:56:53,251] INFO [vfs_bot.py:212] Starting automatic registration and activation...
+[2025-12-10 07:56:53,251] INFO [vfs_bot.py:1864] Opening registration window 1/4
+[2025-12-10 07:56:53,355] INFO [vfs_bot.py:1614] Using saved account: kozxiukv@storage-te.com
+[2025-12-10 07:56:53,359] INFO [vfs_bot.py:1654] Navigating to registration page: https://visa.vfsglobal.com/are/en/prt/register
+[2025-12-10 07:56:53,546] INFO [vfs_bot.py:1658] Waiting for page to fully load...
+[2025-12-10 07:56:59,060] INFO [vfs_bot.py:1667] Filling registration form with email: kozxiukv@storage-te.com
+[2025-12-10 07:56:59,145] ERROR [vfs_bot.py:1686] Email input field not found
+[2025-12-10 07:56:59,145] WARNING [vfs_bot.py:1878] ⚠️ Window 1/4 registration/activation failed
+[2025-12-10 07:56:59,145] INFO [vfs_bot.py:1864] Opening registration window 2/4
+[2025-12-10 07:57:02,255] INFO [vfs_bot.py:1614] Using saved account: kozxiukv@storage-te.com
+[2025-12-10 07:57:02,255] INFO [vfs_bot.py:1654] Navigating to registration page: https://visa.vfsglobal.com/are/en/prt/register
+[2025-12-10 07:57:02,467] INFO [vfs_bot.py:1658] Waiting for page to fully load...
+[2025-12-10 07:57:07,976] INFO [vfs_bot.py:1667] Filling registration form with email: kozxiukv@storage-te.com
+[2025-12-10 07:57:08,091] ERROR [vfs_bot.py:1686] Email input field not found
+[2025-12-10 07:57:08,092] WARNING [vfs_bot.py:1878] ⚠️ Window 2/4 registration/activation failed
+[2025-12-10 07:57:08,093] INFO [vfs_bot.py:1864] Opening registration window 3/4
+[2025-12-10 07:57:11,217] INFO [vfs_bot.py:1614] Using saved account: kozxiukv@storage-te.com
+[2025-12-10 07:57:11,218] INFO [vfs_bot.py:1654] Navigating to registration page: https://visa.vfsglobal.com/are/en/prt/register
+[2025-12-10 07:57:11,355] INFO [vfs_bot.py:1658] Waiting for page to fully load...
+[2025-12-10 07:57:16,869] INFO [vfs_bot.py:1667] Filling registration form with email: kozxiukv@storage-te.com
+[2025-12-10 07:57:16,959] ERROR [vfs_bot.py:1686] Email input field not found
+[2025-12-10 07:57:16,960] WARNING [vfs_bot.py:1878] ⚠️ Window 3/4 registration/activation failed
+[2025-12-10 07:57:16,981] INFO [vfs_bot.py:1864] Opening registration window 4/4
+[2025-12-10 07:57:20,146] INFO [vfs_bot.py:1614] Using saved account: kozxiukv@storage-te.com
+[2025-12-10 07:57:20,146] INFO [vfs_bot.py:1654] Navigating to registration page: https://visa.vfsglobal.com/are/en/prt/register
+[2025-12-10 07:57:20,285] INFO [vfs_bot.py:1658] Waiting for page to fully load...
+[2025-12-10 07:57:25,791] INFO [vfs_bot.py:1667] Filling registration form with email: kozxiukv@storage-te.com
+[2025-12-10 07:57:25,843] ERROR [vfs_bot.py:1686] Email input field not found
+[2025-12-10 07:57:25,844] WARNING [vfs_bot.py:1878] ⚠️ Window 4/4 registration/activation failed
+[2025-12-10 07:57:25,844] INFO [vfs_bot.py:1884] Registration process completed: 0/4 successful
+[2025-12-10 07:57:25,993] INFO [vfs_bot.py:574] Loading VFS Global portal...
+[2025-12-10 07:57:26,163] INFO [vfs_bot.py:577] Waiting for security checks to finish...
+[2025-12-10 07:58:09,266] INFO [vfs_bot_pt.py:60] Waiting for login form...
+[2025-12-10 07:58:19,269] WARNING [vfs_bot_pt.py:94] فشل استخدام ID، جاري استخدام الطريقة البديلة: Locator.wait_for: Timeout 10000ms exceeded.
+Call log:
+  - waiting for locator("#email") to be visible
+    - waiting for" https://visa.vfsglobal.com/are/en/prt/login" navigation to finish...
+
+[2025-12-10 07:58:27,278] WARNING [vfs_bot_pt.py:111] فشل الطريقة البديلة، جاري استخدام الطريقة القديمة: Locator.wait_for: Timeout 8000ms exceeded.
+Call log:
+  - waiting for locator("input[formcontrolname=\"username\"]:not(.d-none):not([aria-hidden=\"true\"])") to be visible
+    2 × waiting for" https://visa.vfsglobal.com/are/en/prt/login" navigation to finish...
+
+[2025-12-10 07:58:35,322] INFO [vfs_bot.py:271] Stopped profile 6e6cbd22-eb94-4d4e-9417-85c05b63375a
+[2025-12-10 07:58:35,341] ERROR [run_vfs_bot.py:322] خطأ: [1;31mLogin failed. Please verify your username and password by logging in manually and try again.[0m
+[2025-12-10 08:15:26,668] INFO [run_vfs_bot.py:294] المحاولة رقم 1
+[2025-12-10 08:15:26,677] INFO [vfs_bot.py:148] Starting VFS Bot for AE-PT
+[2025-12-10 08:15:27,477] INFO [vfs_bot.py:1085] Looking for unused profile in group 'VFS_Bot'...
+[2025-12-10 08:15:27,544] INFO [vfs_bot.py:1107] No unused profiles found in group 'VFS_Bot'. Creating new profile...
+[2025-12-10 08:15:27,545] INFO [vfs_bot.py:1271] Creating new Firefox profile with name: VFS_Bot_20251210_081527
+[2025-12-10 08:15:27,642] INFO [vfs_bot.py:1289] Could not get available versions, using GPM random version selection
+[2025-12-10 08:15:27,644] INFO [vfs_bot.py:1324] Creating Firefox profile with GPM random version selection
+[2025-12-10 08:15:27,644] INFO [vfs_bot.py:1327] Attempting to create Firefox profile with random version selection...
+[2025-12-10 08:15:28,317] INFO [vfs_bot.py:1358] ✅ Successfully created and saved Firefox profile 'VFS_Bot_20251210_081527' (ID: 3fef069a-2c98-4e8b-b2e8-1c603418bb34) with random version (selected by GPM) with proxy: p.webshare.io:80:topqdsqw-AE-1...
+[2025-12-10 08:15:29,362] INFO [run_vfs_bot.py:326] تم إيقاف البوت بواسطة المستخدم
+[2025-12-10 10:03:31,971] INFO [run_vfs_bot.py:294] المحاولة رقم 1
+[2025-12-10 10:03:31,984] INFO [vfs_bot.py:148] Starting VFS Bot for AE-PT
+[2025-12-10 10:03:40,537] INFO [vfs_bot.py:1085] Looking for unused profile in group 'VFS_Bot'...
+[2025-12-10 10:03:40,583] INFO [vfs_bot.py:1107] No unused profiles found in group 'VFS_Bot'. Creating new profile...
+[2025-12-10 10:03:40,589] INFO [vfs_bot.py:1271] Creating new Firefox profile with name: VFS_Bot_20251210_100340
+[2025-12-10 10:03:40,643] INFO [vfs_bot.py:1289] Could not get available versions, using GPM random version selection
+[2025-12-10 10:03:40,653] INFO [vfs_bot.py:1324] Creating Firefox profile with GPM random version selection
+[2025-12-10 10:03:40,666] INFO [vfs_bot.py:1327] Attempting to create Firefox profile with random version selection...
+[2025-12-10 10:03:41,756] INFO [vfs_bot.py:1358] ✅ Successfully created and saved Firefox profile 'VFS_Bot_20251210_100340' (ID: e0cff6c9-d63d-4270-846c-2b1658bd7bd3) with random version (selected by GPM) with proxy: p.webshare.io:80:topqdsqw-AE-1...
+[2025-12-10 10:03:43,760] INFO [vfs_bot.py:1366] ✅ Profile e0cff6c9-d63d-4270-846c-2b1658bd7bd3 verified in GPM
+[2025-12-10 10:03:43,762] INFO [profile_manager.py:42] ✅ Saved 75 used profiles to used_profiles.json
+[2025-12-10 10:03:43,763] INFO [profile_manager.py:64] ✅ Marked profile e0cff6c9-d63d-4270-846c-2b1658bd7bd3 as used (Total: 75)
+[2025-12-10 10:03:43,767] INFO [vfs_bot.py:1119] Firefox profile verified successfully: e0cff6c9-d63d-4270-846c-2b1658bd7bd3
+[2025-12-10 10:03:43,767] INFO [vfs_bot.py:726] Starting profile e0cff6c9-d63d-4270-846c-2b1658bd7bd3 via GPM API...
+[2025-12-10 10:03:46,081] INFO [vfs_bot.py:780] ✅ Profile is using Chrome/Chromium
+[2025-12-10 10:03:46,082] INFO [vfs_bot.py:784] Extracted remote address: 127.0.0.1:63929, normalized to: http://127.0.0.1:63929
+[2025-12-10 10:03:46,083] INFO [vfs_bot.py:787] Waiting for browser to start...
+[2025-12-10 10:03:52,084] INFO [vfs_bot.py:802] ✅ Port 63929 is available and ready
+[2025-12-10 10:03:52,085] INFO [vfs_bot.py:809] Connecting to Chrome/Chromium via CDP: http://127.0.0.1:63929
+[2025-12-10 10:03:52,370] INFO [vfs_bot.py:822] Using existing browser context
+[2025-12-10 10:03:52,393] INFO [vfs_bot.py:862] Found 1 existing page(s) in context
+[2025-12-10 10:03:52,394] INFO [vfs_bot.py:866] ✅ Successfully connected to GPM profile e0cff6c9-d63d-4270-846c-2b1658bd7bd3 via API/Playwright (Chrome/Chromium)
+[2025-12-10 10:03:52,395] INFO [vfs_bot.py:206] Opening registration page after profile creation...
+[2025-12-10 10:03:52,504] INFO [vfs_bot.py:1925] Opening registration page: https://visa.vfsglobal.com/are/en/prt/register
+[2025-12-10 10:03:52,793] INFO [vfs_bot.py:1931] Waiting for page to fully load...
+[2025-12-10 10:03:58,307] INFO [vfs_bot.py:1939] ✅ Registration page opened successfully
+[2025-12-10 10:03:58,308] INFO [vfs_bot.py:212] Starting automatic registration and activation...
+[2025-12-10 10:03:58,308] INFO [vfs_bot.py:1887] Opening registration window 1/4
+[2025-12-10 10:03:58,940] INFO [vfs_bot.py:1637] Using saved account: kozxiukv@storage-te.com
+[2025-12-10 10:03:58,949] INFO [vfs_bot.py:1677] Navigating to registration page: https://visa.vfsglobal.com/are/en/prt/register
+[2025-12-10 10:03:59,138] INFO [vfs_bot.py:1681] Waiting for page to fully load...
+[2025-12-10 10:04:01,572] INFO [vfs_bot.py:271] Stopped profile e0cff6c9-d63d-4270-846c-2b1658bd7bd3
+[2025-12-10 10:04:01,597] INFO [run_vfs_bot.py:326] تم إيقاف البوت بواسطة المستخدم
+[2025-12-10 10:13:48,665] INFO [run_vfs_bot.py:294] المحاولة رقم 1
+[2025-12-10 10:13:48,669] INFO [vfs_bot.py:148] Starting VFS Bot for AE-PT
+[2025-12-10 10:13:49,845] INFO [vfs_bot.py:1155] Looking for unused profile in group 'VFS_Bot'...
+[2025-12-10 10:13:49,907] INFO [vfs_bot.py:1177] No unused profiles found in group 'VFS_Bot'. Creating new profile...
+[2025-12-10 10:13:49,909] INFO [vfs_bot.py:1341] Creating new Firefox profile with name: VFS_Bot_20251210_101349
+[2025-12-10 10:13:49,947] INFO [vfs_bot.py:1359] Could not get available versions, using GPM random version selection
+[2025-12-10 10:13:49,949] INFO [vfs_bot.py:1394] Creating Firefox profile with GPM random version selection
+[2025-12-10 10:13:49,949] INFO [vfs_bot.py:1397] Attempting to create Firefox profile with random version selection...
+[2025-12-10 10:13:50,841] INFO [vfs_bot.py:1428] ✅ Successfully created and saved Firefox profile 'VFS_Bot_20251210_101349' (ID: 4e9a0486-3a71-4ef8-9856-8c3630c17bfb) with random version (selected by GPM) with proxy: p.webshare.io:80:topqdsqw-AE-1...
+[2025-12-10 10:13:52,869] INFO [vfs_bot.py:1436] ✅ Profile 4e9a0486-3a71-4ef8-9856-8c3630c17bfb verified in GPM
+[2025-12-10 10:13:52,871] INFO [profile_manager.py:42] ✅ Saved 76 used profiles to used_profiles.json
+[2025-12-10 10:13:52,871] INFO [profile_manager.py:64] ✅ Marked profile 4e9a0486-3a71-4ef8-9856-8c3630c17bfb as used (Total: 76)
+[2025-12-10 10:13:52,874] INFO [vfs_bot.py:1189] Firefox profile verified successfully: 4e9a0486-3a71-4ef8-9856-8c3630c17bfb
+[2025-12-10 10:13:52,875] INFO [vfs_bot.py:780] Starting profile 4e9a0486-3a71-4ef8-9856-8c3630c17bfb via GPM API...
+[2025-12-10 10:13:54,210] INFO [vfs_bot.py:834] ✅ Profile is using Chrome/Chromium
+[2025-12-10 10:13:54,218] INFO [vfs_bot.py:838] Extracted remote address: 127.0.0.1:55847, normalized to: http://127.0.0.1:55847
+[2025-12-10 10:13:54,218] INFO [vfs_bot.py:841] Waiting for browser to start...
+[2025-12-10 10:14:00,228] INFO [vfs_bot.py:856] ✅ Port 55847 is available and ready
+[2025-12-10 10:14:00,238] INFO [vfs_bot.py:863] Connecting to Chrome/Chromium via CDP: http://127.0.0.1:55847
+[2025-12-10 10:14:00,393] INFO [vfs_bot.py:876] Using existing browser context
+[2025-12-10 10:14:00,481] INFO [vfs_bot.py:932] Found 1 existing page(s) in context
+[2025-12-10 10:14:00,482] INFO [vfs_bot.py:936] ✅ Successfully connected to GPM profile 4e9a0486-3a71-4ef8-9856-8c3630c17bfb via API/Playwright (Chrome/Chromium)
+[2025-12-10 10:14:00,482] INFO [vfs_bot.py:206] Opening registration page after profile creation...
+[2025-12-10 10:14:00,573] INFO [vfs_bot.py:2022] Opening registration page: https://visa.vfsglobal.com/are/en/prt/register
+[2025-12-10 10:14:01,625] INFO [vfs_bot.py:2040] Waiting for page to fully load...
+[2025-12-10 10:14:04,109] INFO [vfs_bot.py:2050] ✅ Registration page opened successfully
+[2025-12-10 10:14:04,109] INFO [vfs_bot.py:212] Starting automatic registration and activation...
+[2025-12-10 10:14:04,109] INFO [vfs_bot.py:1974] Opening registration window 1/4
+[2025-12-10 10:14:04,248] INFO [vfs_bot.py:1707] Using saved account: kozxiukv@storage-te.com
+[2025-12-10 10:14:04,248] INFO [vfs_bot.py:1747] Navigating to registration page: https://visa.vfsglobal.com/are/en/prt/register
+[2025-12-10 10:14:05,036] INFO [vfs_bot.py:1768] Waiting for page to fully load...
+[2025-12-10 10:14:10,041] INFO [vfs_bot.py:1777] Filling registration form with email: kozxiukv@storage-te.com
+[2025-12-10 10:14:10,184] ERROR [vfs_bot.py:1796] Email input field not found
+[2025-12-10 10:14:10,184] WARNING [vfs_bot.py:1988] ⚠️ Window 1/4 registration/activation failed
+[2025-12-10 10:14:10,185] INFO [vfs_bot.py:1974] Opening registration window 2/4
+[2025-12-10 10:14:13,345] INFO [vfs_bot.py:1707] Using saved account: kozxiukv@storage-te.com
+[2025-12-10 10:14:13,346] INFO [vfs_bot.py:1747] Navigating to registration page: https://visa.vfsglobal.com/are/en/prt/register
+[2025-12-10 10:14:14,186] INFO [vfs_bot.py:1768] Waiting for page to fully load...
+[2025-12-10 10:14:19,190] INFO [vfs_bot.py:1777] Filling registration form with email: kozxiukv@storage-te.com
+[2025-12-10 10:14:19,256] ERROR [vfs_bot.py:1796] Email input field not found
+[2025-12-10 10:14:19,256] WARNING [vfs_bot.py:1988] ⚠️ Window 2/4 registration/activation failed
+[2025-12-10 10:14:19,257] INFO [vfs_bot.py:1974] Opening registration window 3/4
+[2025-12-10 10:14:22,427] INFO [vfs_bot.py:1707] Using saved account: kozxiukv@storage-te.com
+[2025-12-10 10:14:22,427] INFO [vfs_bot.py:1747] Navigating to registration page: https://visa.vfsglobal.com/are/en/prt/register
+[2025-12-10 10:14:22,438] ERROR [vfs_bot.py:1947] ❌ Error during registration: Page.goto: Target page, context or browser has been closed
+[2025-12-10 10:14:22,441] WARNING [vfs_bot.py:1988] ⚠️ Window 3/4 registration/activation failed
+[2025-12-10 10:14:22,441] INFO [vfs_bot.py:1974] Opening registration window 4/4
+[2025-12-10 10:14:23,864] INFO [vfs_bot.py:271] Stopped profile 4e9a0486-3a71-4ef8-9856-8c3630c17bfb
+[2025-12-10 10:14:23,897] INFO [run_vfs_bot.py:326] تم إيقاف البوت بواسطة المستخدم
+[2025-12-10 10:15:45,953] INFO [run_vfs_bot.py:294] المحاولة رقم 1
+[2025-12-10 10:15:45,968] INFO [vfs_bot.py:148] Starting VFS Bot for AE-PT
+[2025-12-10 10:15:46,825] INFO [vfs_bot.py:1155] Looking for unused profile in group 'VFS_Bot'...
+[2025-12-10 10:15:46,861] INFO [vfs_bot.py:1177] No unused profiles found in group 'VFS_Bot'. Creating new profile...
+[2025-12-10 10:15:46,863] INFO [vfs_bot.py:1341] Creating new Firefox profile with name: VFS_Bot_20251210_101546
+[2025-12-10 10:15:46,936] INFO [vfs_bot.py:1359] Could not get available versions, using GPM random version selection
+[2025-12-10 10:15:46,938] INFO [vfs_bot.py:1394] Creating Firefox profile with GPM random version selection
+[2025-12-10 10:15:46,939] INFO [vfs_bot.py:1397] Attempting to create Firefox profile with random version selection...
+[2025-12-10 10:15:48,124] INFO [vfs_bot.py:1428] ✅ Successfully created and saved Firefox profile 'VFS_Bot_20251210_101546' (ID: f430119d-30b8-49bc-9c45-db257d67253f) with random version (selected by GPM) with proxy: p.webshare.io:80:topqdsqw-AE-1...
+[2025-12-10 10:15:50,148] INFO [vfs_bot.py:1436] ✅ Profile f430119d-30b8-49bc-9c45-db257d67253f verified in GPM
+[2025-12-10 10:15:50,169] INFO [profile_manager.py:42] ✅ Saved 77 used profiles to used_profiles.json
+[2025-12-10 10:15:50,172] INFO [profile_manager.py:64] ✅ Marked profile f430119d-30b8-49bc-9c45-db257d67253f as used (Total: 77)
+[2025-12-10 10:15:50,187] INFO [vfs_bot.py:1189] Firefox profile verified successfully: f430119d-30b8-49bc-9c45-db257d67253f
+[2025-12-10 10:15:50,199] INFO [vfs_bot.py:780] Starting profile f430119d-30b8-49bc-9c45-db257d67253f via GPM API...
+[2025-12-10 10:15:57,459] INFO [vfs_bot.py:834] ✅ Profile is using Chrome/Chromium
+[2025-12-10 10:15:57,470] INFO [vfs_bot.py:838] Extracted remote address: 127.0.0.1:56436, normalized to: http://127.0.0.1:56436
+[2025-12-10 10:15:57,471] INFO [vfs_bot.py:841] Waiting for browser to start...
+[2025-12-10 10:16:03,472] INFO [vfs_bot.py:856] ✅ Port 56436 is available and ready
+[2025-12-10 10:16:03,474] INFO [vfs_bot.py:863] Connecting to Chrome/Chromium via CDP: http://127.0.0.1:56436
+[2025-12-10 10:16:03,704] INFO [vfs_bot.py:876] Using existing browser context
+[2025-12-10 10:16:03,860] INFO [vfs_bot.py:932] Found 1 existing page(s) in context
+[2025-12-10 10:16:03,861] INFO [vfs_bot.py:936] ✅ Successfully connected to GPM profile f430119d-30b8-49bc-9c45-db257d67253f via API/Playwright (Chrome/Chromium)
+[2025-12-10 10:16:03,861] INFO [vfs_bot.py:206] Opening registration page after profile creation...
+[2025-12-10 10:16:03,970] INFO [vfs_bot.py:2036] Opening registration page: https://visa.vfsglobal.com/are/en/prt/register
+[2025-12-10 10:16:03,972] INFO [vfs_bot.py:2040] Visiting main page first to establish session...
+[2025-12-10 10:16:08,700] INFO [vfs_bot.py:2066] Waiting for page to fully load...
+[2025-12-10 10:16:08,821] WARNING [vfs_bot.py:2097] ⚠️ 403201 error detected, trying alternative approach...
+[2025-12-10 10:16:17,370] INFO [vfs_bot.py:2109] ✅ Registration page opened successfully
+[2025-12-10 10:16:17,371] INFO [vfs_bot.py:212] Starting automatic registration and activation...
+[2025-12-10 10:16:17,371] INFO [vfs_bot.py:1974] Opening registration window 1/4
+[2025-12-10 10:16:17,508] INFO [vfs_bot.py:1707] Using saved account: kozxiukv@storage-te.com
+[2025-12-10 10:16:17,509] INFO [vfs_bot.py:1747] Navigating to registration page: https://visa.vfsglobal.com/are/en/prt/register
+[2025-12-10 10:16:18,325] INFO [vfs_bot.py:1768] Waiting for page to fully load...
+[2025-12-10 10:16:23,328] INFO [vfs_bot.py:1777] Filling registration form with email: kozxiukv@storage-te.com
+[2025-12-10 10:16:23,389] ERROR [vfs_bot.py:1796] Email input field not found
+[2025-12-10 10:16:23,392] WARNING [vfs_bot.py:1988] ⚠️ Window 1/4 registration/activation failed
+[2025-12-10 10:16:23,392] INFO [vfs_bot.py:1974] Opening registration window 2/4
+[2025-12-10 10:16:26,537] INFO [vfs_bot.py:1707] Using saved account: kozxiukv@storage-te.com
+[2025-12-10 10:16:26,537] INFO [vfs_bot.py:1747] Navigating to registration page: https://visa.vfsglobal.com/are/en/prt/register
+[2025-12-10 10:16:27,293] INFO [vfs_bot.py:1768] Waiting for page to fully load...
+[2025-12-10 10:16:32,296] INFO [vfs_bot.py:1777] Filling registration form with email: kozxiukv@storage-te.com
+[2025-12-10 10:16:32,355] ERROR [vfs_bot.py:1796] Email input field not found
+[2025-12-10 10:16:32,356] WARNING [vfs_bot.py:1988] ⚠️ Window 2/4 registration/activation failed
+[2025-12-10 10:16:32,356] INFO [vfs_bot.py:1974] Opening registration window 3/4
+[2025-12-10 10:16:35,536] INFO [vfs_bot.py:1707] Using saved account: kozxiukv@storage-te.com
+[2025-12-10 10:16:35,537] INFO [vfs_bot.py:1747] Navigating to registration page: https://visa.vfsglobal.com/are/en/prt/register
+[2025-12-10 10:16:36,516] INFO [vfs_bot.py:1768] Waiting for page to fully load...
+[2025-12-10 10:16:41,522] INFO [vfs_bot.py:1777] Filling registration form with email: kozxiukv@storage-te.com
+[2025-12-10 10:16:41,581] ERROR [vfs_bot.py:1796] Email input field not found
+[2025-12-10 10:16:41,582] WARNING [vfs_bot.py:1988] ⚠️ Window 3/4 registration/activation failed
+[2025-12-10 10:16:41,582] INFO [vfs_bot.py:1974] Opening registration window 4/4
+[2025-12-10 10:16:44,734] INFO [vfs_bot.py:1707] Using saved account: kozxiukv@storage-te.com
+[2025-12-10 10:16:44,734] INFO [vfs_bot.py:1747] Navigating to registration page: https://visa.vfsglobal.com/are/en/prt/register
+[2025-12-10 10:16:45,545] INFO [vfs_bot.py:1768] Waiting for page to fully load...
+[2025-12-10 10:16:47,001] INFO [vfs_bot.py:271] Stopped profile f430119d-30b8-49bc-9c45-db257d67253f
+[2025-12-10 10:16:47,027] INFO [run_vfs_bot.py:326] تم إيقاف البوت بواسطة المستخدم
+[2025-12-10 10:17:45,897] INFO [run_vfs_bot.py:294] المحاولة رقم 1
+[2025-12-10 10:17:45,904] INFO [vfs_bot.py:148] Starting VFS Bot for AE-PT
+[2025-12-10 10:17:46,564] INFO [vfs_bot.py:1155] Looking for unused profile in group 'VFS_Bot'...
+[2025-12-10 10:17:46,646] INFO [vfs_bot.py:1177] No unused profiles found in group 'VFS_Bot'. Creating new profile...
+[2025-12-10 10:17:46,647] INFO [vfs_bot.py:1341] Creating new Firefox profile with name: VFS_Bot_20251210_101746
+[2025-12-10 10:17:46,727] INFO [vfs_bot.py:1359] Could not get available versions, using GPM random version selection
+[2025-12-10 10:17:46,728] INFO [vfs_bot.py:1394] Creating Firefox profile with GPM random version selection
+[2025-12-10 10:17:46,729] INFO [vfs_bot.py:1397] Attempting to create Firefox profile with random version selection...
+[2025-12-10 10:17:47,419] INFO [vfs_bot.py:1428] ✅ Successfully created and saved Firefox profile 'VFS_Bot_20251210_101746' (ID: 25a463c4-e5a5-44e5-b152-f393dd7d4b7d) with random version (selected by GPM) with proxy: p.webshare.io:80:topqdsqw-AE-1...
+[2025-12-10 10:17:49,424] INFO [vfs_bot.py:1436] ✅ Profile 25a463c4-e5a5-44e5-b152-f393dd7d4b7d verified in GPM
+[2025-12-10 10:17:49,426] INFO [profile_manager.py:42] ✅ Saved 78 used profiles to used_profiles.json
+[2025-12-10 10:17:49,428] INFO [profile_manager.py:64] ✅ Marked profile 25a463c4-e5a5-44e5-b152-f393dd7d4b7d as used (Total: 78)
+[2025-12-10 10:17:49,433] INFO [vfs_bot.py:1189] Firefox profile verified successfully: 25a463c4-e5a5-44e5-b152-f393dd7d4b7d
+[2025-12-10 10:17:49,433] INFO [vfs_bot.py:780] Starting profile 25a463c4-e5a5-44e5-b152-f393dd7d4b7d via GPM API...
+[2025-12-10 10:17:50,862] INFO [vfs_bot.py:834] ✅ Profile is using Chrome/Chromium
+[2025-12-10 10:17:50,865] INFO [vfs_bot.py:838] Extracted remote address: 127.0.0.1:52375, normalized to: http://127.0.0.1:52375
+[2025-12-10 10:17:50,865] INFO [vfs_bot.py:841] Waiting for browser to start...
+[2025-12-10 10:17:56,866] INFO [vfs_bot.py:856] ✅ Port 52375 is available and ready
+[2025-12-10 10:17:56,866] INFO [vfs_bot.py:863] Connecting to Chrome/Chromium via CDP: http://127.0.0.1:52375
+[2025-12-10 10:17:56,967] INFO [vfs_bot.py:876] Using existing browser context
+[2025-12-10 10:17:57,084] INFO [vfs_bot.py:932] Found 1 existing page(s) in context
+[2025-12-10 10:17:57,085] INFO [vfs_bot.py:936] ✅ Successfully connected to GPM profile 25a463c4-e5a5-44e5-b152-f393dd7d4b7d via API/Playwright (Chrome/Chromium)
+[2025-12-10 10:17:57,085] INFO [vfs_bot.py:206] Opening registration page after profile creation...
+[2025-12-10 10:17:57,174] INFO [vfs_bot.py:2094] Opening registration page: https://visa.vfsglobal.com/are/en/prt/register
+[2025-12-10 10:17:57,175] INFO [vfs_bot.py:2098] Visiting main page first to establish session...
+[2025-12-10 10:18:00,547] ERROR [vfs_bot.py:2169] ❌ Error opening registration page: Page.goto: Target page, context or browser has been closed
+[2025-12-10 10:18:00,549] INFO [vfs_bot.py:212] Starting automatic registration and activation...
+[2025-12-10 10:18:00,549] INFO [vfs_bot.py:2032] Opening registration window 1/4
+[2025-12-10 10:18:00,827] INFO [vfs_bot.py:1707] Using saved account: kozxiukv@storage-te.com
+[2025-12-10 10:18:00,841] INFO [vfs_bot.py:1747] Navigating to registration page: https://visa.vfsglobal.com/are/en/prt/register
+[2025-12-10 10:18:00,847] INFO [vfs_bot.py:1768] Visiting main page first to establish session...
+[2025-12-10 10:18:04,624] WARNING [vfs_bot.py:1817] ⚠️ 403201 error detected, trying alternative approach...
+[2025-12-10 10:18:10,846] INFO [vfs_bot.py:271] Stopped profile 25a463c4-e5a5-44e5-b152-f393dd7d4b7d
+[2025-12-10 10:18:10,850] INFO [run_vfs_bot.py:326] تم إيقاف البوت بواسطة المستخدم
+[2025-12-10 10:19:55,321] INFO [run_vfs_bot.py:294] المحاولة رقم 1
+[2025-12-10 10:19:55,327] INFO [vfs_bot.py:148] Starting VFS Bot for AE-PT
+[2025-12-10 10:19:56,186] INFO [vfs_bot.py:1155] 🔍 Looking for unused profile in group 'VFS_Bot'...
+[2025-12-10 10:19:56,224] INFO [profile_manager.py:198] 📋 Profile status in group 'VFS_Bot':
+[2025-12-10 10:19:56,230] INFO [profile_manager.py:199]    Total profiles found: 7
+[2025-12-10 10:19:56,230] INFO [profile_manager.py:200]    Used profiles: 78
+[2025-12-10 10:19:56,233] INFO [profile_manager.py:205]    Unused profiles available: 0
+[2025-12-10 10:19:56,235] WARNING [profile_manager.py:213] ⚠️ No unused profiles found in group 'VFS_Bot'
+[2025-12-10 10:19:56,236] INFO [vfs_bot.py:1186] No unused profiles found in group 'VFS_Bot'. Creating new profile...
+[2025-12-10 10:19:56,238] INFO [vfs_bot.py:1350] Creating new Firefox profile with name: VFS_Bot_20251210_101956
+[2025-12-10 10:19:56,299] INFO [vfs_bot.py:1368] Could not get available versions, using GPM random version selection
+[2025-12-10 10:19:56,301] INFO [vfs_bot.py:1403] Creating Firefox profile with GPM random version selection
+[2025-12-10 10:19:56,301] INFO [vfs_bot.py:1406] Attempting to create Firefox profile with random version selection...
+[2025-12-10 10:19:57,085] INFO [vfs_bot.py:1437] ✅ Successfully created and saved Firefox profile 'VFS_Bot_20251210_101956' (ID: 886e82b6-eda5-4d68-be32-0377bbe25756) with random version (selected by GPM) with proxy: p.webshare.io:80:topqdsqw-AE-1...
+[2025-12-10 10:19:59,099] INFO [vfs_bot.py:1445] ✅ Profile 886e82b6-eda5-4d68-be32-0377bbe25756 verified in GPM
+[2025-12-10 10:19:59,101] INFO [profile_manager.py:42] ✅ Saved 79 used profiles to used_profiles.json
+[2025-12-10 10:19:59,101] INFO [profile_manager.py:64] ✅ Marked profile 886e82b6-eda5-4d68-be32-0377bbe25756 as used (Total: 79)
+[2025-12-10 10:19:59,105] INFO [vfs_bot.py:1198] Firefox profile verified successfully: 886e82b6-eda5-4d68-be32-0377bbe25756
+[2025-12-10 10:19:59,105] INFO [vfs_bot.py:780] Starting profile 886e82b6-eda5-4d68-be32-0377bbe25756 via GPM API...
+[2025-12-10 10:20:00,314] INFO [vfs_bot.py:834] ✅ Profile is using Chrome/Chromium
+[2025-12-10 10:20:00,315] INFO [vfs_bot.py:838] Extracted remote address: 127.0.0.1:52578, normalized to: http://127.0.0.1:52578
+[2025-12-10 10:20:00,315] INFO [vfs_bot.py:841] Waiting for browser to start...
+[2025-12-10 10:20:06,316] INFO [vfs_bot.py:856] ✅ Port 52578 is available and ready
+[2025-12-10 10:20:06,317] INFO [vfs_bot.py:863] Connecting to Chrome/Chromium via CDP: http://127.0.0.1:52578
+[2025-12-10 10:20:06,435] INFO [vfs_bot.py:876] Using existing browser context
+[2025-12-10 10:20:06,544] INFO [vfs_bot.py:932] Found 1 existing page(s) in context
+[2025-12-10 10:20:06,545] INFO [vfs_bot.py:936] ✅ Successfully connected to GPM profile 886e82b6-eda5-4d68-be32-0377bbe25756 via API/Playwright (Chrome/Chromium)
+[2025-12-10 10:20:06,545] INFO [vfs_bot.py:206] Opening registration page after profile creation...
+[2025-12-10 10:20:06,643] INFO [vfs_bot.py:2103] Opening registration page: https://visa.vfsglobal.com/are/en/prt/register
+[2025-12-10 10:20:06,644] INFO [vfs_bot.py:2107] Visiting main page first to establish session...
+[2025-12-10 10:20:09,697] INFO [vfs_bot.py:2133] Waiting for page to fully load...
+[2025-12-10 10:20:09,812] WARNING [vfs_bot.py:2164] ⚠️ 403201 error detected, trying alternative approach...
+[2025-12-10 10:20:18,295] INFO [vfs_bot.py:2176] ✅ Registration page opened successfully
+[2025-12-10 10:20:18,296] INFO [vfs_bot.py:212] Starting automatic registration and activation...
+[2025-12-10 10:20:18,296] INFO [vfs_bot.py:2041] Opening registration window 1/4
+[2025-12-10 10:20:18,468] INFO [vfs_bot.py:1716] Using saved account: kozxiukv@storage-te.com
+[2025-12-10 10:20:18,468] INFO [vfs_bot.py:1756] Navigating to registration page: https://visa.vfsglobal.com/are/en/prt/register
+[2025-12-10 10:20:18,483] INFO [vfs_bot.py:1777] Visiting main page first to establish session...
+[2025-12-10 10:20:22,322] WARNING [vfs_bot.py:1826] ⚠️ 403201 error detected, trying alternative approach...
+[2025-12-10 10:20:29,852] INFO [vfs_bot.py:1835] Waiting for page to fully load...
+[2025-12-10 10:20:33,479] INFO [vfs_bot.py:1844] Filling registration form with email: kozxiukv@storage-te.com
+[2025-12-10 10:20:33,530] ERROR [vfs_bot.py:1863] Email input field not found
+[2025-12-10 10:20:33,530] WARNING [vfs_bot.py:2055] ⚠️ Window 1/4 registration/activation failed
+[2025-12-10 10:20:33,530] INFO [vfs_bot.py:2041] Opening registration window 2/4
+[2025-12-10 10:20:36,774] INFO [vfs_bot.py:1716] Using saved account: kozxiukv@storage-te.com
+[2025-12-10 10:20:36,775] INFO [vfs_bot.py:1756] Navigating to registration page: https://visa.vfsglobal.com/are/en/prt/register
+[2025-12-10 10:20:36,781] INFO [vfs_bot.py:1777] Visiting main page first to establish session...
+[2025-12-10 10:20:39,852] WARNING [vfs_bot.py:1826] ⚠️ 403201 error detected, trying alternative approach...
+[2025-12-10 10:20:43,842] INFO [vfs_bot.py:1835] Waiting for page to fully load...
+[2025-12-10 10:20:47,079] INFO [vfs_bot.py:271] Stopped profile 886e82b6-eda5-4d68-be32-0377bbe25756
+[2025-12-10 10:20:47,099] INFO [run_vfs_bot.py:326] تم إيقاف البوت بواسطة المستخدم
+[2025-12-10 10:20:51,727] INFO [run_vfs_bot.py:294] المحاولة رقم 1
+[2025-12-10 10:20:51,731] INFO [vfs_bot.py:148] Starting VFS Bot for AE-PT
+[2025-12-10 10:20:52,454] INFO [vfs_bot.py:1155] 🔍 Looking for unused profile in group 'VFS_Bot'...
+[2025-12-10 10:20:52,499] INFO [profile_manager.py:198] 📋 Profile status in group 'VFS_Bot':
+[2025-12-10 10:20:52,499] INFO [profile_manager.py:199]    Total profiles found: 8
+[2025-12-10 10:20:52,500] INFO [profile_manager.py:200]    Used profiles: 79
+[2025-12-10 10:20:52,500] INFO [profile_manager.py:205]    Unused profiles available: 0
+[2025-12-10 10:20:52,500] WARNING [profile_manager.py:213] ⚠️ No unused profiles found in group 'VFS_Bot'
+[2025-12-10 10:20:52,500] INFO [vfs_bot.py:1186] No unused profiles found in group 'VFS_Bot'. Creating new profile...
+[2025-12-10 10:20:52,504] INFO [vfs_bot.py:1350] Creating new Firefox profile with name: VFS_Bot_20251210_102052
+[2025-12-10 10:20:52,593] INFO [vfs_bot.py:1368] Could not get available versions, using GPM random version selection
+[2025-12-10 10:20:52,595] INFO [vfs_bot.py:1403] Creating Firefox profile with GPM random version selection
+[2025-12-10 10:20:52,595] INFO [vfs_bot.py:1406] Attempting to create Firefox profile with random version selection...
+[2025-12-10 10:20:53,350] INFO [vfs_bot.py:1437] ✅ Successfully created and saved Firefox profile 'VFS_Bot_20251210_102052' (ID: 33b89ee8-1a10-4c4e-b70a-e78d25b01f1b) with random version (selected by GPM) with proxy: p.webshare.io:80:topqdsqw-AE-1...
+[2025-12-10 10:20:55,356] INFO [vfs_bot.py:1445] ✅ Profile 33b89ee8-1a10-4c4e-b70a-e78d25b01f1b verified in GPM
+[2025-12-10 10:20:55,358] INFO [profile_manager.py:42] ✅ Saved 80 used profiles to used_profiles.json
+[2025-12-10 10:20:55,358] INFO [profile_manager.py:64] ✅ Marked profile 33b89ee8-1a10-4c4e-b70a-e78d25b01f1b as used (Total: 80)
+[2025-12-10 10:20:55,362] INFO [vfs_bot.py:1198] Firefox profile verified successfully: 33b89ee8-1a10-4c4e-b70a-e78d25b01f1b
+[2025-12-10 10:20:55,362] INFO [vfs_bot.py:780] Starting profile 33b89ee8-1a10-4c4e-b70a-e78d25b01f1b via GPM API...
+[2025-12-10 10:20:56,354] INFO [vfs_bot.py:834] ✅ Profile is using Chrome/Chromium
+[2025-12-10 10:20:56,354] INFO [vfs_bot.py:838] Extracted remote address: 127.0.0.1:60125, normalized to: http://127.0.0.1:60125
+[2025-12-10 10:20:56,355] INFO [vfs_bot.py:841] Waiting for browser to start...
+[2025-12-10 10:21:02,356] INFO [vfs_bot.py:856] ✅ Port 60125 is available and ready
+[2025-12-10 10:21:02,356] INFO [vfs_bot.py:863] Connecting to Chrome/Chromium via CDP: http://127.0.0.1:60125
+[2025-12-10 10:21:02,450] INFO [vfs_bot.py:876] Using existing browser context
+[2025-12-10 10:21:02,567] INFO [vfs_bot.py:932] Found 1 existing page(s) in context
+[2025-12-10 10:21:02,573] INFO [vfs_bot.py:936] ✅ Successfully connected to GPM profile 33b89ee8-1a10-4c4e-b70a-e78d25b01f1b via API/Playwright (Chrome/Chromium)
+[2025-12-10 10:21:02,573] INFO [vfs_bot.py:206] Opening registration page after profile creation...
+[2025-12-10 10:21:02,698] INFO [vfs_bot.py:2103] Opening registration page: https://visa.vfsglobal.com/are/en/prt/register
+[2025-12-10 10:21:02,698] INFO [vfs_bot.py:2107] Visiting main page first to establish session...
+[2025-12-10 10:21:06,386] INFO [vfs_bot.py:2133] Waiting for page to fully load...
+[2025-12-10 10:21:06,585] WARNING [vfs_bot.py:2164] ⚠️ 403201 error detected, trying alternative approach...
+[2025-12-10 10:21:17,215] INFO [vfs_bot.py:2176] ✅ Registration page opened successfully
+[2025-12-10 10:21:17,215] INFO [vfs_bot.py:212] Starting automatic registration and activation...
+[2025-12-10 10:21:17,215] INFO [vfs_bot.py:2041] Opening registration window 1/4
+[2025-12-10 10:21:17,358] INFO [vfs_bot.py:1716] Using saved account: kozxiukv@storage-te.com
+[2025-12-10 10:21:17,359] INFO [vfs_bot.py:1756] Navigating to registration page: https://visa.vfsglobal.com/are/en/prt/register
+[2025-12-10 10:21:17,378] INFO [vfs_bot.py:1777] Visiting main page first to establish session...
+[2025-12-10 10:21:21,238] ERROR [vfs_bot.py:2014] ❌ Error during registration: Page.goto: Target page, context or browser has been closed
+[2025-12-10 10:21:21,240] WARNING [vfs_bot.py:2055] ⚠️ Window 1/4 registration/activation failed
+[2025-12-10 10:21:21,241] INFO [vfs_bot.py:2041] Opening registration window 2/4
+[2025-12-10 10:21:21,243] ERROR [vfs_bot.py:2057] ❌ Error in window 2/4: BrowserContext.new_page: Target page, context or browser has been closed
+[2025-12-10 10:21:21,244] INFO [vfs_bot.py:2041] Opening registration window 3/4
+[2025-12-10 10:21:21,247] ERROR [vfs_bot.py:2057] ❌ Error in window 3/4: BrowserContext.new_page: Target page, context or browser has been closed
+[2025-12-10 10:21:21,248] INFO [vfs_bot.py:2041] Opening registration window 4/4
+[2025-12-10 10:21:21,251] ERROR [vfs_bot.py:2057] ❌ Error in window 4/4: BrowserContext.new_page: Target page, context or browser has been closed
+[2025-12-10 10:21:21,252] INFO [vfs_bot.py:2061] Registration process completed: 0/4 successful
+[2025-12-10 10:21:21,279] INFO [vfs_bot.py:271] Stopped profile 33b89ee8-1a10-4c4e-b70a-e78d25b01f1b
+[2025-12-10 10:21:21,313] ERROR [run_vfs_bot.py:330] حدث خطأ غير متوقع: BrowserContext.new_page: Target page, context or browser has been closed
+Traceback (most recent call last):
+  File "C:\Users\Administrator\Desktop\vfs-appointment-bot-main-master\vfs_appointment_bot\run_vfs_bot.py", line 303, in main
+    appointment_found = vfs_bot.run(args)
+  File "C:\Users\Administrator\Desktop\vfs-appointment-bot-main-master\vfs_appointment_bot\vfs_bot\vfs_bot.py", line 223, in run
+    page = context.new_page()
+  File "C:\Python314\Lib\site-packages\playwright\sync_api\_generated.py", line 12880, in new_page
+    return mapping.from_impl(self._sync(self._impl_obj.new_page()))
+                             ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\site-packages\playwright\_impl\_sync_base.py", line 115, in _sync
+    return task.result()
+           ~~~~~~~~~~~^^
+  File "C:\Python314\Lib\site-packages\playwright\_impl\_browser_context.py", line 331, in new_page
+    return from_channel(await self._channel.send("newPage", None))
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\site-packages\playwright\_impl\_connection.py", line 69, in send
+    return await self._connection.wrap_api_call(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<3 lines>...
+    )
+    ^
+  File "C:\Python314\Lib\site-packages\playwright\_impl\_connection.py", line 559, in wrap_api_call
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+playwright._impl._errors.TargetClosedError: BrowserContext.new_page: Target page, context or browser has been closed
+[2025-12-10 10:23:55,313] INFO [run_vfs_bot.py:294] المحاولة رقم 1
+[2025-12-10 10:23:55,317] INFO [vfs_bot.py:148] Starting VFS Bot for AE-PT
+[2025-12-10 10:23:56,035] INFO [vfs_bot.py:1155] 🔍 Looking for unused profile in group 'VFS_Bot'...
+[2025-12-10 10:23:56,065] INFO [profile_manager.py:198] 📋 Profile status in group 'VFS_Bot':
+[2025-12-10 10:23:56,065] INFO [profile_manager.py:199]    Total profiles found: 3
+[2025-12-10 10:23:56,065] INFO [profile_manager.py:200]    Used profiles: 3
+[2025-12-10 10:23:56,065] INFO [profile_manager.py:205]    Unused profiles available: 0
+[2025-12-10 10:23:56,066] WARNING [profile_manager.py:213] ⚠️ No unused profiles found in group 'VFS_Bot'
+[2025-12-10 10:23:56,066] INFO [vfs_bot.py:1186] No unused profiles found in group 'VFS_Bot'. Creating new profile...
+[2025-12-10 10:23:56,067] INFO [vfs_bot.py:1350] Creating new Firefox profile with name: VFS_Bot_20251210_102356
+[2025-12-10 10:23:56,120] INFO [vfs_bot.py:1368] Could not get available versions, using GPM random version selection
+[2025-12-10 10:23:56,121] INFO [vfs_bot.py:1403] Creating Firefox profile with GPM random version selection
+[2025-12-10 10:23:56,121] INFO [vfs_bot.py:1406] Attempting to create Firefox profile with random version selection...
+[2025-12-10 10:23:56,841] INFO [vfs_bot.py:1437] ✅ Successfully created and saved Firefox profile 'VFS_Bot_20251210_102356' (ID: ff173b2a-d455-41dc-88e3-c1ae082e3d88) with random version (selected by GPM) with proxy: p.webshare.io:80:topqdsqw-AE-1...
+[2025-12-10 10:23:58,848] INFO [vfs_bot.py:1445] ✅ Profile ff173b2a-d455-41dc-88e3-c1ae082e3d88 verified in GPM
+[2025-12-10 10:23:58,849] INFO [profile_manager.py:42] ✅ Saved 4 used profiles to used_profiles.json
+[2025-12-10 10:23:58,849] INFO [profile_manager.py:64] ✅ Marked profile ff173b2a-d455-41dc-88e3-c1ae082e3d88 as used (Total: 4)
+[2025-12-10 10:23:58,853] INFO [vfs_bot.py:1198] Firefox profile verified successfully: ff173b2a-d455-41dc-88e3-c1ae082e3d88
+[2025-12-10 10:23:58,853] INFO [vfs_bot.py:780] Starting profile ff173b2a-d455-41dc-88e3-c1ae082e3d88 via GPM API...
+[2025-12-10 10:24:02,288] INFO [vfs_bot.py:834] ✅ Profile is using Chrome/Chromium
+[2025-12-10 10:24:02,290] INFO [vfs_bot.py:838] Extracted remote address: 127.0.0.1:59761, normalized to: http://127.0.0.1:59761
+[2025-12-10 10:24:02,291] INFO [vfs_bot.py:841] Waiting for browser to start...
+[2025-12-10 10:24:08,292] INFO [vfs_bot.py:856] ✅ Port 59761 is available and ready
+[2025-12-10 10:24:08,292] INFO [vfs_bot.py:863] Connecting to Chrome/Chromium via CDP: http://127.0.0.1:59761
+[2025-12-10 10:24:08,400] INFO [vfs_bot.py:876] Using existing browser context
+[2025-12-10 10:24:08,612] INFO [vfs_bot.py:932] Found 1 existing page(s) in context
+[2025-12-10 10:24:08,612] INFO [vfs_bot.py:936] ✅ Successfully connected to GPM profile ff173b2a-d455-41dc-88e3-c1ae082e3d88 via API/Playwright (Chrome/Chromium)
+[2025-12-10 10:24:08,612] INFO [vfs_bot.py:206] Opening registration page after profile creation...
+[2025-12-10 10:24:08,701] INFO [vfs_bot.py:2103] Opening registration page: https://visa.vfsglobal.com/are/en/prt/register
+[2025-12-10 10:24:08,701] INFO [vfs_bot.py:2107] Visiting main page first to establish session...
+[2025-12-10 10:24:13,596] INFO [vfs_bot.py:2133] Waiting for page to fully load...
+[2025-12-10 10:24:15,945] INFO [vfs_bot.py:2176] ✅ Registration page opened successfully
+[2025-12-10 10:24:15,945] INFO [vfs_bot.py:212] Starting automatic registration and activation...
+[2025-12-10 10:24:15,945] INFO [vfs_bot.py:2041] Opening registration window 1/4
+[2025-12-10 10:24:16,143] INFO [vfs_bot.py:1716] Using saved account: kozxiukv@storage-te.com
+[2025-12-10 10:24:16,156] INFO [vfs_bot.py:1756] Navigating to registration page: https://visa.vfsglobal.com/are/en/prt/register
+[2025-12-10 10:24:16,178] INFO [vfs_bot.py:1777] Visiting main page first to establish session...
+[2025-12-10 10:24:19,597] WARNING [vfs_bot.py:1826] ⚠️ 403201 error detected, trying alternative approach...
+[2025-12-10 10:24:19,884] INFO [run_vfs_bot.py:326] تم إيقاف البوت بواسطة المستخدم
+[2025-12-10 10:26:25,271] INFO [run_vfs_bot.py:294] المحاولة رقم 1
+[2025-12-10 10:26:25,273] INFO [vfs_bot.py:148] Starting VFS Bot for AE-PT
+[2025-12-10 10:26:25,986] INFO [vfs_bot.py:1155] 🔍 Looking for unused profile in group 'VFS_Bot'...
+[2025-12-10 10:26:26,027] INFO [profile_manager.py:198] 📋 Profile status in group 'VFS_Bot':
+[2025-12-10 10:26:26,033] INFO [profile_manager.py:199]    Total profiles found: 4
+[2025-12-10 10:26:26,034] INFO [profile_manager.py:200]    Used profiles: 4
+[2025-12-10 10:26:26,037] INFO [profile_manager.py:205]    Unused profiles available: 0
+[2025-12-10 10:26:26,038] WARNING [profile_manager.py:213] ⚠️ No unused profiles found in group 'VFS_Bot'
+[2025-12-10 10:26:26,038] INFO [vfs_bot.py:1186] No unused profiles found in group 'VFS_Bot'. Creating new profile...
+[2025-12-10 10:26:26,040] INFO [vfs_bot.py:1350] Creating new Firefox profile with name: VFS_Bot_20251210_102626
+[2025-12-10 10:26:26,090] INFO [vfs_bot.py:1368] Could not get available versions, using GPM random version selection
+[2025-12-10 10:26:26,091] INFO [vfs_bot.py:1403] Creating Firefox profile with GPM random version selection
+[2025-12-10 10:26:26,091] INFO [vfs_bot.py:1406] Attempting to create Firefox profile with random version selection...
+[2025-12-10 10:26:26,860] INFO [vfs_bot.py:1437] ✅ Successfully created and saved Firefox profile 'VFS_Bot_20251210_102626' (ID: 62463dac-6391-4ab9-8c24-e21c7e96f1f1) with random version (selected by GPM) with proxy: p.webshare.io:80:topqdsqw-AE-1...
+[2025-12-10 10:26:28,866] INFO [vfs_bot.py:1445] ✅ Profile 62463dac-6391-4ab9-8c24-e21c7e96f1f1 verified in GPM
+[2025-12-10 10:26:28,869] INFO [profile_manager.py:42] ✅ Saved 5 used profiles to used_profiles.json
+[2025-12-10 10:26:28,870] INFO [profile_manager.py:64] ✅ Marked profile 62463dac-6391-4ab9-8c24-e21c7e96f1f1 as used (Total: 5)
+[2025-12-10 10:26:28,874] INFO [vfs_bot.py:1198] Firefox profile verified successfully: 62463dac-6391-4ab9-8c24-e21c7e96f1f1
+[2025-12-10 10:26:28,874] INFO [vfs_bot.py:780] Starting profile 62463dac-6391-4ab9-8c24-e21c7e96f1f1 via GPM API...
+[2025-12-10 10:26:29,745] INFO [vfs_bot.py:834] ✅ Profile is using Chrome/Chromium
+[2025-12-10 10:26:29,748] INFO [vfs_bot.py:838] Extracted remote address: 127.0.0.1:65203, normalized to: http://127.0.0.1:65203
+[2025-12-10 10:26:29,749] INFO [vfs_bot.py:841] Waiting for browser to start...
+[2025-12-10 10:26:30,653] INFO [run_vfs_bot.py:326] تم إيقاف البوت بواسطة المستخدم
+[2025-12-10 10:27:21,787] INFO [run_vfs_bot.py:294] المحاولة رقم 1
+[2025-12-10 10:27:21,794] INFO [vfs_bot.py:148] Starting VFS Bot for AE-PT
+[2025-12-10 10:27:22,453] INFO [vfs_bot.py:1155] 🔍 Looking for unused profile in group 'VFS_Bot'...
+[2025-12-10 10:27:22,522] INFO [profile_manager.py:198] 📋 Profile status in group 'VFS_Bot':
+[2025-12-10 10:27:22,522] INFO [profile_manager.py:199]    Total profiles found: 0
+[2025-12-10 10:27:22,523] INFO [profile_manager.py:200]    Used profiles: 5
+[2025-12-10 10:27:22,523] INFO [profile_manager.py:205]    Unused profiles available: 0
+[2025-12-10 10:27:22,524] WARNING [profile_manager.py:213] ⚠️ No unused profiles found in group 'VFS_Bot'
+[2025-12-10 10:27:22,534] INFO [vfs_bot.py:1186] No unused profiles found in group 'VFS_Bot'. Creating new profile...
+[2025-12-10 10:27:22,536] INFO [vfs_bot.py:1350] Creating new Firefox profile with name: VFS_Bot_20251210_102722
+[2025-12-10 10:27:22,598] INFO [vfs_bot.py:1368] Could not get available versions, using GPM random version selection
+[2025-12-10 10:27:22,599] INFO [vfs_bot.py:1403] Creating Firefox profile with GPM random version selection
+[2025-12-10 10:27:22,599] INFO [vfs_bot.py:1406] Attempting to create Firefox profile with random version selection...
+[2025-12-10 10:27:23,159] INFO [vfs_bot.py:1437] ✅ Successfully created and saved Firefox profile 'VFS_Bot_20251210_102722' (ID: 82eb9983-6a0f-409a-9d2a-9c11ab9c9595) with random version (selected by GPM) with proxy: p.webshare.io:80:topqdsqw-AE-1...
+[2025-12-10 10:27:24,867] INFO [run_vfs_bot.py:326] تم إيقاف البوت بواسطة المستخدم
+[2025-12-10 10:29:37,735] INFO [run_vfs_bot.py:294] المحاولة رقم 1
+[2025-12-10 10:29:37,738] INFO [vfs_bot.py:148] Starting VFS Bot for AE-PT
+[2025-12-10 10:29:38,568] INFO [vfs_bot.py:1155] 🔍 Looking for unused profile in group 'VFS_Bot'...
+[2025-12-10 10:29:38,582] INFO [profile_manager.py:171] ✅ Found 6 profiles using group_id=2
+[2025-12-10 10:29:38,582] INFO [profile_manager.py:234] 📋 Profile status in group 'VFS_Bot':
+[2025-12-10 10:29:38,582] INFO [profile_manager.py:235]    Total profiles found: 6
+[2025-12-10 10:29:38,582] INFO [profile_manager.py:236]    Used profiles: 5
+[2025-12-10 10:29:38,583] INFO [profile_manager.py:241]    Unused profiles available: 1
+[2025-12-10 10:29:38,583] INFO [profile_manager.py:246] ✅ Selected unused profile: 82eb9983-6a0f-409a-9d2a-9c11ab9c9595
+[2025-12-10 10:29:38,589] INFO [vfs_bot.py:1161] ✅ Found and verified unused profile: 82eb9983-6a0f-409a-9d2a-9c11ab9c9595
+[2025-12-10 10:29:38,592] INFO [profile_manager.py:42] ✅ Saved 6 used profiles to used_profiles.json
+[2025-12-10 10:29:38,594] INFO [profile_manager.py:64] ✅ Marked profile 82eb9983-6a0f-409a-9d2a-9c11ab9c9595 as used (Total: 6)
+[2025-12-10 10:29:38,618] INFO [profile_manager.py:171] ✅ Found 6 profiles using group_id=2
+[2025-12-10 10:29:38,620] INFO [vfs_bot.py:1166] 📊 Profile usage: 6/6 used | 0 remaining
+[2025-12-10 10:29:38,622] INFO [vfs_bot.py:780] Starting profile 82eb9983-6a0f-409a-9d2a-9c11ab9c9595 via GPM API...
+[2025-12-10 10:29:39,640] INFO [vfs_bot.py:834] ✅ Profile is using Chrome/Chromium
+[2025-12-10 10:29:39,651] INFO [vfs_bot.py:838] Extracted remote address: 127.0.0.1:61495, normalized to: http://127.0.0.1:61495
+[2025-12-10 10:29:39,652] INFO [vfs_bot.py:841] Waiting for browser to start...
+[2025-12-10 10:29:45,653] INFO [vfs_bot.py:856] ✅ Port 61495 is available and ready
+[2025-12-10 10:29:45,656] INFO [vfs_bot.py:863] Connecting to Chrome/Chromium via CDP: http://127.0.0.1:61495
+[2025-12-10 10:29:45,788] INFO [vfs_bot.py:876] Using existing browser context
+[2025-12-10 10:29:46,424] INFO [vfs_bot.py:936] ✅ Successfully connected to GPM profile 82eb9983-6a0f-409a-9d2a-9c11ab9c9595 via API/Playwright (Chrome/Chromium)
+[2025-12-10 10:29:46,425] INFO [vfs_bot.py:206] Opening registration page after profile creation...
+[2025-12-10 10:29:46,691] INFO [vfs_bot.py:2103] Opening registration page: https://visa.vfsglobal.com/are/en/prt/register
+[2025-12-10 10:29:46,701] INFO [vfs_bot.py:2107] Visiting main page first to establish session...
+[2025-12-10 10:29:49,801] ERROR [vfs_bot.py:2178] ❌ Error opening registration page: Page.goto: Target page, context or browser has been closed
+[2025-12-10 10:29:49,803] INFO [vfs_bot.py:212] Starting automatic registration and activation...
+[2025-12-10 10:29:49,806] INFO [vfs_bot.py:2041] Opening registration window 1/4
+[2025-12-10 10:29:50,097] INFO [vfs_bot.py:1716] Using saved account: kozxiukv@storage-te.com
+[2025-12-10 10:29:50,112] INFO [vfs_bot.py:1756] Navigating to registration page: https://visa.vfsglobal.com/are/en/prt/register
+[2025-12-10 10:29:50,130] INFO [vfs_bot.py:1777] Visiting main page first to establish session...
+[2025-12-10 10:29:50,983] INFO [vfs_bot.py:271] Stopped profile 82eb9983-6a0f-409a-9d2a-9c11ab9c9595
+[2025-12-10 10:29:51,020] INFO [run_vfs_bot.py:326] تم إيقاف البوت بواسطة المستخدم
+[2025-12-10 10:30:20,930] INFO [run_vfs_bot.py:294] المحاولة رقم 1
+[2025-12-10 10:30:20,942] INFO [vfs_bot.py:148] Starting VFS Bot for AE-PT
+[2025-12-10 10:30:21,738] INFO [vfs_bot.py:1155] 🔍 Looking for unused profile in group '2'...
+[2025-12-10 10:30:21,739] INFO [profile_manager.py:144] Using group_id directly: 2
+[2025-12-10 10:30:21,751] INFO [profile_manager.py:171] ✅ Found 6 profiles using group_id=2
+[2025-12-10 10:30:21,751] INFO [profile_manager.py:144] Using group_id directly: 2
+[2025-12-10 10:30:21,758] INFO [profile_manager.py:171] ✅ Found 6 profiles using group_id=2
+[2025-12-10 10:30:21,758] INFO [profile_manager.py:260] 📋 Profile status in group '2':
+[2025-12-10 10:30:21,758] INFO [profile_manager.py:261]    Total profiles found: 6
+[2025-12-10 10:30:21,759] INFO [profile_manager.py:262]    Used profiles: 6
+[2025-12-10 10:30:21,760] INFO [profile_manager.py:267]    Unused profiles available: 0
+[2025-12-10 10:30:21,760] WARNING [profile_manager.py:275] ⚠️ No unused profiles found in group '2'
+[2025-12-10 10:30:21,760] INFO [vfs_bot.py:1186] No unused profiles found in group '2'. Creating new profile...
+[2025-12-10 10:30:21,761] INFO [vfs_bot.py:1350] Creating new Firefox profile with name: VFS_Bot_20251210_103021
+[2025-12-10 10:30:21,847] INFO [vfs_bot.py:1368] Could not get available versions, using GPM random version selection
+[2025-12-10 10:30:21,848] INFO [vfs_bot.py:1403] Creating Firefox profile with GPM random version selection
+[2025-12-10 10:30:21,848] INFO [vfs_bot.py:1406] Attempting to create Firefox profile with random version selection...
+[2025-12-10 10:30:22,896] INFO [vfs_bot.py:1437] ✅ Successfully created and saved Firefox profile 'VFS_Bot_20251210_103021' (ID: 9449df36-8723-4225-997b-db942218cd12) with random version (selected by GPM) with proxy: p.webshare.io:80:topqdsqw-AE-1...
+[2025-12-10 10:30:24,904] INFO [vfs_bot.py:1445] ✅ Profile 9449df36-8723-4225-997b-db942218cd12 verified in GPM
+[2025-12-10 10:30:24,906] INFO [profile_manager.py:42] ✅ Saved 7 used profiles to used_profiles.json
+[2025-12-10 10:30:24,906] INFO [profile_manager.py:64] ✅ Marked profile 9449df36-8723-4225-997b-db942218cd12 as used (Total: 7)
+[2025-12-10 10:30:24,910] INFO [vfs_bot.py:1198] Firefox profile verified successfully: 9449df36-8723-4225-997b-db942218cd12
+[2025-12-10 10:30:24,910] INFO [vfs_bot.py:780] Starting profile 9449df36-8723-4225-997b-db942218cd12 via GPM API...
+[2025-12-10 10:30:25,832] INFO [vfs_bot.py:834] ✅ Profile is using Chrome/Chromium
+[2025-12-10 10:30:25,848] INFO [vfs_bot.py:838] Extracted remote address: 127.0.0.1:61528, normalized to: http://127.0.0.1:61528
+[2025-12-10 10:30:25,861] INFO [vfs_bot.py:841] Waiting for browser to start...
+[2025-12-10 10:30:28,983] INFO [run_vfs_bot.py:326] تم إيقاف البوت بواسطة المستخدم
+[2025-12-10 10:30:55,512] INFO [run_vfs_bot.py:294] المحاولة رقم 1
+[2025-12-10 10:30:55,513] INFO [vfs_bot.py:148] Starting VFS Bot for AE-PT
+[2025-12-10 10:30:56,249] INFO [vfs_bot.py:1160] 🔍 Looking for unused profile in group '2'...
+[2025-12-10 10:30:56,251] INFO [profile_manager.py:144] Using group_id directly: 2
+[2025-12-10 10:30:56,258] INFO [profile_manager.py:171] ✅ Found 7 profiles using group_id=2
+[2025-12-10 10:30:56,258] INFO [profile_manager.py:144] Using group_id directly: 2
+[2025-12-10 10:30:56,265] INFO [profile_manager.py:171] ✅ Found 7 profiles using group_id=2
+[2025-12-10 10:30:56,265] INFO [profile_manager.py:260] 📋 Profile status in group '2':
+[2025-12-10 10:30:56,266] INFO [profile_manager.py:261]    Total profiles found: 7
+[2025-12-10 10:30:56,266] INFO [profile_manager.py:262]    Used profiles: 7
+[2025-12-10 10:30:56,266] INFO [profile_manager.py:267]    Unused profiles available: 0
+[2025-12-10 10:30:56,266] WARNING [profile_manager.py:275] ⚠️ No unused profiles found in group '2'
+[2025-12-10 10:30:56,267] INFO [vfs_bot.py:1191] No unused profiles found in group 'VFS_Bot'. Creating new profile...
+[2025-12-10 10:30:56,267] INFO [vfs_bot.py:1355] Creating new Firefox profile with name: VFS_Bot_20251210_103056
+[2025-12-10 10:30:56,323] INFO [vfs_bot.py:1373] Could not get available versions, using GPM random version selection
+[2025-12-10 10:30:56,325] INFO [vfs_bot.py:1408] Creating Firefox profile with GPM random version selection
+[2025-12-10 10:30:56,325] INFO [vfs_bot.py:1411] Attempting to create Firefox profile with random version selection...
+[2025-12-10 10:30:57,414] INFO [vfs_bot.py:1442] ✅ Successfully created and saved Firefox profile 'VFS_Bot_20251210_103056' (ID: 651ae92f-0390-4932-a20b-c658bedec550) with random version (selected by GPM) with proxy: p.webshare.io:80:topqdsqw-AE-1...
+[2025-12-10 10:30:59,422] INFO [vfs_bot.py:1450] ✅ Profile 651ae92f-0390-4932-a20b-c658bedec550 verified in GPM
+[2025-12-10 10:30:59,423] INFO [profile_manager.py:42] ✅ Saved 8 used profiles to used_profiles.json
+[2025-12-10 10:30:59,423] INFO [profile_manager.py:64] ✅ Marked profile 651ae92f-0390-4932-a20b-c658bedec550 as used (Total: 8)
+[2025-12-10 10:30:59,426] INFO [vfs_bot.py:1203] Firefox profile verified successfully: 651ae92f-0390-4932-a20b-c658bedec550
+[2025-12-10 10:30:59,426] INFO [vfs_bot.py:780] Starting profile 651ae92f-0390-4932-a20b-c658bedec550 via GPM API...
+[2025-12-10 10:31:00,226] INFO [vfs_bot.py:834] ✅ Profile is using Chrome/Chromium
+[2025-12-10 10:31:00,229] INFO [vfs_bot.py:838] Extracted remote address: 127.0.0.1:57836, normalized to: http://127.0.0.1:57836
+[2025-12-10 10:31:00,229] INFO [vfs_bot.py:841] Waiting for browser to start...
+[2025-12-10 10:31:04,276] INFO [run_vfs_bot.py:326] تم إيقاف البوت بواسطة المستخدم
+[2025-12-10 10:32:35,301] INFO [run_vfs_bot.py:294] المحاولة رقم 1
+[2025-12-10 10:32:35,318] INFO [vfs_bot.py:148] Starting VFS Bot for AE-PT
+[2025-12-10 10:32:36,204] INFO [vfs_bot.py:1160] 🔍 Looking for unused profile in group '2'...
+[2025-12-10 10:32:36,205] INFO [profile_manager.py:144] Using group_id directly: 2
+[2025-12-10 10:32:36,215] INFO [profile_manager.py:171] ✅ Found 8 profiles using group_id=2
+[2025-12-10 10:32:36,216] INFO [profile_manager.py:144] Using group_id directly: 2
+[2025-12-10 10:32:36,223] INFO [profile_manager.py:171] ✅ Found 8 profiles using group_id=2
+[2025-12-10 10:32:36,225] INFO [profile_manager.py:260] 📋 Profile status in group '2':
+[2025-12-10 10:32:36,225] INFO [profile_manager.py:261]    Total profiles found: 8
+[2025-12-10 10:32:36,225] INFO [profile_manager.py:262]    Used profiles: 8
+[2025-12-10 10:32:36,225] INFO [profile_manager.py:267]    Unused profiles available: 0
+[2025-12-10 10:32:36,226] WARNING [profile_manager.py:275] ⚠️ No unused profiles found in group '2'
+[2025-12-10 10:32:36,226] INFO [profile_manager.py:144] Using group_id directly: 2
+[2025-12-10 10:32:36,235] INFO [profile_manager.py:171] ✅ Found 8 profiles using group_id=2
+[2025-12-10 10:32:36,237] WARNING [vfs_bot.py:1194] ⚠️ All 8 profiles in group '2' are marked as used.
+[2025-12-10 10:32:36,237] INFO [vfs_bot.py:1195] 🔄 Resetting used profiles list to reuse existing profiles...
+[2025-12-10 10:32:36,239] INFO [profile_manager.py:42] ✅ Saved 0 used profiles to used_profiles.json
+[2025-12-10 10:32:36,240] INFO [profile_manager.py:281] ✅ Reset used profiles list
+[2025-12-10 10:32:36,257] INFO [profile_manager.py:144] Using group_id directly: 2
+[2025-12-10 10:32:36,264] INFO [profile_manager.py:171] ✅ Found 8 profiles using group_id=2
+[2025-12-10 10:32:36,266] INFO [profile_manager.py:144] Using group_id directly: 2
+[2025-12-10 10:32:36,285] INFO [profile_manager.py:171] ✅ Found 8 profiles using group_id=2
+[2025-12-10 10:32:36,286] INFO [profile_manager.py:260] 📋 Profile status in group '2':
+[2025-12-10 10:32:36,286] INFO [profile_manager.py:261]    Total profiles found: 8
+[2025-12-10 10:32:36,287] INFO [profile_manager.py:262]    Used profiles: 0
+[2025-12-10 10:32:36,287] INFO [profile_manager.py:267]    Unused profiles available: 8
+[2025-12-10 10:32:36,287] INFO [profile_manager.py:272] ✅ Selected unused profile: 651ae92f-0390-4932-a20b-c658bedec550
+[2025-12-10 10:32:36,290] INFO [vfs_bot.py:1202] ✅ Found unused profile after reset: 651ae92f-0390-4932-a20b-c658bedec550
+[2025-12-10 10:32:36,292] INFO [profile_manager.py:42] ✅ Saved 1 used profiles to used_profiles.json
+[2025-12-10 10:32:36,293] INFO [profile_manager.py:64] ✅ Marked profile 651ae92f-0390-4932-a20b-c658bedec550 as used (Total: 1)
+[2025-12-10 10:32:36,311] INFO [vfs_bot.py:1205] 📊 Profile usage: 1/8 profiles used
+[2025-12-10 10:32:36,316] INFO [vfs_bot.py:780] Starting profile 651ae92f-0390-4932-a20b-c658bedec550 via GPM API...
+[2025-12-10 10:32:36,332] INFO [vfs_bot.py:834] ✅ Profile is using Chrome/Chromium
+[2025-12-10 10:32:36,341] INFO [vfs_bot.py:838] Extracted remote address: 127.0.0.1:57836, normalized to: http://127.0.0.1:57836
+[2025-12-10 10:32:36,343] INFO [vfs_bot.py:841] Waiting for browser to start...
+[2025-12-10 10:32:42,345] INFO [vfs_bot.py:856] ✅ Port 57836 is available and ready
+[2025-12-10 10:32:42,345] INFO [vfs_bot.py:863] Connecting to Chrome/Chromium via CDP: http://127.0.0.1:57836
+[2025-12-10 10:32:42,409] INFO [vfs_bot.py:876] Using existing browser context
+[2025-12-10 10:32:42,416] INFO [vfs_bot.py:936] ✅ Successfully connected to GPM profile 651ae92f-0390-4932-a20b-c658bedec550 via API/Playwright (Chrome/Chromium)
+[2025-12-10 10:32:42,417] INFO [vfs_bot.py:206] Opening registration page after profile creation...
+[2025-12-10 10:32:42,721] INFO [vfs_bot.py:2131] Opening registration page: https://visa.vfsglobal.com/are/en/prt/register
+[2025-12-10 10:32:42,742] INFO [vfs_bot.py:2135] Visiting main page first to establish session...
+[2025-12-10 10:32:46,652] INFO [vfs_bot.py:2161] Waiting for page to fully load...
+[2025-12-10 10:32:46,770] WARNING [vfs_bot.py:2192] ⚠️ 403201 error detected, trying alternative approach...
+[2025-12-10 10:32:49,518] INFO [vfs_bot.py:271] Stopped profile 651ae92f-0390-4932-a20b-c658bedec550
+[2025-12-10 10:32:49,533] INFO [run_vfs_bot.py:326] تم إيقاف البوت بواسطة المستخدم
+[2025-12-10 10:33:18,680] INFO [run_vfs_bot.py:294] المحاولة رقم 1
+[2025-12-10 10:33:18,687] INFO [vfs_bot.py:148] Starting VFS Bot for AE-PT
+[2025-12-10 10:33:19,354] INFO [vfs_bot.py:1160] 🔍 Looking for unused profile in group '2'...
+[2025-12-10 10:33:19,355] INFO [profile_manager.py:144] Using group_id directly: 2
+[2025-12-10 10:33:19,362] INFO [profile_manager.py:171] ✅ Found 8 profiles using group_id=2
+[2025-12-10 10:33:19,363] INFO [profile_manager.py:144] Using group_id directly: 2
+[2025-12-10 10:33:19,371] INFO [profile_manager.py:171] ✅ Found 8 profiles using group_id=2
+[2025-12-10 10:33:19,371] INFO [profile_manager.py:260] 📋 Profile status in group '2':
+[2025-12-10 10:33:19,372] INFO [profile_manager.py:261]    Total profiles found: 8
+[2025-12-10 10:33:19,372] INFO [profile_manager.py:262]    Used profiles: 1
+[2025-12-10 10:33:19,372] INFO [profile_manager.py:267]    Unused profiles available: 7
+[2025-12-10 10:33:19,373] INFO [profile_manager.py:272] ✅ Selected unused profile: 9449df36-8723-4225-997b-db942218cd12
+[2025-12-10 10:33:19,376] INFO [vfs_bot.py:1166] ✅ Found and verified unused profile: 9449df36-8723-4225-997b-db942218cd12
+[2025-12-10 10:33:19,378] INFO [profile_manager.py:42] ✅ Saved 2 used profiles to used_profiles.json
+[2025-12-10 10:33:19,378] INFO [profile_manager.py:64] ✅ Marked profile 9449df36-8723-4225-997b-db942218cd12 as used (Total: 2)
+[2025-12-10 10:33:19,392] INFO [profile_manager.py:144] Using group_id directly: 2
+[2025-12-10 10:33:19,408] INFO [profile_manager.py:171] ✅ Found 8 profiles using group_id=2
+[2025-12-10 10:33:19,408] INFO [vfs_bot.py:1171] 📊 Profile usage: 2/8 used | 6 remaining
+[2025-12-10 10:33:19,410] INFO [vfs_bot.py:780] Starting profile 9449df36-8723-4225-997b-db942218cd12 via GPM API...
+[2025-12-10 10:33:20,135] INFO [vfs_bot.py:831] ✅ Profile is using Firefox
+[2025-12-10 10:33:20,136] INFO [vfs_bot.py:838] Extracted remote address: 127.0.0.1:, normalized to: http://127.0.0.1:9222
+[2025-12-10 10:33:20,136] INFO [vfs_bot.py:841] Waiting for browser to start...
+[2025-12-10 10:33:30,137] INFO [vfs_bot.py:863] Connecting to Firefox via CDP: http://127.0.0.1:9222
+[2025-12-10 10:33:30,176] WARNING [vfs_bot.py:941] Connection attempt 1/12 failed. Retrying after 4 seconds...
+[2025-12-10 10:33:34,182] WARNING [vfs_bot.py:941] Connection attempt 2/12 failed. Retrying after 4 seconds...
+[2025-12-10 10:33:38,199] WARNING [vfs_bot.py:941] Connection attempt 3/12 failed. Retrying after 4 seconds...
+[2025-12-10 10:33:42,205] WARNING [vfs_bot.py:941] Connection attempt 4/12 failed. Retrying after 4 seconds...
+[2025-12-10 10:33:46,211] WARNING [vfs_bot.py:941] Connection attempt 5/12 failed. Retrying after 4 seconds...
+[2025-12-10 10:33:50,218] WARNING [vfs_bot.py:941] Connection attempt 6/12 failed. Retrying after 4 seconds...
+[2025-12-10 10:33:54,255] WARNING [vfs_bot.py:941] Connection attempt 7/12 failed. Retrying after 4 seconds...
+[2025-12-10 10:33:58,293] WARNING [vfs_bot.py:941] Connection attempt 8/12 failed. Retrying after 4 seconds...
+[2025-12-10 10:34:02,306] WARNING [vfs_bot.py:941] Connection attempt 9/12 failed. Retrying after 4 seconds...
+[2025-12-10 10:34:06,315] WARNING [vfs_bot.py:941] Connection attempt 10/12 failed. Retrying after 4 seconds...
+[2025-12-10 10:34:10,323] WARNING [vfs_bot.py:941] Connection attempt 11/12 failed. Retrying after 4 seconds...
+[2025-12-10 10:34:14,328] INFO [vfs_bot.py:780] Starting profile 9449df36-8723-4225-997b-db942218cd12 via GPM API...
+[2025-12-10 10:34:21,021] INFO [vfs_bot.py:831] ✅ Profile is using Firefox
+[2025-12-10 10:34:21,021] INFO [vfs_bot.py:838] Extracted remote address: 127.0.0.1:, normalized to: http://127.0.0.1:9222
+[2025-12-10 10:34:21,022] INFO [vfs_bot.py:841] Waiting for browser to start...
+[2025-12-10 10:34:25,874] INFO [run_vfs_bot.py:326] تم إيقاف البوت بواسطة المستخدم
+[2025-12-10 10:35:01,486] INFO [run_vfs_bot.py:294] المحاولة رقم 1
+[2025-12-10 10:35:01,489] INFO [vfs_bot.py:148] Starting VFS Bot for AE-PT
+[2025-12-10 10:35:02,423] INFO [vfs_bot.py:1169] 🔍 Looking for unused profile in group '2'...
+[2025-12-10 10:35:02,424] INFO [profile_manager.py:144] Using group_id directly: 2
+[2025-12-10 10:35:02,432] INFO [profile_manager.py:171] ✅ Found 8 profiles using group_id=2
+[2025-12-10 10:35:02,433] INFO [profile_manager.py:144] Using group_id directly: 2
+[2025-12-10 10:35:02,443] INFO [profile_manager.py:171] ✅ Found 8 profiles using group_id=2
+[2025-12-10 10:35:02,446] INFO [profile_manager.py:260] 📋 Profile status in group '2':
+[2025-12-10 10:35:02,446] INFO [profile_manager.py:261]    Total profiles found: 8
+[2025-12-10 10:35:02,446] INFO [profile_manager.py:262]    Used profiles: 2
+[2025-12-10 10:35:02,446] INFO [profile_manager.py:267]    Unused profiles available: 6
+[2025-12-10 10:35:02,447] INFO [profile_manager.py:272] ✅ Selected unused profile: 82eb9983-6a0f-409a-9d2a-9c11ab9c9595
+[2025-12-10 10:35:02,452] INFO [vfs_bot.py:1175] ✅ Found and verified unused profile: 82eb9983-6a0f-409a-9d2a-9c11ab9c9595
+[2025-12-10 10:35:02,454] INFO [profile_manager.py:42] ✅ Saved 3 used profiles to used_profiles.json
+[2025-12-10 10:35:02,455] INFO [profile_manager.py:64] ✅ Marked profile 82eb9983-6a0f-409a-9d2a-9c11ab9c9595 as used (Total: 3)
+[2025-12-10 10:35:02,481] INFO [profile_manager.py:144] Using group_id directly: 2
+[2025-12-10 10:35:02,502] INFO [profile_manager.py:171] ✅ Found 8 profiles using group_id=2
+[2025-12-10 10:35:02,503] INFO [vfs_bot.py:1180] 📊 Profile usage: 3/8 used | 5 remaining
+[2025-12-10 10:35:02,506] INFO [vfs_bot.py:780] Starting profile 82eb9983-6a0f-409a-9d2a-9c11ab9c9595 via GPM API...
+[2025-12-10 10:35:03,778] INFO [vfs_bot.py:831] ✅ Profile is using Firefox
+[2025-12-10 10:35:03,784] INFO [vfs_bot.py:838] Extracted remote address: 127.0.0.1:, normalized to: http://127.0.0.1:9222
+[2025-12-10 10:35:03,787] INFO [vfs_bot.py:841] Waiting for browser to start...
+[2025-12-10 10:35:13,788] INFO [vfs_bot.py:863] Connecting to Firefox via CDP: http://127.0.0.1:9222
+[2025-12-10 10:35:13,845] WARNING [vfs_bot.py:950] Connection attempt 1/12 failed. Retrying after 4 seconds...
+[2025-12-10 10:35:17,853] WARNING [vfs_bot.py:950] Connection attempt 2/12 failed. Retrying after 4 seconds...
+[2025-12-10 10:35:21,861] WARNING [vfs_bot.py:950] Connection attempt 3/12 failed. Retrying after 4 seconds...
+[2025-12-10 10:35:22,955] INFO [run_vfs_bot.py:326] تم إيقاف البوت بواسطة المستخدم
+[2025-12-10 10:35:29,278] INFO [run_vfs_bot.py:294] المحاولة رقم 1
+[2025-12-10 10:35:29,281] INFO [vfs_bot.py:148] Starting VFS Bot for AE-PT
+[2025-12-10 10:35:29,958] INFO [vfs_bot.py:1173] 🔍 Looking for unused profile in group '2'...
+[2025-12-10 10:35:29,958] INFO [profile_manager.py:144] Using group_id directly: 2
+[2025-12-10 10:35:29,964] INFO [profile_manager.py:171] ✅ Found 8 profiles using group_id=2
+[2025-12-10 10:35:29,965] INFO [profile_manager.py:144] Using group_id directly: 2
+[2025-12-10 10:35:29,972] INFO [profile_manager.py:171] ✅ Found 8 profiles using group_id=2
+[2025-12-10 10:35:29,972] INFO [profile_manager.py:260] 📋 Profile status in group '2':
+[2025-12-10 10:35:29,972] INFO [profile_manager.py:261]    Total profiles found: 8
+[2025-12-10 10:35:29,972] INFO [profile_manager.py:262]    Used profiles: 3
+[2025-12-10 10:35:29,973] INFO [profile_manager.py:267]    Unused profiles available: 5
+[2025-12-10 10:35:29,973] INFO [profile_manager.py:272] ✅ Selected unused profile: 62463dac-6391-4ab9-8c24-e21c7e96f1f1
+[2025-12-10 10:35:29,976] INFO [vfs_bot.py:1179] ✅ Found and verified unused profile: 62463dac-6391-4ab9-8c24-e21c7e96f1f1
+[2025-12-10 10:35:29,977] INFO [profile_manager.py:42] ✅ Saved 4 used profiles to used_profiles.json
+[2025-12-10 10:35:29,977] INFO [profile_manager.py:64] ✅ Marked profile 62463dac-6391-4ab9-8c24-e21c7e96f1f1 as used (Total: 4)
+[2025-12-10 10:35:29,989] INFO [profile_manager.py:144] Using group_id directly: 2
+[2025-12-10 10:35:30,003] INFO [profile_manager.py:171] ✅ Found 8 profiles using group_id=2
+[2025-12-10 10:35:30,003] INFO [vfs_bot.py:1184] 📊 Profile usage: 4/8 used | 4 remaining
+[2025-12-10 10:35:30,005] INFO [vfs_bot.py:780] Starting profile 62463dac-6391-4ab9-8c24-e21c7e96f1f1 via GPM API...
+[2025-12-10 10:35:31,595] INFO [vfs_bot.py:831] ✅ Profile is using Firefox
+[2025-12-10 10:35:31,597] INFO [vfs_bot.py:838] Extracted remote address: 127.0.0.1:, normalized to: http://127.0.0.1:9222
+[2025-12-10 10:35:31,597] INFO [vfs_bot.py:845] Waiting for browser to start...
+[2025-12-10 10:35:41,597] INFO [vfs_bot.py:867] Connecting to Firefox via CDP: http://127.0.0.1:9222
+[2025-12-10 10:35:41,638] WARNING [vfs_bot.py:954] Connection attempt 1/12 failed. Retrying after 4 seconds...
+[2025-12-10 10:35:45,647] WARNING [vfs_bot.py:954] Connection attempt 2/12 failed. Retrying after 4 seconds...
+[2025-12-10 10:35:49,659] WARNING [vfs_bot.py:954] Connection attempt 3/12 failed. Retrying after 4 seconds...
+[2025-12-10 10:35:53,758] WARNING [vfs_bot.py:954] Connection attempt 4/12 failed. Retrying after 4 seconds...
+[2025-12-10 10:35:54,406] INFO [run_vfs_bot.py:326] تم إيقاف البوت بواسطة المستخدم
+[2025-12-10 10:36:30,345] INFO [run_vfs_bot.py:294] المحاولة رقم 1
+[2025-12-10 10:36:30,348] INFO [vfs_bot.py:148] Starting VFS Bot for AE-PT
+[2025-12-10 10:36:31,094] INFO [vfs_bot.py:1188] 🔍 Looking for unused profile in group '2'...
+[2025-12-10 10:36:31,094] INFO [profile_manager.py:144] Using group_id directly: 2
+[2025-12-10 10:36:31,101] INFO [profile_manager.py:171] ✅ Found 8 profiles using group_id=2
+[2025-12-10 10:36:31,103] INFO [profile_manager.py:144] Using group_id directly: 2
+[2025-12-10 10:36:31,110] INFO [profile_manager.py:171] ✅ Found 8 profiles using group_id=2
+[2025-12-10 10:36:31,111] INFO [profile_manager.py:260] 📋 Profile status in group '2':
+[2025-12-10 10:36:31,111] INFO [profile_manager.py:261]    Total profiles found: 8
+[2025-12-10 10:36:31,111] INFO [profile_manager.py:262]    Used profiles: 4
+[2025-12-10 10:36:31,111] INFO [profile_manager.py:267]    Unused profiles available: 4
+[2025-12-10 10:36:31,111] INFO [profile_manager.py:272] ✅ Selected unused profile: ff173b2a-d455-41dc-88e3-c1ae082e3d88
+[2025-12-10 10:36:31,115] INFO [vfs_bot.py:1194] ✅ Found and verified unused profile: ff173b2a-d455-41dc-88e3-c1ae082e3d88
+[2025-12-10 10:36:31,118] INFO [profile_manager.py:42] ✅ Saved 5 used profiles to used_profiles.json
+[2025-12-10 10:36:31,135] INFO [profile_manager.py:64] ✅ Marked profile ff173b2a-d455-41dc-88e3-c1ae082e3d88 as used (Total: 5)
+[2025-12-10 10:36:31,147] INFO [profile_manager.py:144] Using group_id directly: 2
+[2025-12-10 10:36:31,155] INFO [profile_manager.py:171] ✅ Found 8 profiles using group_id=2
+[2025-12-10 10:36:31,155] INFO [vfs_bot.py:1199] 📊 Profile usage: 5/8 used | 3 remaining
+[2025-12-10 10:36:31,158] INFO [vfs_bot.py:780] Starting profile ff173b2a-d455-41dc-88e3-c1ae082e3d88 via GPM API...
+[2025-12-10 10:36:32,674] INFO [vfs_bot.py:831] ✅ Profile is using Firefox
+[2025-12-10 10:36:32,674] INFO [vfs_bot.py:838] Extracted remote address: 127.0.0.1:, normalized to: http://127.0.0.1:9222
+[2025-12-10 10:36:32,677] INFO [vfs_bot.py:845] Waiting for browser to start...
+[2025-12-10 10:36:42,678] INFO [vfs_bot.py:867] Connecting to Firefox via CDP: http://127.0.0.1:9222
+[2025-12-10 10:36:42,709] WARNING [vfs_bot.py:969] Connection attempt 1/12 failed. Retrying after 4 seconds...
+[2025-12-10 10:36:46,754] WARNING [vfs_bot.py:969] Connection attempt 2/12 failed. Retrying after 4 seconds...
+[2025-12-10 10:36:50,813] WARNING [vfs_bot.py:969] Connection attempt 3/12 failed. Retrying after 4 seconds...
+[2025-12-10 10:36:54,848] WARNING [vfs_bot.py:969] Connection attempt 4/12 failed. Retrying after 4 seconds...
+[2025-12-10 10:36:58,857] WARNING [vfs_bot.py:969] Connection attempt 5/12 failed. Retrying after 4 seconds...
+[2025-12-10 10:37:02,866] WARNING [vfs_bot.py:969] Connection attempt 6/12 failed. Retrying after 4 seconds...
+[2025-12-10 10:37:06,873] WARNING [vfs_bot.py:969] Connection attempt 7/12 failed. Retrying after 4 seconds...
+[2025-12-10 10:37:10,881] WARNING [vfs_bot.py:969] Connection attempt 8/12 failed. Retrying after 4 seconds...
+[2025-12-10 10:37:14,890] WARNING [vfs_bot.py:969] Connection attempt 9/12 failed. Retrying after 4 seconds...
+[2025-12-10 10:37:19,017] WARNING [vfs_bot.py:969] Connection attempt 10/12 failed. Retrying after 4 seconds...
+[2025-12-10 10:37:23,027] WARNING [vfs_bot.py:969] Connection attempt 11/12 failed. Retrying after 4 seconds...
+[2025-12-10 10:37:27,035] INFO [vfs_bot.py:780] Starting profile ff173b2a-d455-41dc-88e3-c1ae082e3d88 via GPM API...
+[2025-12-10 10:37:31,290] INFO [vfs_bot.py:831] ✅ Profile is using Firefox
+[2025-12-10 10:37:31,293] INFO [vfs_bot.py:838] Extracted remote address: 127.0.0.1:, normalized to: http://127.0.0.1:9222
+[2025-12-10 10:37:31,293] INFO [vfs_bot.py:845] Waiting for browser to start...
+[2025-12-10 10:37:36,579] INFO [run_vfs_bot.py:326] تم إيقاف البوت بواسطة المستخدم
+[2025-12-10 10:39:48,097] INFO [run_vfs_bot.py:294] المحاولة رقم 1
+[2025-12-10 10:39:48,129] INFO [vfs_bot.py:147] Starting VFS Bot for AE-PT
+[2025-12-10 10:39:48,981] INFO [vfs_bot.py:1104] 🔍 Looking for unused profile in group '2'...
+[2025-12-10 10:39:48,982] INFO [profile_manager.py:144] Using group_id directly: 2
+[2025-12-10 10:39:48,989] INFO [profile_manager.py:171] ✅ Found 8 profiles using group_id=2
+[2025-12-10 10:39:48,989] INFO [profile_manager.py:144] Using group_id directly: 2
+[2025-12-10 10:39:48,997] INFO [profile_manager.py:171] ✅ Found 8 profiles using group_id=2
+[2025-12-10 10:39:48,997] INFO [profile_manager.py:260] 📋 Profile status in group '2':
+[2025-12-10 10:39:48,998] INFO [profile_manager.py:261]    Total profiles found: 8
+[2025-12-10 10:39:48,998] INFO [profile_manager.py:262]    Used profiles: 5
+[2025-12-10 10:39:48,998] INFO [profile_manager.py:267]    Unused profiles available: 3
+[2025-12-10 10:39:48,999] INFO [profile_manager.py:272] ✅ Selected unused profile: f6e17237-614b-479a-aafc-1c82621ed57e
+[2025-12-10 10:39:49,002] INFO [vfs_bot.py:1110] ✅ Found and verified unused profile: f6e17237-614b-479a-aafc-1c82621ed57e
+[2025-12-10 10:39:49,006] INFO [profile_manager.py:42] ✅ Saved 6 used profiles to used_profiles.json
+[2025-12-10 10:39:49,006] INFO [profile_manager.py:64] ✅ Marked profile f6e17237-614b-479a-aafc-1c82621ed57e as used (Total: 6)
+[2025-12-10 10:39:49,020] INFO [profile_manager.py:144] Using group_id directly: 2
+[2025-12-10 10:39:49,035] INFO [profile_manager.py:171] ✅ Found 8 profiles using group_id=2
+[2025-12-10 10:39:49,039] INFO [vfs_bot.py:1115] 📊 Profile usage: 6/8 used | 2 remaining
+[2025-12-10 10:39:49,052] INFO [vfs_bot.py:696] Starting profile f6e17237-614b-479a-aafc-1c82621ed57e via GPM API...
+[2025-12-10 10:39:50,255] INFO [vfs_bot.py:747] ✅ Profile is using Firefox
+[2025-12-10 10:39:50,258] INFO [vfs_bot.py:754] Extracted remote address: 127.0.0.1:, normalized to: http://127.0.0.1:9222
+[2025-12-10 10:39:50,258] INFO [vfs_bot.py:761] Waiting for browser to start...
+[2025-12-10 10:40:00,260] INFO [vfs_bot.py:783] Connecting to Firefox via CDP: http://127.0.0.1:9222
+[2025-12-10 10:40:00,334] WARNING [vfs_bot.py:885] Connection attempt 1/12 failed. Retrying after 4 seconds...
+[2025-12-10 10:40:04,387] WARNING [vfs_bot.py:885] Connection attempt 2/12 failed. Retrying after 4 seconds...
+[2025-12-10 10:40:08,448] WARNING [vfs_bot.py:885] Connection attempt 3/12 failed. Retrying after 4 seconds...
+[2025-12-10 10:40:12,455] WARNING [vfs_bot.py:885] Connection attempt 4/12 failed. Retrying after 4 seconds...
+[2025-12-10 10:40:16,468] WARNING [vfs_bot.py:885] Connection attempt 5/12 failed. Retrying after 4 seconds...
+[2025-12-10 10:40:20,536] WARNING [vfs_bot.py:885] Connection attempt 6/12 failed. Retrying after 4 seconds...
+[2025-12-10 10:40:24,548] WARNING [vfs_bot.py:885] Connection attempt 7/12 failed. Retrying after 4 seconds...
+[2025-12-10 10:40:28,563] WARNING [vfs_bot.py:885] Connection attempt 8/12 failed. Retrying after 4 seconds...
+[2025-12-10 10:40:32,572] WARNING [vfs_bot.py:885] Connection attempt 9/12 failed. Retrying after 4 seconds...
+[2025-12-10 10:40:36,579] WARNING [vfs_bot.py:885] Connection attempt 10/12 failed. Retrying after 4 seconds...
+[2025-12-10 10:40:40,594] WARNING [vfs_bot.py:885] Connection attempt 11/12 failed. Retrying after 4 seconds...
+[2025-12-10 10:40:44,605] INFO [vfs_bot.py:696] Starting profile f6e17237-614b-479a-aafc-1c82621ed57e via GPM API...
+[2025-12-10 10:40:45,987] INFO [vfs_bot.py:747] ✅ Profile is using Firefox
+[2025-12-10 10:40:45,991] INFO [vfs_bot.py:754] Extracted remote address: 127.0.0.1:, normalized to: http://127.0.0.1:9222
+[2025-12-10 10:40:45,993] INFO [vfs_bot.py:761] Waiting for browser to start...
+[2025-12-10 10:40:55,995] INFO [vfs_bot.py:783] Connecting to Firefox via CDP: http://127.0.0.1:9222
+[2025-12-10 10:40:56,003] WARNING [vfs_bot.py:885] Connection attempt 1/12 failed. Retrying after 4 seconds...
+[2025-12-10 10:41:00,012] WARNING [vfs_bot.py:885] Connection attempt 2/12 failed. Retrying after 4 seconds...
+[2025-12-10 10:41:04,019] WARNING [vfs_bot.py:885] Connection attempt 3/12 failed. Retrying after 4 seconds...
+[2025-12-10 10:41:08,065] INFO [run_vfs_bot.py:326] تم إيقاف البوت بواسطة المستخدم
+[2025-12-10 10:41:08,089] ERROR [base_events.py:1875] Future exception was never retrieved
+future: <Future finished exception=TargetClosedError('Target page, context or browser has been closed')>
+playwright._impl._errors.TargetClosedError: Target page, context or browser has been closed
+[2025-12-10 10:41:32,967] INFO [run_vfs_bot.py:294] المحاولة رقم 1
+[2025-12-10 10:41:32,976] INFO [vfs_bot.py:147] Starting VFS Bot for AE-PT
+[2025-12-10 10:41:33,783] INFO [vfs_bot.py:1049] 🔍 Looking for unused profile in group '2'...
+[2025-12-10 10:41:33,784] INFO [profile_manager.py:144] Using group_id directly: 2
+[2025-12-10 10:41:33,791] INFO [profile_manager.py:171] ✅ Found 8 profiles using group_id=2
+[2025-12-10 10:41:33,792] INFO [profile_manager.py:144] Using group_id directly: 2
+[2025-12-10 10:41:33,799] INFO [profile_manager.py:171] ✅ Found 8 profiles using group_id=2
+[2025-12-10 10:41:33,799] INFO [profile_manager.py:260] 📋 Profile status in group '2':
+[2025-12-10 10:41:33,799] INFO [profile_manager.py:261]    Total profiles found: 8
+[2025-12-10 10:41:33,800] INFO [profile_manager.py:262]    Used profiles: 6
+[2025-12-10 10:41:33,800] INFO [profile_manager.py:267]    Unused profiles available: 2
+[2025-12-10 10:41:33,800] INFO [profile_manager.py:272] ✅ Selected unused profile: e78103a5-afd1-4ecf-9e6a-775e40ddc26e
+[2025-12-10 10:41:33,804] INFO [vfs_bot.py:1055] ✅ Found and verified unused profile: e78103a5-afd1-4ecf-9e6a-775e40ddc26e
+[2025-12-10 10:41:33,810] INFO [profile_manager.py:42] ✅ Saved 7 used profiles to used_profiles.json
+[2025-12-10 10:41:33,826] INFO [profile_manager.py:64] ✅ Marked profile e78103a5-afd1-4ecf-9e6a-775e40ddc26e as used (Total: 7)
+[2025-12-10 10:41:33,861] INFO [profile_manager.py:144] Using group_id directly: 2
+[2025-12-10 10:41:33,878] INFO [profile_manager.py:171] ✅ Found 8 profiles using group_id=2
+[2025-12-10 10:41:33,879] INFO [vfs_bot.py:1060] 📊 Profile usage: 7/8 used | 1 remaining
+[2025-12-10 10:41:33,881] INFO [vfs_bot.py:696] Starting profile e78103a5-afd1-4ecf-9e6a-775e40ddc26e via GPM API...
+[2025-12-10 10:41:34,695] INFO [vfs_bot.py:747] ✅ Profile is using Firefox
+[2025-12-10 10:41:34,696] INFO [vfs_bot.py:754] Extracted remote address: 127.0.0.1:, normalized to: http://127.0.0.1:9222
+[2025-12-10 10:41:34,696] INFO [vfs_bot.py:761] Waiting for browser to start...
+[2025-12-10 10:41:44,696] INFO [vfs_bot.py:783] Connecting to Firefox via CDP: http://127.0.0.1:9222
+[2025-12-10 10:41:44,734] WARNING [vfs_bot.py:830] Connection attempt 1/12 failed. Retrying after 4 seconds...
+[2025-12-10 10:41:47,913] INFO [run_vfs_bot.py:326] تم إيقاف البوت بواسطة المستخدم
+[2025-12-10 10:42:52,194] INFO [run_vfs_bot.py:294] المحاولة رقم 1
+[2025-12-10 10:42:52,198] INFO [vfs_bot.py:147] Starting VFS Bot for AE-PT
+[2025-12-10 10:42:52,937] INFO [vfs_bot.py:1104] 🔍 Looking for unused profile in group '2'...
+[2025-12-10 10:42:52,939] INFO [profile_manager.py:144] Using group_id directly: 2
+[2025-12-10 10:42:52,947] INFO [profile_manager.py:171] ✅ Found 8 profiles using group_id=2
+[2025-12-10 10:42:52,949] INFO [profile_manager.py:144] Using group_id directly: 2
+[2025-12-10 10:42:52,957] INFO [profile_manager.py:171] ✅ Found 8 profiles using group_id=2
+[2025-12-10 10:42:52,958] INFO [profile_manager.py:260] 📋 Profile status in group '2':
+[2025-12-10 10:42:52,958] INFO [profile_manager.py:261]    Total profiles found: 8
+[2025-12-10 10:42:52,958] INFO [profile_manager.py:262]    Used profiles: 7
+[2025-12-10 10:42:52,958] INFO [profile_manager.py:267]    Unused profiles available: 1
+[2025-12-10 10:42:52,959] INFO [profile_manager.py:272] ✅ Selected unused profile: 464eb6c6-7ead-4239-bb0a-30059f8599b6
+[2025-12-10 10:42:52,974] INFO [vfs_bot.py:1110] ✅ Found and verified unused profile: 464eb6c6-7ead-4239-bb0a-30059f8599b6
+[2025-12-10 10:42:52,987] INFO [profile_manager.py:42] ✅ Saved 8 used profiles to used_profiles.json
+[2025-12-10 10:42:52,987] INFO [profile_manager.py:64] ✅ Marked profile 464eb6c6-7ead-4239-bb0a-30059f8599b6 as used (Total: 8)
+[2025-12-10 10:42:53,053] INFO [profile_manager.py:144] Using group_id directly: 2
+[2025-12-10 10:42:53,077] INFO [profile_manager.py:171] ✅ Found 8 profiles using group_id=2
+[2025-12-10 10:42:53,081] INFO [vfs_bot.py:1115] 📊 Profile usage: 8/8 used | 0 remaining
+[2025-12-10 10:42:53,083] INFO [vfs_bot.py:696] Starting profile 464eb6c6-7ead-4239-bb0a-30059f8599b6 via GPM API...
+[2025-12-10 10:42:53,546] INFO [vfs_bot.py:747] ✅ Profile is using Firefox
+[2025-12-10 10:42:53,547] INFO [vfs_bot.py:754] Extracted remote address: 127.0.0.1:, normalized to: http://127.0.0.1:9222
+[2025-12-10 10:42:53,547] INFO [vfs_bot.py:761] Waiting for browser to start...
+[2025-12-10 10:43:03,548] INFO [vfs_bot.py:783] Connecting to Firefox via CDP: http://127.0.0.1:9222
+[2025-12-10 10:43:03,582] WARNING [vfs_bot.py:885] Connection attempt 1/12 failed. Retrying after 4 seconds...
+[2025-12-10 10:43:07,592] WARNING [vfs_bot.py:885] Connection attempt 2/12 failed. Retrying after 4 seconds...
+[2025-12-10 10:43:11,602] WARNING [vfs_bot.py:885] Connection attempt 3/12 failed. Retrying after 4 seconds...
+[2025-12-10 10:43:15,801] WARNING [vfs_bot.py:885] Connection attempt 4/12 failed. Retrying after 4 seconds...
+[2025-12-10 10:43:16,821] INFO [run_vfs_bot.py:326] تم إيقاف البوت بواسطة المستخدم
+[2025-12-10 10:56:10,304] INFO [run_vfs_bot.py:294] المحاولة رقم 1
+[2025-12-10 10:56:10,307] INFO [vfs_bot.py:147] Starting VFS Bot for AE-PT
+[2025-12-10 10:56:11,075] INFO [vfs_bot.py:1134] 🔍 Looking for unused profile in group '2'...
+[2025-12-10 10:56:11,076] INFO [profile_manager.py:144] Using group_id directly: 2
+[2025-12-10 10:56:11,082] INFO [profile_manager.py:171] ✅ Found 8 profiles using group_id=2
+[2025-12-10 10:56:11,083] INFO [profile_manager.py:144] Using group_id directly: 2
+[2025-12-10 10:56:11,090] INFO [profile_manager.py:171] ✅ Found 8 profiles using group_id=2
+[2025-12-10 10:56:11,090] INFO [profile_manager.py:260] 📋 Profile status in group '2':
+[2025-12-10 10:56:11,090] INFO [profile_manager.py:261]    Total profiles found: 8
+[2025-12-10 10:56:11,091] INFO [profile_manager.py:262]    Used profiles: 8
+[2025-12-10 10:56:11,091] INFO [profile_manager.py:267]    Unused profiles available: 0
+[2025-12-10 10:56:11,091] WARNING [profile_manager.py:275] ⚠️ No unused profiles found in group '2'
+[2025-12-10 10:56:11,092] INFO [profile_manager.py:144] Using group_id directly: 2
+[2025-12-10 10:56:11,104] INFO [profile_manager.py:171] ✅ Found 8 profiles using group_id=2
+[2025-12-10 10:56:11,105] WARNING [vfs_bot.py:1168] ⚠️ All 8 profiles in group '2' are marked as used.
+[2025-12-10 10:56:11,105] INFO [vfs_bot.py:1169] 🔄 Resetting used profiles list to reuse existing profiles...
+[2025-12-10 10:56:11,107] INFO [profile_manager.py:42] ✅ Saved 0 used profiles to used_profiles.json
+[2025-12-10 10:56:11,108] INFO [profile_manager.py:281] ✅ Reset used profiles list
+[2025-12-10 10:56:11,122] INFO [profile_manager.py:144] Using group_id directly: 2
+[2025-12-10 10:56:11,131] INFO [profile_manager.py:171] ✅ Found 8 profiles using group_id=2
+[2025-12-10 10:56:11,132] INFO [profile_manager.py:144] Using group_id directly: 2
+[2025-12-10 10:56:11,183] INFO [profile_manager.py:171] ✅ Found 8 profiles using group_id=2
+[2025-12-10 10:56:11,183] INFO [profile_manager.py:260] 📋 Profile status in group '2':
+[2025-12-10 10:56:11,184] INFO [profile_manager.py:261]    Total profiles found: 8
+[2025-12-10 10:56:11,184] INFO [profile_manager.py:262]    Used profiles: 0
+[2025-12-10 10:56:11,184] INFO [profile_manager.py:267]    Unused profiles available: 8
+[2025-12-10 10:56:11,184] INFO [profile_manager.py:272] ✅ Selected unused profile: 651ae92f-0390-4932-a20b-c658bedec550
+[2025-12-10 10:56:11,215] INFO [vfs_bot.py:1176] ✅ Found unused profile after reset: 651ae92f-0390-4932-a20b-c658bedec550
+[2025-12-10 10:56:11,222] INFO [profile_manager.py:42] ✅ Saved 1 used profiles to used_profiles.json
+[2025-12-10 10:56:11,255] INFO [profile_manager.py:64] ✅ Marked profile 651ae92f-0390-4932-a20b-c658bedec550 as used (Total: 1)
+[2025-12-10 10:56:11,261] INFO [vfs_bot.py:1179] 📊 Profile usage: 1/8 profiles used
+[2025-12-10 10:56:11,266] INFO [vfs_bot.py:772] Starting profile 651ae92f-0390-4932-a20b-c658bedec550 via GPM API...
+[2025-12-10 10:56:12,132] INFO [vfs_bot.py:823] ✅ Profile is using Firefox
+[2025-12-10 10:56:12,133] INFO [vfs_bot.py:830] Extracted remote address: 127.0.0.1:, normalized to: http://127.0.0.1:9222
+[2025-12-10 10:56:12,133] INFO [vfs_bot.py:837] Waiting for browser to start...
+[2025-12-10 10:56:22,134] INFO [vfs_bot.py:859] Connecting to Firefox via CDP: http://127.0.0.1:9222
+[2025-12-10 10:56:22,268] WARNING [vfs_bot.py:915] Connection attempt 1/12 failed. Retrying after 4 seconds...
+[2025-12-10 10:56:26,278] WARNING [vfs_bot.py:915] Connection attempt 2/12 failed. Retrying after 4 seconds...
+[2025-12-10 10:56:30,287] WARNING [vfs_bot.py:915] Connection attempt 3/12 failed. Retrying after 4 seconds...
+[2025-12-10 10:56:34,330] WARNING [vfs_bot.py:915] Connection attempt 4/12 failed. Retrying after 4 seconds...
+[2025-12-10 10:56:38,112] INFO [run_vfs_bot.py:326] تم إيقاف البوت بواسطة المستخدم
+[2025-12-10 10:57:44,746] INFO [run_vfs_bot.py:294] المحاولة رقم 1
+[2025-12-10 10:57:44,751] INFO [vfs_bot.py:147] Starting VFS Bot for AE-PT
+[2025-12-10 10:57:45,787] INFO [vfs_bot.py:1144] 🔍 Looking for unused profile in group '2'...
+[2025-12-10 10:57:45,788] INFO [profile_manager.py:144] Using group_id directly: 2
+[2025-12-10 10:57:45,794] INFO [profile_manager.py:171] ✅ Found 8 profiles using group_id=2
+[2025-12-10 10:57:45,794] INFO [profile_manager.py:144] Using group_id directly: 2
+[2025-12-10 10:57:45,804] INFO [profile_manager.py:171] ✅ Found 8 profiles using group_id=2
+[2025-12-10 10:57:45,807] INFO [profile_manager.py:260] 📋 Profile status in group '2':
+[2025-12-10 10:57:45,807] INFO [profile_manager.py:261]    Total profiles found: 8
+[2025-12-10 10:57:45,807] INFO [profile_manager.py:262]    Used profiles: 1
+[2025-12-10 10:57:45,807] INFO [profile_manager.py:267]    Unused profiles available: 7
+[2025-12-10 10:57:45,807] INFO [profile_manager.py:272] ✅ Selected unused profile: 9449df36-8723-4225-997b-db942218cd12
+[2025-12-10 10:57:45,812] INFO [vfs_bot.py:1150] ✅ Found and verified unused profile: 9449df36-8723-4225-997b-db942218cd12
+[2025-12-10 10:57:45,814] INFO [profile_manager.py:42] ✅ Saved 2 used profiles to used_profiles.json
+[2025-12-10 10:57:45,814] INFO [profile_manager.py:64] ✅ Marked profile 9449df36-8723-4225-997b-db942218cd12 as used (Total: 2)
+[2025-12-10 10:57:45,828] INFO [profile_manager.py:144] Using group_id directly: 2
+[2025-12-10 10:57:45,836] INFO [profile_manager.py:171] ✅ Found 8 profiles using group_id=2
+[2025-12-10 10:57:45,837] INFO [vfs_bot.py:1155] 📊 Profile usage: 2/8 used | 6 remaining
+[2025-12-10 10:57:45,840] INFO [vfs_bot.py:772] Starting profile 9449df36-8723-4225-997b-db942218cd12 via GPM API...
+[2025-12-10 10:57:49,637] INFO [vfs_bot.py:823] ✅ Profile is using Firefox
+[2025-12-10 10:57:49,639] INFO [vfs_bot.py:840] Extracted remote address: 127.0.0.1:, normalized to: http://127.0.0.1:9222
+[2025-12-10 10:57:49,639] INFO [vfs_bot.py:847] Waiting for browser to start...
+[2025-12-10 10:57:59,640] INFO [vfs_bot.py:869] Connecting to Firefox via CDP: http://127.0.0.1:9222
+[2025-12-10 10:57:59,831] WARNING [vfs_bot.py:925] Connection attempt 1/12 failed. Retrying after 4 seconds...
+[2025-12-10 10:58:03,858] WARNING [vfs_bot.py:925] Connection attempt 2/12 failed. Retrying after 4 seconds...
+[2025-12-10 10:58:06,331] INFO [run_vfs_bot.py:326] تم إيقاف البوت بواسطة المستخدم
+[2025-12-10 10:58:12,546] INFO [run_vfs_bot.py:294] المحاولة رقم 1
+[2025-12-10 10:58:12,548] INFO [vfs_bot.py:147] Starting VFS Bot for AE-PT
+[2025-12-10 10:58:13,343] INFO [vfs_bot.py:1164] 🔍 Looking for unused profile in group '2'...
+[2025-12-10 10:58:13,344] INFO [profile_manager.py:144] Using group_id directly: 2
+[2025-12-10 10:58:13,351] INFO [profile_manager.py:171] ✅ Found 8 profiles using group_id=2
+[2025-12-10 10:58:13,352] INFO [profile_manager.py:144] Using group_id directly: 2
+[2025-12-10 10:58:13,360] INFO [profile_manager.py:171] ✅ Found 8 profiles using group_id=2
+[2025-12-10 10:58:13,360] INFO [profile_manager.py:260] 📋 Profile status in group '2':
+[2025-12-10 10:58:13,361] INFO [profile_manager.py:261]    Total profiles found: 8
+[2025-12-10 10:58:13,361] INFO [profile_manager.py:262]    Used profiles: 2
+[2025-12-10 10:58:13,361] INFO [profile_manager.py:267]    Unused profiles available: 6
+[2025-12-10 10:58:13,361] INFO [profile_manager.py:272] ✅ Selected unused profile: 82eb9983-6a0f-409a-9d2a-9c11ab9c9595
+[2025-12-10 10:58:13,365] INFO [vfs_bot.py:1170] ✅ Found and verified unused profile: 82eb9983-6a0f-409a-9d2a-9c11ab9c9595
+[2025-12-10 10:58:13,366] INFO [profile_manager.py:42] ✅ Saved 3 used profiles to used_profiles.json
+[2025-12-10 10:58:13,370] INFO [profile_manager.py:64] ✅ Marked profile 82eb9983-6a0f-409a-9d2a-9c11ab9c9595 as used (Total: 3)
+[2025-12-10 10:58:13,383] INFO [profile_manager.py:144] Using group_id directly: 2
+[2025-12-10 10:58:13,403] INFO [profile_manager.py:171] ✅ Found 8 profiles using group_id=2
+[2025-12-10 10:58:13,403] INFO [vfs_bot.py:1175] 📊 Profile usage: 3/8 used | 5 remaining
+[2025-12-10 10:58:13,406] INFO [vfs_bot.py:772] Starting profile 82eb9983-6a0f-409a-9d2a-9c11ab9c9595 via GPM API...
+[2025-12-10 10:58:14,175] INFO [vfs_bot.py:823] ✅ Profile is using Firefox
+[2025-12-10 10:58:14,176] INFO [vfs_bot.py:840] Extracted remote address: 127.0.0.1:, normalized to: http://127.0.0.1:9222
+[2025-12-10 10:58:14,176] INFO [vfs_bot.py:847] Waiting for browser to start...
+[2025-12-10 10:58:29,176] INFO [vfs_bot.py:853] Verifying Firefox is ready by checking CDP endpoint...
+[2025-12-10 10:58:33,264] WARNING [vfs_bot.py:878] Port 9222 is not available yet. Will try anyway...
+[2025-12-10 10:58:33,264] INFO [vfs_bot.py:889] Connecting to Firefox via CDP: http://127.0.0.1:9222
+[2025-12-10 10:58:33,289] WARNING [vfs_bot.py:945] Connection attempt 1/12 failed. Retrying after 4 seconds...
+[2025-12-10 10:58:37,315] WARNING [vfs_bot.py:945] Connection attempt 2/12 failed. Retrying after 4 seconds...
+[2025-12-10 10:58:41,324] WARNING [vfs_bot.py:945] Connection attempt 3/12 failed. Retrying after 4 seconds...
+[2025-12-10 10:58:45,386] WARNING [vfs_bot.py:945] Connection attempt 4/12 failed. Retrying after 4 seconds...
+[2025-12-10 10:58:47,456] INFO [run_vfs_bot.py:326] تم إيقاف البوت بواسطة المستخدم
+[2025-12-10 10:59:32,096] INFO [run_vfs_bot.py:294] المحاولة رقم 1
+[2025-12-10 10:59:32,099] INFO [vfs_bot.py:147] Starting VFS Bot for AE-PT
+[2025-12-10 10:59:33,124] INFO [vfs_bot.py:1213] 🔍 Looking for unused profile in group '2'...
+[2025-12-10 10:59:33,128] INFO [profile_manager.py:144] Using group_id directly: 2
+[2025-12-10 10:59:33,136] INFO [profile_manager.py:171] ✅ Found 8 profiles using group_id=2
+[2025-12-10 10:59:33,137] INFO [profile_manager.py:144] Using group_id directly: 2
+[2025-12-10 10:59:33,144] INFO [profile_manager.py:171] ✅ Found 8 profiles using group_id=2
+[2025-12-10 10:59:33,145] INFO [profile_manager.py:260] 📋 Profile status in group '2':
+[2025-12-10 10:59:33,145] INFO [profile_manager.py:261]    Total profiles found: 8
+[2025-12-10 10:59:33,145] INFO [profile_manager.py:262]    Used profiles: 3
+[2025-12-10 10:59:33,146] INFO [profile_manager.py:267]    Unused profiles available: 5
+[2025-12-10 10:59:33,146] INFO [profile_manager.py:272] ✅ Selected unused profile: 62463dac-6391-4ab9-8c24-e21c7e96f1f1
+[2025-12-10 10:59:33,151] INFO [vfs_bot.py:1219] ✅ Found and verified unused profile: 62463dac-6391-4ab9-8c24-e21c7e96f1f1
+[2025-12-10 10:59:33,155] INFO [profile_manager.py:42] ✅ Saved 4 used profiles to used_profiles.json
+[2025-12-10 10:59:33,158] INFO [profile_manager.py:64] ✅ Marked profile 62463dac-6391-4ab9-8c24-e21c7e96f1f1 as used (Total: 4)
+[2025-12-10 10:59:33,178] INFO [profile_manager.py:144] Using group_id directly: 2
+[2025-12-10 10:59:33,193] INFO [profile_manager.py:171] ✅ Found 8 profiles using group_id=2
+[2025-12-10 10:59:33,193] INFO [vfs_bot.py:1224] 📊 Profile usage: 4/8 used | 4 remaining
+[2025-12-10 10:59:33,196] INFO [vfs_bot.py:772] Starting profile 62463dac-6391-4ab9-8c24-e21c7e96f1f1 via GPM API...
+[2025-12-10 10:59:36,246] INFO [vfs_bot.py:826] ✅ Profile is using Chrome/Chromium
+[2025-12-10 10:59:36,251] INFO [vfs_bot.py:867] Extracted remote address: 127.0.0.1:51806, normalized to: http://127.0.0.1:51806
+[2025-12-10 10:59:36,251] INFO [vfs_bot.py:874] Waiting for browser to start...
+[2025-12-10 10:59:44,252] INFO [vfs_bot.py:879] Verifying browser is ready and getting updated CDP endpoint...
+[2025-12-10 10:59:44,257] INFO [vfs_bot.py:929] ✅ Port 51806 is available and ready
+[2025-12-10 10:59:44,257] INFO [vfs_bot.py:938] Connecting to Chrome/Chromium via CDP: http://127.0.0.1:51806
+[2025-12-10 10:59:44,455] INFO [vfs_bot.py:970] ✅ Connected via Chromium CDP
+[2025-12-10 10:59:44,455] INFO [vfs_bot.py:387] Using existing browser context
+[2025-12-10 10:59:44,473] INFO [vfs_bot.py:985] Found 1 existing page(s) in context
+[2025-12-10 10:59:44,474] INFO [vfs_bot.py:989] ✅ Successfully connected to GPM profile 62463dac-6391-4ab9-8c24-e21c7e96f1f1 via API/Playwright (Chrome/Chromium)
+[2025-12-10 10:59:44,474] INFO [vfs_bot.py:205] Opening registration page after profile creation...
+[2025-12-10 10:59:44,616] INFO [vfs_bot.py:2185] Opening registration page: https://visa.vfsglobal.com/are/en/prt/register
+[2025-12-10 10:59:44,617] INFO [vfs_bot.py:2189] Visiting main page first to establish session...
+[2025-12-10 10:59:48,156] INFO [run_vfs_bot.py:326] تم إيقاف البوت بواسطة المستخدم
+[2025-12-10 10:59:48,185] ERROR [base_events.py:1875] Future exception was never retrieved
+future: <Future finished exception=TargetClosedError('Target page, context or browser has been closed')>
+playwright._impl._errors.TargetClosedError: Target page, context or browser has been closed
+[2025-12-10 10:59:48,187] ERROR [base_events.py:1875] Future exception was never retrieved
+future: <Future finished exception=TargetClosedError('Target page, context or browser has been closed')>
+playwright._impl._errors.TargetClosedError: Target page, context or browser has been closed
+[2025-12-10 11:00:13,204] INFO [run_vfs_bot.py:294] المحاولة رقم 1
+[2025-12-10 11:00:13,208] INFO [vfs_bot.py:147] Starting VFS Bot for AE-PT
+[2025-12-10 11:00:13,930] INFO [vfs_bot.py:1244] 🔍 Looking for unused profile in group '2'...
+[2025-12-10 11:00:13,932] INFO [profile_manager.py:144] Using group_id directly: 2
+[2025-12-10 11:00:13,941] INFO [profile_manager.py:171] ✅ Found 8 profiles using group_id=2
+[2025-12-10 11:00:13,943] INFO [profile_manager.py:144] Using group_id directly: 2
+[2025-12-10 11:00:13,949] INFO [profile_manager.py:171] ✅ Found 8 profiles using group_id=2
+[2025-12-10 11:00:13,950] INFO [profile_manager.py:260] 📋 Profile status in group '2':
+[2025-12-10 11:00:13,950] INFO [profile_manager.py:261]    Total profiles found: 8
+[2025-12-10 11:00:13,950] INFO [profile_manager.py:262]    Used profiles: 4
+[2025-12-10 11:00:13,951] INFO [profile_manager.py:267]    Unused profiles available: 4
+[2025-12-10 11:00:13,951] INFO [profile_manager.py:272] ✅ Selected unused profile: ff173b2a-d455-41dc-88e3-c1ae082e3d88
+[2025-12-10 11:00:13,955] INFO [vfs_bot.py:1250] ✅ Found and verified unused profile: ff173b2a-d455-41dc-88e3-c1ae082e3d88
+[2025-12-10 11:00:13,956] INFO [profile_manager.py:42] ✅ Saved 5 used profiles to used_profiles.json
+[2025-12-10 11:00:13,957] INFO [profile_manager.py:64] ✅ Marked profile ff173b2a-d455-41dc-88e3-c1ae082e3d88 as used (Total: 5)
+[2025-12-10 11:00:13,971] INFO [profile_manager.py:144] Using group_id directly: 2
+[2025-12-10 11:00:13,980] INFO [profile_manager.py:171] ✅ Found 8 profiles using group_id=2
+[2025-12-10 11:00:13,982] INFO [vfs_bot.py:1255] 📊 Profile usage: 5/8 used | 3 remaining
+[2025-12-10 11:00:13,990] INFO [vfs_bot.py:772] Starting profile ff173b2a-d455-41dc-88e3-c1ae082e3d88 via GPM API...
+[2025-12-10 11:00:15,382] INFO [vfs_bot.py:823] ✅ Profile is using Firefox
+[2025-12-10 11:00:15,385] INFO [vfs_bot.py:840] Remote address missing port, trying to get profile info from GPM API...
+[2025-12-10 11:00:15,389] INFO [vfs_bot.py:867] Extracted remote address: 127.0.0.1:, normalized to: http://127.0.0.1:9222
+[2025-12-10 11:00:15,390] INFO [vfs_bot.py:874] Waiting for browser to start...
+[2025-12-10 11:00:30,390] INFO [vfs_bot.py:879] Verifying browser is ready and getting updated CDP endpoint...
+[2025-12-10 11:00:30,395] INFO [vfs_bot.py:902] Verifying Firefox is ready by checking CDP endpoint...
+[2025-12-10 11:00:34,449] WARNING [vfs_bot.py:927] Port 9222 is not available yet. Will try anyway...
+[2025-12-10 11:00:34,449] INFO [vfs_bot.py:938] Connecting to Firefox via CDP: http://127.0.0.1:9222
+[2025-12-10 11:00:34,469] INFO [vfs_bot.py:978] Trying alternative port 9223: http://127.0.0.1:9223
+[2025-12-10 11:00:34,473] INFO [vfs_bot.py:978] Trying alternative port 6000: http://127.0.0.1:6000
+[2025-12-10 11:00:34,476] INFO [vfs_bot.py:978] Trying alternative port 6001: http://127.0.0.1:6001
+[2025-12-10 11:00:34,480] INFO [vfs_bot.py:978] Trying alternative port 6002: http://127.0.0.1:6002
+[2025-12-10 11:00:34,544] WARNING [vfs_bot.py:1025] Connection attempt 1/12 failed. Retrying after 4 seconds...
+[2025-12-10 11:00:38,553] WARNING [vfs_bot.py:1025] Connection attempt 2/12 failed. Retrying after 4 seconds...
+[2025-12-10 11:00:39,446] INFO [run_vfs_bot.py:326] تم إيقاف البوت بواسطة المستخدم
+[2025-12-10 14:34:01,717] INFO [run_vfs_bot.py:294] المحاولة رقم 1
+[2025-12-10 14:34:01,726] INFO [vfs_bot.py:147] Starting VFS Bot for AE-PT
+[2025-12-10 14:34:10,088] INFO [vfs_bot.py:1244] 🔍 Looking for unused profile in group '2'...
+[2025-12-10 14:34:10,089] INFO [profile_manager.py:144] Using group_id directly: 2
+[2025-12-10 14:34:10,098] INFO [profile_manager.py:171] ✅ Found 8 profiles using group_id=2
+[2025-12-10 14:34:10,099] INFO [profile_manager.py:144] Using group_id directly: 2
+[2025-12-10 14:34:10,105] INFO [profile_manager.py:171] ✅ Found 8 profiles using group_id=2
+[2025-12-10 14:34:10,106] INFO [profile_manager.py:260] 📋 Profile status in group '2':
+[2025-12-10 14:34:10,106] INFO [profile_manager.py:261]    Total profiles found: 8
+[2025-12-10 14:34:10,107] INFO [profile_manager.py:262]    Used profiles: 5
+[2025-12-10 14:34:10,107] INFO [profile_manager.py:267]    Unused profiles available: 3
+[2025-12-10 14:34:10,107] INFO [profile_manager.py:272] ✅ Selected unused profile: f6e17237-614b-479a-aafc-1c82621ed57e
+[2025-12-10 14:34:10,126] INFO [vfs_bot.py:1250] ✅ Found and verified unused profile: f6e17237-614b-479a-aafc-1c82621ed57e
+[2025-12-10 14:34:10,132] INFO [profile_manager.py:42] ✅ Saved 6 used profiles to used_profiles.json
+[2025-12-10 14:34:10,134] INFO [profile_manager.py:64] ✅ Marked profile f6e17237-614b-479a-aafc-1c82621ed57e as used (Total: 6)
+[2025-12-10 14:34:10,148] INFO [profile_manager.py:144] Using group_id directly: 2
+[2025-12-10 14:34:10,174] INFO [profile_manager.py:171] ✅ Found 8 profiles using group_id=2
+[2025-12-10 14:34:10,174] INFO [vfs_bot.py:1255] 📊 Profile usage: 6/8 used | 2 remaining
+[2025-12-10 14:34:10,184] INFO [vfs_bot.py:772] Starting profile f6e17237-614b-479a-aafc-1c82621ed57e via GPM API...
+[2025-12-10 14:34:12,755] INFO [vfs_bot.py:823] ✅ Profile is using Firefox
+[2025-12-10 14:34:12,756] INFO [vfs_bot.py:840] Remote address missing port, trying to get profile info from GPM API...
+[2025-12-10 14:34:12,759] INFO [vfs_bot.py:867] Extracted remote address: 127.0.0.1:, normalized to: http://127.0.0.1:9222
+[2025-12-10 14:34:12,759] INFO [vfs_bot.py:874] Waiting for browser to start...
+[2025-12-10 14:34:27,760] INFO [vfs_bot.py:879] Verifying browser is ready and getting updated CDP endpoint...
+[2025-12-10 14:34:27,764] INFO [vfs_bot.py:902] Verifying Firefox is ready by checking CDP endpoint...
+[2025-12-10 14:34:31,859] WARNING [vfs_bot.py:927] Port 9222 is not available yet. Will try anyway...
+[2025-12-10 14:34:31,859] INFO [vfs_bot.py:938] Connecting to Firefox via CDP: http://127.0.0.1:9222
+[2025-12-10 14:34:31,987] INFO [vfs_bot.py:978] Trying alternative port 9223: http://127.0.0.1:9223
+[2025-12-10 14:34:31,989] INFO [vfs_bot.py:978] Trying alternative port 6000: http://127.0.0.1:6000
+[2025-12-10 14:34:31,991] INFO [vfs_bot.py:978] Trying alternative port 6001: http://127.0.0.1:6001
+[2025-12-10 14:34:31,994] INFO [vfs_bot.py:978] Trying alternative port 6002: http://127.0.0.1:6002
+[2025-12-10 14:34:32,057] WARNING [vfs_bot.py:1025] Connection attempt 1/12 failed. Retrying after 4 seconds...
+[2025-12-10 14:34:36,092] WARNING [vfs_bot.py:1025] Connection attempt 2/12 failed. Retrying after 4 seconds...
+[2025-12-10 14:34:40,103] WARNING [vfs_bot.py:1025] Connection attempt 3/12 failed. Retrying after 4 seconds...
+[2025-12-10 14:34:44,113] WARNING [vfs_bot.py:1025] Connection attempt 4/12 failed. Retrying after 4 seconds...
+[2025-12-10 14:34:48,124] WARNING [vfs_bot.py:1025] Connection attempt 5/12 failed. Retrying after 4 seconds...
+[2025-12-10 14:34:52,131] WARNING [vfs_bot.py:1025] Connection attempt 6/12 failed. Retrying after 4 seconds...
+[2025-12-10 14:34:56,142] WARNING [vfs_bot.py:1025] Connection attempt 7/12 failed. Retrying after 4 seconds...
+[2025-12-10 14:35:00,154] WARNING [vfs_bot.py:1025] Connection attempt 8/12 failed. Retrying after 4 seconds...
+[2025-12-10 14:35:04,162] WARNING [vfs_bot.py:1025] Connection attempt 9/12 failed. Retrying after 4 seconds...
+[2025-12-10 14:35:05,293] INFO [run_vfs_bot.py:326] تم إيقاف البوت بواسطة المستخدم
+[2025-12-10 14:52:06,230] INFO [run_vfs_bot.py:294] المحاولة رقم 1
+[2025-12-10 14:52:06,243] INFO [vfs_bot.py:147] Starting VFS Bot for AE-PT
+[2025-12-10 14:52:07,131] INFO [vfs_bot.py:1387] 🔍 Looking for unused profile in group '2'...
+[2025-12-10 14:52:07,133] INFO [profile_manager.py:144] Using group_id directly: 2
+[2025-12-10 14:52:07,140] INFO [profile_manager.py:171] ✅ Found 8 profiles using group_id=2
+[2025-12-10 14:52:07,141] INFO [profile_manager.py:144] Using group_id directly: 2
+[2025-12-10 14:52:07,148] INFO [profile_manager.py:171] ✅ Found 8 profiles using group_id=2
+[2025-12-10 14:52:07,149] INFO [profile_manager.py:260] 📋 Profile status in group '2':
+[2025-12-10 14:52:07,149] INFO [profile_manager.py:261]    Total profiles found: 8
+[2025-12-10 14:52:07,150] INFO [profile_manager.py:262]    Used profiles: 6
+[2025-12-10 14:52:07,150] INFO [profile_manager.py:267]    Unused profiles available: 2
+[2025-12-10 14:52:07,150] INFO [profile_manager.py:272] ✅ Selected unused profile: e78103a5-afd1-4ecf-9e6a-775e40ddc26e
+[2025-12-10 14:52:07,194] INFO [vfs_bot.py:1393] ✅ Found and verified unused profile: e78103a5-afd1-4ecf-9e6a-775e40ddc26e
+[2025-12-10 14:52:07,198] INFO [profile_manager.py:42] ✅ Saved 7 used profiles to used_profiles.json
+[2025-12-10 14:52:07,200] INFO [profile_manager.py:64] ✅ Marked profile e78103a5-afd1-4ecf-9e6a-775e40ddc26e as used (Total: 7)
+[2025-12-10 14:52:07,213] INFO [profile_manager.py:144] Using group_id directly: 2
+[2025-12-10 14:52:07,242] INFO [profile_manager.py:171] ✅ Found 8 profiles using group_id=2
+[2025-12-10 14:52:07,247] INFO [vfs_bot.py:1398] 📊 Profile usage: 7/8 used | 1 remaining
+[2025-12-10 14:52:07,253] INFO [vfs_bot.py:839] Starting profile e78103a5-afd1-4ecf-9e6a-775e40ddc26e via GPM API...
+[2025-12-10 14:52:07,638] INFO [vfs_bot.py:890] ✅ Profile is using Firefox
+[2025-12-10 14:52:07,639] INFO [vfs_bot.py:907] Remote address missing port, trying to get profile info from GPM API...
+[2025-12-10 14:52:07,679] ERROR [run_vfs_bot.py:330] حدث خطأ غير متوقع: Failed to connect to GPM: 'VfsBotPt' object has no attribute '_normalize_ws_endpoint'
+Traceback (most recent call last):
+  File "C:\Users\Administrator\Desktop\vfs-appointment-bot-main-master\vfs_appointment_bot\vfs_bot\vfs_bot.py", line 933, in _connect_via_gpm_selenium
+    ws_endpoint = self._normalize_ws_endpoint(remote_address, browser_type_name, browser_data)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'VfsBotPt' object has no attribute '_normalize_ws_endpoint'. Did you mean: '_normalize_cdp_endpoint'?
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\Administrator\Desktop\vfs-appointment-bot-main-master\vfs_appointment_bot\run_vfs_bot.py", line 303, in main
+    appointment_found = vfs_bot.run(args)
+  File "C:\Users\Administrator\Desktop\vfs-appointment-bot-main-master\vfs_appointment_bot\vfs_bot\vfs_bot.py", line 188, in run
+    ) = self._connect_via_gpm_selenium(playwright_runner, gpm_section)
+        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Administrator\Desktop\vfs-appointment-bot-main-master\vfs_appointment_bot\vfs_bot\vfs_bot.py", line 1125, in _connect_via_gpm_selenium
+    raise GpmClientError(f"Failed to connect to GPM: {e}") from e
+utils.gpm_client.GpmClientError: Failed to connect to GPM: 'VfsBotPt' object has no attribute '_normalize_ws_endpoint'
+[2025-12-10 14:53:40,173] INFO [run_vfs_bot.py:294] المحاولة رقم 1
+[2025-12-10 14:53:40,179] INFO [vfs_bot.py:148] Starting VFS Bot for AE-PT
+[2025-12-10 14:53:41,077] INFO [vfs_bot.py:1034] 🔍 Looking for unused profile in group '2'...
+[2025-12-10 14:53:41,078] INFO [profile_manager.py:144] Using group_id directly: 2
+[2025-12-10 14:53:41,108] INFO [profile_manager.py:171] ✅ Found 8 profiles using group_id=2
+[2025-12-10 14:53:41,110] INFO [profile_manager.py:144] Using group_id directly: 2
+[2025-12-10 14:53:41,122] INFO [profile_manager.py:171] ✅ Found 8 profiles using group_id=2
+[2025-12-10 14:53:41,123] INFO [profile_manager.py:260] 📋 Profile status in group '2':
+[2025-12-10 14:53:41,124] INFO [profile_manager.py:261]    Total profiles found: 8
+[2025-12-10 14:53:41,125] INFO [profile_manager.py:262]    Used profiles: 7
+[2025-12-10 14:53:41,125] INFO [profile_manager.py:267]    Unused profiles available: 1
+[2025-12-10 14:53:41,125] INFO [profile_manager.py:272] ✅ Selected unused profile: 464eb6c6-7ead-4239-bb0a-30059f8599b6
+[2025-12-10 14:53:41,129] INFO [vfs_bot.py:1040] ✅ Found and verified unused profile: 464eb6c6-7ead-4239-bb0a-30059f8599b6
+[2025-12-10 14:53:41,131] INFO [profile_manager.py:42] ✅ Saved 8 used profiles to used_profiles.json
+[2025-12-10 14:53:41,131] INFO [profile_manager.py:64] ✅ Marked profile 464eb6c6-7ead-4239-bb0a-30059f8599b6 as used (Total: 8)
+[2025-12-10 14:53:41,146] INFO [profile_manager.py:144] Using group_id directly: 2
+[2025-12-10 14:53:41,154] INFO [profile_manager.py:171] ✅ Found 8 profiles using group_id=2
+[2025-12-10 14:53:41,155] INFO [vfs_bot.py:1045] 📊 Profile usage: 8/8 used | 0 remaining
+[2025-12-10 14:53:41,159] INFO [vfs_bot.py:668] Starting profile 464eb6c6-7ead-4239-bb0a-30059f8599b6 via GPM API...
+[2025-12-10 14:53:43,451] INFO [vfs_bot.py:724] Extracted remote address: 127.0.0.1:, normalized to: http://127.0.0.1:9222 (Browser: firefox)
+[2025-12-10 14:53:43,454] INFO [vfs_bot.py:728] Waiting 15s for firefox browser to start...
+[2025-12-10 14:53:58,480] WARNING [vfs_bot.py:974] Connection attempt 1/12 failed. Retrying after 4s...
+[2025-12-10 14:54:02,484] WARNING [vfs_bot.py:974] Connection attempt 2/12 failed. Retrying after 4s...
+[2025-12-10 14:54:06,489] WARNING [vfs_bot.py:974] Connection attempt 3/12 failed. Retrying after 4s...
+[2025-12-10 14:54:10,492] WARNING [vfs_bot.py:974] Connection attempt 4/12 failed. Retrying after 4s...
+[2025-12-10 14:54:14,497] WARNING [vfs_bot.py:974] Connection attempt 5/12 failed. Retrying after 4s...
+[2025-12-10 14:54:18,501] WARNING [vfs_bot.py:974] Connection attempt 6/12 failed. Retrying after 4s...
+[2025-12-10 14:54:22,505] WARNING [vfs_bot.py:974] Connection attempt 7/12 failed. Retrying after 4s...
+[2025-12-10 14:54:26,510] WARNING [vfs_bot.py:974] Connection attempt 8/12 failed. Retrying after 4s...
+[2025-12-10 14:54:30,515] WARNING [vfs_bot.py:974] Connection attempt 9/12 failed. Retrying after 4s...
+[2025-12-10 14:54:34,519] WARNING [vfs_bot.py:974] Connection attempt 10/12 failed. Retrying after 4s...
+[2025-12-10 14:54:38,523] WARNING [vfs_bot.py:974] Connection attempt 11/12 failed. Retrying after 4s...
+[2025-12-10 14:54:42,527] INFO [vfs_bot.py:668] Starting profile 464eb6c6-7ead-4239-bb0a-30059f8599b6 via GPM API...
+[2025-12-10 14:54:44,910] INFO [vfs_bot.py:724] Extracted remote address: 127.0.0.1:, normalized to: http://127.0.0.1:9222 (Browser: firefox)
+[2025-12-10 14:54:44,912] INFO [vfs_bot.py:728] Waiting 15s for firefox browser to start...
+[2025-12-10 14:54:49,346] INFO [run_vfs_bot.py:326] تم إيقاف البوت بواسطة المستخدم
+[2025-12-10 14:55:57,603] INFO [run_vfs_bot.py:294] المحاولة رقم 1
+[2025-12-10 14:55:57,609] INFO [vfs_bot.py:148] Starting VFS Bot for AE-PT
+[2025-12-10 14:55:58,366] INFO [vfs_bot.py:1071] 🔍 Looking for unused profile in group '2'...
+[2025-12-10 14:55:58,367] INFO [profile_manager.py:144] Using group_id directly: 2
+[2025-12-10 14:55:58,373] INFO [profile_manager.py:171] ✅ Found 8 profiles using group_id=2
+[2025-12-10 14:55:58,374] INFO [profile_manager.py:144] Using group_id directly: 2
+[2025-12-10 14:55:58,382] INFO [profile_manager.py:171] ✅ Found 8 profiles using group_id=2
+[2025-12-10 14:55:58,383] INFO [profile_manager.py:260] 📋 Profile status in group '2':
+[2025-12-10 14:55:58,384] INFO [profile_manager.py:261]    Total profiles found: 8
+[2025-12-10 14:55:58,384] INFO [profile_manager.py:262]    Used profiles: 8
+[2025-12-10 14:55:58,385] INFO [profile_manager.py:267]    Unused profiles available: 0
+[2025-12-10 14:55:58,386] WARNING [profile_manager.py:275] ⚠️ No unused profiles found in group '2'
+[2025-12-10 14:55:58,386] INFO [profile_manager.py:144] Using group_id directly: 2
+[2025-12-10 14:55:58,397] INFO [profile_manager.py:171] ✅ Found 8 profiles using group_id=2
+[2025-12-10 14:55:58,397] WARNING [vfs_bot.py:1105] ⚠️ All 8 profiles in group '2' are marked as used.
+[2025-12-10 14:55:58,398] INFO [vfs_bot.py:1106] 🔄 Resetting used profiles list to reuse existing profiles...
+[2025-12-10 14:55:58,399] INFO [profile_manager.py:42] ✅ Saved 0 used profiles to used_profiles.json
+[2025-12-10 14:55:58,401] INFO [profile_manager.py:281] ✅ Reset used profiles list
+[2025-12-10 14:55:58,415] INFO [profile_manager.py:144] Using group_id directly: 2
+[2025-12-10 14:55:58,430] INFO [profile_manager.py:171] ✅ Found 8 profiles using group_id=2
+[2025-12-10 14:55:58,432] INFO [profile_manager.py:144] Using group_id directly: 2
+[2025-12-10 14:55:58,446] INFO [profile_manager.py:171] ✅ Found 8 profiles using group_id=2
+[2025-12-10 14:55:58,452] INFO [profile_manager.py:260] 📋 Profile status in group '2':
+[2025-12-10 14:55:58,454] INFO [profile_manager.py:261]    Total profiles found: 8
+[2025-12-10 14:55:58,454] INFO [profile_manager.py:262]    Used profiles: 0
+[2025-12-10 14:55:58,454] INFO [profile_manager.py:267]    Unused profiles available: 8
+[2025-12-10 14:55:58,454] INFO [profile_manager.py:272] ✅ Selected unused profile: 651ae92f-0390-4932-a20b-c658bedec550
+[2025-12-10 14:55:58,458] INFO [vfs_bot.py:1113] ✅ Found unused profile after reset: 651ae92f-0390-4932-a20b-c658bedec550
+[2025-12-10 14:55:58,460] INFO [profile_manager.py:42] ✅ Saved 1 used profiles to used_profiles.json
+[2025-12-10 14:55:58,479] INFO [profile_manager.py:64] ✅ Marked profile 651ae92f-0390-4932-a20b-c658bedec550 as used (Total: 1)
+[2025-12-10 14:55:58,497] INFO [vfs_bot.py:1116] 📊 Profile usage: 1/8 profiles used
+[2025-12-10 14:55:58,514] INFO [vfs_bot.py:668] Starting profile 651ae92f-0390-4932-a20b-c658bedec550 via GPM API...
+[2025-12-10 14:56:00,637] INFO [vfs_bot.py:724] Extracted remote address: 127.0.0.1:, normalized to: http://127.0.0.1:9222 (Browser: firefox)
+[2025-12-10 14:56:00,642] INFO [vfs_bot.py:728] Waiting 15s for firefox browser to start...
+[2025-12-10 14:56:21,727] WARNING [vfs_bot.py:1008] Connection attempt 1/12 failed. Retrying after 4s...
+[2025-12-10 14:56:25,730] WARNING [vfs_bot.py:1008] Connection attempt 2/12 failed. Retrying after 4s...
+[2025-12-10 14:56:29,733] WARNING [vfs_bot.py:1008] Connection attempt 3/12 failed. Retrying after 4s...
+[2025-12-10 14:56:33,737] WARNING [vfs_bot.py:1008] Connection attempt 4/12 failed. Retrying after 4s...
+[2025-12-10 14:56:37,741] WARNING [vfs_bot.py:1008] Connection attempt 5/12 failed. Retrying after 4s...
+[2025-12-10 14:56:41,743] WARNING [vfs_bot.py:1008] Connection attempt 6/12 failed. Retrying after 4s...
+[2025-12-10 14:56:45,747] WARNING [vfs_bot.py:1008] Connection attempt 7/12 failed. Retrying after 4s...
+[2025-12-10 14:56:49,750] WARNING [vfs_bot.py:1008] Connection attempt 8/12 failed. Retrying after 4s...
+[2025-12-10 14:56:53,754] WARNING [vfs_bot.py:1008] Connection attempt 9/12 failed. Retrying after 4s...
+[2025-12-10 14:56:57,762] WARNING [vfs_bot.py:1008] Connection attempt 10/12 failed. Retrying after 4s...
+[2025-12-10 14:57:01,765] WARNING [vfs_bot.py:1008] Connection attempt 11/12 failed. Retrying after 4s...
+[2025-12-10 14:57:05,769] INFO [vfs_bot.py:668] Starting profile 651ae92f-0390-4932-a20b-c658bedec550 via GPM API...
+[2025-12-10 14:57:07,608] INFO [vfs_bot.py:724] Extracted remote address: 127.0.0.1:, normalized to: http://127.0.0.1:9222 (Browser: firefox)
+[2025-12-10 14:57:07,609] INFO [vfs_bot.py:728] Waiting 15s for firefox browser to start...
+[2025-12-10 14:57:24,518] INFO [run_vfs_bot.py:326] تم إيقاف البوت بواسطة المستخدم
+[2025-12-10 14:57:45,597] INFO [run_vfs_bot.py:294] المحاولة رقم 1
+[2025-12-10 14:57:45,599] INFO [vfs_bot.py:148] Starting VFS Bot for AE-PT
+[2025-12-10 14:57:46,604] INFO [vfs_bot.py:1081] 🔍 Looking for unused profile in group '2'...
+[2025-12-10 14:57:46,605] INFO [profile_manager.py:144] Using group_id directly: 2
+[2025-12-10 14:57:46,627] INFO [profile_manager.py:171] ✅ Found 8 profiles using group_id=2
+[2025-12-10 14:57:46,628] INFO [profile_manager.py:144] Using group_id directly: 2
+[2025-12-10 14:57:46,635] INFO [profile_manager.py:171] ✅ Found 8 profiles using group_id=2
+[2025-12-10 14:57:46,636] INFO [profile_manager.py:260] 📋 Profile status in group '2':
+[2025-12-10 14:57:46,636] INFO [profile_manager.py:261]    Total profiles found: 8
+[2025-12-10 14:57:46,637] INFO [profile_manager.py:262]    Used profiles: 1
+[2025-12-10 14:57:46,637] INFO [profile_manager.py:267]    Unused profiles available: 7
+[2025-12-10 14:57:46,637] INFO [profile_manager.py:272] ✅ Selected unused profile: 9449df36-8723-4225-997b-db942218cd12
+[2025-12-10 14:57:46,643] INFO [vfs_bot.py:1087] ✅ Found and verified unused profile: 9449df36-8723-4225-997b-db942218cd12
+[2025-12-10 14:57:46,648] INFO [profile_manager.py:42] ✅ Saved 2 used profiles to used_profiles.json
+[2025-12-10 14:57:46,650] INFO [profile_manager.py:64] ✅ Marked profile 9449df36-8723-4225-997b-db942218cd12 as used (Total: 2)
+[2025-12-10 14:57:46,676] INFO [profile_manager.py:144] Using group_id directly: 2
+[2025-12-10 14:57:46,701] INFO [profile_manager.py:171] ✅ Found 8 profiles using group_id=2
+[2025-12-10 14:57:46,702] INFO [vfs_bot.py:1092] 📊 Profile usage: 2/8 used | 6 remaining
+[2025-12-10 14:57:46,705] INFO [vfs_bot.py:668] Starting profile 9449df36-8723-4225-997b-db942218cd12 via GPM API...
+[2025-12-10 14:57:49,486] INFO [vfs_bot.py:734] Extracted remote address: 127.0.0.1:, normalized to: http://127.0.0.1:9222 (Browser: firefox)
+[2025-12-10 14:57:49,488] INFO [vfs_bot.py:738] Waiting 15s for firefox browser to start...
+[2025-12-10 14:58:00,187] INFO [run_vfs_bot.py:326] تم إيقاف البوت بواسطة المستخدم
