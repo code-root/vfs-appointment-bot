@@ -37,7 +37,7 @@ def main():
 
     notes = input("ملاحظات (اختياري): ").strip() or None
     user_agent = input("User Agent مخصص (اختياري): ").strip() or None
-
+ 
     resolution_input = input("دقة الشاشة (مثال: 1920x1080) (اختياري): ").strip()
     resolution = None
     if resolution_input:
