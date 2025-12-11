@@ -162,27 +162,19 @@ class VfsBot(ABC):
             logging.error(f"No VFS URL configured for key {url_key}")
             return False
 
-        email_id = get_config_value("vfs-credential", "email")
-        password = get_config_value("vfs-credential", "password")
-        if not email_id or not password:
-            logging.error("Missing VFS credentials in configuration")
-            return False
-
         appointment_params = self.get_appointment_params(args)
         profile = None if use_gpm_profile else self._select_browser_profile(browser_section)
         appointment_found = False
 
         with sync_playwright() as playwright_runner:
             browser = None
-            gpm_client: Optional[GpmClient] = None
             started_profile_id: Optional[str] = None
             try:
                 if use_gpm_profile:
-                    # استخدام GPM فقط - دالة موحدة مبسطة
+                    # إنشاء بروفايل جديد والاتصال بـ GPM
                     (
                         browser,
                         context,
-                        gpm_client,
                         started_profile_id,
                     ) = self._connect_to_gpm(playwright_runner, gpm_section)
                 else:
@@ -190,26 +182,6 @@ class VfsBot(ABC):
                         playwright_runner, browser_type, headless, browser_section
                     )
                     context = self._create_context(browser, profile)
-                # إذا كان use_gpm_profile مفعّل، افتح رابط التسجيل بعد إنشاء البروفايل
-                if use_gpm_profile:
-                    try:
-                        # فتح رابط التسجيل في نافذة جديدة
-                        logging.info("Opening registration page after profile creation...")
-                        self.open_registration_after_profile_creation(
-                            context,
-                            register_url="https://visa.vfsglobal.com/are/en/prt/register"
-                        )
-                        # فتح نوافذ أخرى للتسجيل والتفعيل التلقائي
-                        logging.info("Starting automatic registration and activation...")
-                        self.open_registration_and_activate(
-                            context,
-                            register_url="https://visa.vfsglobal.com/are/en/prt/register",
-                            num_windows=4
-                        )
-                    except Exception as e:
-                        logging.warning(f"Registration process encountered an error: {e}")
-                        import traceback
-                        logging.debug(traceback.format_exc())
                 
                 page = context.new_page()
                 # تطبيق stealth حتى عند استخدام GPM لضمان عدم الكشف
@@ -217,6 +189,33 @@ class VfsBot(ABC):
                     stealth_sync(page)
                 except Exception as e:
                     logging.debug(f"Stealth sync failed (may not be critical): {e}")
+                
+                # تسجيل حساب جديد
+                logging.info("Registering new account...")
+                register_url = "https://visa.vfsglobal.com/are/en/prt/register"
+                registration_success = self.register_and_activate_account(page, register_url)
+                
+                if not registration_success:
+                    logging.error("Failed to register and activate account")
+                    return False
+                
+                # الحصول على بيانات الحساب المسجل
+                from utils.account_manager import get_latest_account
+                account_data = get_latest_account()
+                if not account_data:
+                    logging.error("Failed to get registered account data")
+                    return False
+                
+                email_id = account_data.get('email')
+                password = account_data.get('password')
+                
+                if not email_id or not password:
+                    logging.error("Missing account credentials")
+                    return False
+                
+                logging.info(f"Using registered account: {email_id}")
+                
+                # تسجيل الدخول
                 self._navigate_to_portal(page, vfs_url)
                 self.pre_login_steps(page)
 
@@ -260,11 +259,6 @@ class VfsBot(ABC):
                         stop_path = f"/api/v3/profiles/stop/{started_profile_id}"
                         requests.get(f"{api_url}{stop_path}", timeout=10)
                         logging.info(f"Stopped profile {started_profile_id}")
-                        
-                        # إذا كان gpm_client موجوداً، أغلق الاتصال
-                        if gpm_client:
-                            # gpm_client هو GpmClient وليس GpmSeleniumClient بعد الدمج
-                            pass
                     except Exception as exc:  # noqa: broad-exception-caught
                         logging.warning(
                             "Failed to stop GPM profile %s: %s",
@@ -277,16 +271,18 @@ class VfsBot(ABC):
         # Create a new dict copy instead of deepcopy for better performance
         base_profile = random.choice(REALISTIC_BROWSER_PROFILES)
         profile = {
-            "user_agent": base_profile["user_agent"],
-            "viewport": base_profile["viewport"].copy(),
-            "locale": base_profile["locale"],
-            "timezone_id": base_profile["timezone_id"],
-            "languages": base_profile["languages"].copy(),
-            "platform": base_profile["platform"],
-            "hardware_concurrency": base_profile["hardware_concurrency"],
-            "device_memory": base_profile["device_memory"],
-            "color_scheme": base_profile["color_scheme"],
-            "device_scale_factor": base_profile["device_scale_factor"],
+            "browser_name": "Firefox",
+            "browser_core": "firefox",
+            "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:131.0) Gecko/20100101 Firefox/131.0",
+            "viewport": {"width": 1920, "height": 1080},
+            "locale": "en-US",
+            "timezone_id": "America/New_York",
+            "languages": ["en-US", "en"],
+            "platform": "Win32",
+            "hardware_concurrency": 4,
+            "device_memory": 8.0,
+            "color_scheme": "light",
+            "device_scale_factor": 1,
         }
 
         user_agent_override = browser_section.get("user_agent")
@@ -326,9 +322,7 @@ class VfsBot(ABC):
         browser_section: Dict[str, str],
     ):
         launch_args: Dict[str, Any] = {"headless": headless}
-        proxy_server = browser_section.get("proxy")
-        if proxy_server:
-            launch_args["proxy"] = {"server": proxy_server}
+        # البروكسي معطل - لا يتم استخدامه
 
         browser_launcher = getattr(playwright_runner, browser_type, None)
         if browser_launcher is None:
@@ -359,7 +353,6 @@ class VfsBot(ABC):
         )
         context.set_default_navigation_timeout(70000)
         context.set_default_timeout(45000)
-        self._apply_stealth_scripts(context, profile)
         return context
     
     def _get_or_create_context(self, browser, browser_type: str = "chromium") -> playwright.sync_api.BrowserContext:
@@ -417,9 +410,6 @@ class VfsBot(ABC):
         context.set_default_navigation_timeout(70000)
         context.set_default_timeout(45000)
         
-        # تطبيق إعدادات Stealth محسّنة على context
-        self._apply_enhanced_stealth_to_context(context)
-        
         return context
 
     def _build_extra_http_headers(self, profile: Dict[str, Any]) -> Dict[str, str]:
@@ -430,167 +420,6 @@ class VfsBot(ABC):
             headers["Accept-Language"] = ",".join([languages[0], *trailing])
         return headers
 
-    def _apply_stealth_scripts(self, context, profile: Dict[str, Any]) -> None:
-        languages = json.dumps(profile["languages"])
-        platform = json.dumps(profile["platform"])
-        hardware = profile["hardware_concurrency"]
-        device_memory = profile["device_memory"]
-
-        context.add_init_script(
-            f"""
-            (() => {{
-                const navigatorProto = navigator.__proto__;
-                Object.defineProperty(navigatorProto, 'webdriver', {{ get: () => undefined }});
-                Object.defineProperty(navigatorProto, 'languages', {{ get: () => {languages} }});
-                Object.defineProperty(navigatorProto, 'platform', {{ get: () => {platform} }});
-                Object.defineProperty(navigatorProto, 'hardwareConcurrency', {{ get: () => {hardware} }});
-                Object.defineProperty(navigatorProto, 'deviceMemory', {{ get: () => {device_memory} }});
-                Object.defineProperty(navigatorProto, 'maxTouchPoints', {{ get: () => 0 }});
-
-                const plugins = [{{
-                    name: 'Chrome PDF Viewer',
-                    filename: 'internal-pdf-viewer',
-                    description: 'Portable Document Format'
-                }}];
-                Object.defineProperty(navigatorProto, 'plugins', {{ get: () => plugins }});
-
-                window.chrome = window.chrome || {{ runtime: {{}} }};
-
-                if (navigator.permissions && navigator.permissions.query) {{
-                    const originalQuery = navigator.permissions.query.bind(navigator.permissions);
-                    navigator.permissions.query = parameters => (
-                        parameters && parameters.name === 'notifications'
-                            ? Promise.resolve({{ state: Notification.permission }})
-                            : originalQuery(parameters)
-                    );
-                }}
-            }})();
-            """
-        )
-    
-    def _apply_enhanced_stealth_to_context(self, context) -> None:
-        """تطبيق إعدادات Stealth محسّنة على context عند استخدام GPM"""
-        context.add_init_script(
-            """
-            (() => {
-                // إخفاء webdriver property
-                Object.defineProperty(navigator, 'webdriver', {
-                    get: () => undefined
-                });
-                delete navigator.__proto__.webdriver;
-                
-                // إضافة Chrome runtime object
-                window.chrome = window.chrome || { runtime: {} };
-                
-                // إخفاء automation indicators من window و document و navigator
-                const automationProps = [
-                    '$cdc_asdjflasutopfhvcZLmcfl_',
-                    '$chrome_asyncScriptInfo',
-                    '__webdriver_evaluate',
-                    '__webdriver_script_function',
-                    '__webdriver_script_fn',
-                    '__selenium_unwrapped',
-                    '__selenium_evaluate',
-                    '__selenium_evaluateAndWait',
-                    '__selenium_callFunction',
-                    '__fxdriver_unwrapped',
-                    '__fxdriver_evaluate',
-                    '__driver_unwrapped',
-                    '__driver_evaluate',
-                    '__webdriver_unwrapped'
-                ];
-                
-                automationProps.forEach(prop => {
-                    try {
-                        if (window[prop]) delete window[prop];
-                        if (document[prop]) delete document[prop];
-                        if (navigator[prop]) delete navigator[prop];
-                        Object.defineProperty(window, prop, {
-                            get: () => undefined,
-                            configurable: true
-                        });
-                        Object.defineProperty(document, prop, {
-                            get: () => undefined,
-                            configurable: true
-                        });
-                        Object.defineProperty(navigator, prop, {
-                            get: () => undefined,
-                            configurable: true
-                        });
-                    } catch(e) {}
-                });
-                
-                // إخفاء CDP indicators
-                if (window.outerHeight === 0 && window.outerWidth === 0) {
-                    Object.defineProperty(window, 'outerHeight', { get: () => 1080 });
-                    Object.defineProperty(window, 'outerWidth', { get: () => 1920 });
-                }
-                
-                // إخفاء Playwright indicators
-                Object.defineProperty(navigator, 'plugins', {
-                    get: () => [{
-                        name: 'Chrome PDF Viewer',
-                        filename: 'internal-pdf-viewer',
-                        description: 'Portable Document Format'
-                    }]
-                });
-            })();
-            """
-        )
-    
-    def _apply_enhanced_stealth_to_page(self, page: playwright.sync_api.Page) -> None:
-        """تطبيق إعدادات Stealth محسّنة على صفحة محددة"""
-        try:
-            # إضافة scripts إضافية لتجنب الكشف
-            page.add_init_script(
-                """
-                (() => {
-                    // إخفاء Playwright indicators
-                    Object.defineProperty(navigator, 'webdriver', {
-                        get: () => false
-                    });
-                    
-                    // إخفاء automation من window
-                    Object.defineProperty(window, 'navigator', {
-                        value: new Proxy(navigator, {
-                            has: (target, key) => (key === 'webdriver' ? false : key in target),
-                            get: (target, key) => (key === 'webdriver' ? undefined : target[key])
-                        })
-                    });
-                    
-                    // إخفاء Chrome automation
-                    if (window.chrome) {
-                        window.chrome.runtime = {};
-                    }
-                    
-                    // إخفاء Permissions API automation
-                    const originalQuery = window.navigator.permissions.query;
-                    window.navigator.permissions.query = (parameters) => (
-                        parameters.name === 'notifications' ?
-                            Promise.resolve({ state: Notification.permission }) :
-                            originalQuery(parameters)
-                    );
-                    
-                    // إخفاء AutomationControlled
-                    Object.defineProperty(navigator, 'plugins', {
-                        get: () => [1, 2, 3, 4, 5]
-                    });
-                    
-                    // إخفاء Automation من document
-                    Object.defineProperty(document, '$cdc_asdjflasutopfhvcZLmcfl_', {
-                        get: () => undefined,
-                        configurable: true
-                    });
-                    
-                    // إخفاء Automation من window
-                    delete window.cdc_adoQpoasnfa76pfcZLmcfl_Array;
-                    delete window.cdc_adoQpoasnfa76pfcZLmcfl_Promise;
-                    delete window.cdc_adoQpoasnfa76pfcZLmcfl_Symbol;
-                })();
-                """
-            )
-        except Exception as e:
-            logging.debug(f"Error applying enhanced stealth to page: {e}")
 
     def _navigate_to_portal(self, page: playwright.sync_api.Page, vfs_url: str) -> None:
         logging.info("Loading VFS Global portal...")
@@ -616,26 +445,17 @@ class VfsBot(ABC):
     ) -> Tuple[
         playwright.sync_api.Browser,
         playwright.sync_api.BrowserContext,
-        Optional[GpmClient],
         Optional[str],
     ]:
-        """الاتصال بـ GPM عبر API مباشرة - دالة موحدة مبسطة"""
+        """إنشاء بروفايل جديد والاتصال بـ GPM"""
         import requests
         import time
         
         # إعداد عنوان GPM
-        ws_endpoint = gpm_section.get("ws_endpoint")
         gpm_api_url = gpm_section.get("api_url", "http://127.0.0.1:14517")
         if not gpm_api_url.startswith(("http://", "https://")):
             gpm_api_url = f"http://{gpm_api_url}"
         gpm_api_url = gpm_api_url.rstrip("/")
-        
-        # إذا كان ws_endpoint موجوداً، استخدمه مباشرة
-        if ws_endpoint:
-            ws_endpoint = self._normalize_cdp_endpoint(ws_endpoint)
-            browser_type = "firefox" if gpm_section.get("browser_core", "").lower() == "firefox" else "chromium"
-            browser, context = self._connect_cdp_with_retry(playwright_runner, ws_endpoint, browser_type)
-            return browser, context, None, None
         
         # التحقق من توفر GPM API
         try:
@@ -655,12 +475,14 @@ class VfsBot(ABC):
                 f"   4. Or disable GPM by setting enabled = False in config/gpm.ini"
             ) from e
         
-        # التأكد من وجود البروفايل وإنشائه إذا لم يكن موجوداً
-        profile_id = self._ensure_gpm_profile_exists(gpm_api_url, gpm_section)
+        # إنشاء بروفايل جديد دائماً
+        logging.info("Creating new GPM profile...")
+        profile_id = self._create_and_save_gpm_profile(gpm_api_url, gpm_section)
+        if not profile_id:
+            raise GpmClientError("Failed to create new GPM profile")
         
-        # بدء البروفايل مع معالجة أخطاء البروكسي
-        max_retries = 2
-        retry_without_proxy = False
+        # بدء البروفايل
+        max_retries = 1
         
         for retry_attempt in range(max_retries):
             try:
@@ -680,6 +502,49 @@ class VfsBot(ABC):
                 # التحقق من رسالة الخطأ من GPM
                 if isinstance(data, dict) and not data.get("success", False):
                     error_message = data.get("message", "")
+                    
+                    # معالجة حالة ALREADY_OPEN - البروفايل مفتوح بالفعل
+                    if "already_open" in error_message.lower() or "already open" in error_message.lower():
+                        logging.info(f"Profile {profile_id} is already open, getting profile info directly...")
+                        # الحصول على معلومات البروفايل مباشرة
+                        try:
+                            profile_info_response = requests.get(
+                                f"{gpm_api_url}/api/v3/profiles/{profile_id}",
+                                timeout=10,
+                            )
+                            if profile_info_response.status_code == 200:
+                                profile_info = profile_info_response.json()
+                                if isinstance(profile_info, dict) and profile_info.get("success", False):
+                                    profile_data_info = profile_info.get("data", {})
+                                    if isinstance(profile_data_info, dict):
+                                        remote_address = profile_data_info.get("remote_debugging_address")
+                                        if remote_address:
+                                            # استخدام المعلومات من البروفايل المفتوح
+                                            browser_type = self._get_browser_type_from_gpm({"data": profile_data_info})
+                                            browser_data = profile_data_info
+                                            
+                                            # تطبيع عنوان CDP
+                                            if ":" not in remote_address or remote_address.endswith(":"):
+                                                port = (browser_data.get("port") or 
+                                                       browser_data.get("debug_port") or 
+                                                       browser_data.get("remote_port") or
+                                                       browser_data.get("cdp_port"))
+                                                if port:
+                                                    remote_address = f"{remote_address.rstrip(':')}:{port}"
+                                            
+                                            ws_endpoint = self._normalize_cdp_endpoint(remote_address, browser_data)
+                                            logging.info(f"✅ Profile already open, connecting to existing session: {ws_endpoint}")
+                                            
+                                            # الاتصال عبر CDP
+                                            browser, context = self._connect_cdp_with_retry(
+                                                playwright_runner, ws_endpoint, browser_type, 6, 2
+                                            )
+                                            logging.info(f"✅ Successfully connected to already-open GPM profile {profile_id}")
+                                            return browser, context, profile_id
+                        except Exception as e:
+                            logging.warning(f"Failed to get info for already-open profile: {e}")
+                            # الاستمرار في المحاولة العادية
+                    
                     if "update browser" in error_message.lower() or "update" in error_message.lower():
                         raise GpmClientError(
                             f"GPM requires browser update: {error_message}\n"
@@ -689,15 +554,6 @@ class VfsBot(ABC):
                             f"3. Update the browser version\n"
                             f"4. Or change browser_version in config/gpm.ini to an available version"
                         )
-                    
-                    # معالجة أخطاء البروكسي
-                    if error_message and ("proxy" in error_message.lower() or "can not connect" in error_message.lower()) and not retry_without_proxy:
-                        logging.warning(f"⚠️ Proxy error detected: {error_message}")
-                        logging.info("Attempting to update profile without proxy and retry...")
-                        if self._update_profile_proxy(gpm_api_url, profile_id, ""):
-                            retry_without_proxy = True
-                            time.sleep(2)
-                            continue
                     
                     if error_message:
                         raise GpmClientError(f"GPM API error: {error_message}")
@@ -734,7 +590,7 @@ class VfsBot(ABC):
                 logging.info(f"Extracted remote address: {remote_address}, normalized to: {ws_endpoint} (Browser: {browser_type})")
                 
                 # انتظار بدء المتصفح
-                wait_time = 15 if browser_type == "firefox" else 8
+                wait_time = 8
                 logging.info(f"Waiting {wait_time}s for {browser_type} browser to start...")
                 time.sleep(wait_time)
                 
@@ -776,23 +632,16 @@ class VfsBot(ABC):
                             logging.debug(f"Failed to get updated profile info after 3 attempts: {e}")
                 
                 # الاتصال عبر CDP
-                max_cdp_retries = 12 if browser_type == "firefox" else 6
-                retry_delay = 4 if browser_type == "firefox" else 2
+                max_cdp_retries = 6
+                retry_delay = 2
                 browser, context = self._connect_cdp_with_retry(
                     playwright_runner, ws_endpoint, browser_type, max_cdp_retries, retry_delay
                 )
                 
                 logging.info(f"✅ Successfully connected to GPM profile {profile_id} via {browser_type.capitalize()}")
-                return browser, context, None, profile_id
+                return browser, context, profile_id
                 
             except GpmClientError as e:
-                if ("proxy" in str(e).lower() or "can not connect" in str(e).lower()) and not retry_without_proxy:
-                    logging.warning(f"⚠️ Proxy error detected: {e}")
-                    logging.info("Attempting to update profile without proxy and retry...")
-                    if self._update_profile_proxy(gpm_api_url, profile_id, ""):
-                        retry_without_proxy = True
-                        time.sleep(2)
-                        continue
                 if retry_attempt == max_retries - 1:
                     raise
                 continue
@@ -800,9 +649,9 @@ class VfsBot(ABC):
         raise GpmClientError("Failed to connect to GPM after all retries")
 
     
-    def _get_available_firefox_versions(self, gpm_url: str, error_message: str = "") -> List[str]:
+    def _get_available_browser_versions(self, gpm_url: str, error_message: str = "") -> List[str]:
         """
-        الحصول على قائمة إصدارات Firefox المتاحة في GPM
+        الحصول على قائمة إصدارات المتصفح المتاحة في GPM
         يحاول عدة طرق لضمان إرجاع الإصدارات المتاحة
         """
         import requests
@@ -849,22 +698,25 @@ class VfsBot(ABC):
                             browsers = data
                         
                         if isinstance(browsers, list):
-                            # البحث عن إصدارات Firefox
+                            # البحث عن إصدارات المتصفحات
                             for browser in browsers:
                                 if isinstance(browser, dict):
                                     browser_core = str(browser.get("browser_core", "")).lower()
                                     browser_name = str(browser.get("browser_name", "")).lower()
                                     version = browser.get("version") or browser.get("browser_version") or browser.get("browserVersion")
                                     
-                                    if ("firefox" in browser_core or "firefox" in browser_name) and version:
-                                        version_str = str(version).strip()
-                                        # تحويل إلى الشكل الصحيح (139 -> 139.0)
-                                        if "." not in version_str:
-                                            version_str = f"{version_str}.0"
-                                        # إزالة أي أحرف غير رقمية إضافية
-                                        version_str = re.sub(r'[^\d.]', '', version_str)
-                                        if version_str and version_str not in versions:
-                                            versions.append(version_str)
+                                    if version:
+                                        # البحث عن Firefox أو Chromium/Chrome
+                                        if ("firefox" in browser_core or "firefox" in browser_name) or \
+                                           ("chromium" in browser_core or "chrome" in browser_name or "chromium" in browser_name):
+                                            version_str = str(version).strip()
+                                            # تحويل إلى الشكل الصحيح (139 -> 139.0)
+                                            if "." not in version_str:
+                                                version_str = f"{version_str}.0"
+                                            # إزالة أي أحرف غير رقمية إضافية
+                                            version_str = re.sub(r'[^\d.]', '', version_str)
+                                            if version_str and version_str not in versions:
+                                                versions.append(version_str)
                             
                             if versions:
                                 # ترتيب الإصدارات (من الأحدث إلى الأقدم)
@@ -872,7 +724,7 @@ class VfsBot(ABC):
                                     versions.sort(key=lambda x: float(x.split('.')[0]) if x.split('.')[0].isdigit() else 0, reverse=True)
                                 except Exception:
                                     pass
-                                logging.debug(f"Found {len(versions)} Firefox versions via {endpoint}: {versions[:5]}")
+                                logging.debug(f"Found {len(versions)} browser versions via {endpoint}: {versions[:5]}")
                                 return versions
                 except requests.exceptions.Timeout:
                     logging.debug(f"Timeout while accessing {endpoint}")
@@ -903,7 +755,9 @@ class VfsBot(ABC):
                             if isinstance(profile, dict):
                                 browser_version = profile.get("browser_version") or profile.get("version") or profile.get("browserVersion")
                                 browser_core = str(profile.get("browser_core", "")).lower()
-                                if browser_version and "firefox" in browser_core:
+                                browser_name = str(profile.get("browser_name", "")).lower()
+                                if browser_version and (("firefox" in browser_core or "firefox" in browser_name) or 
+                                                       ("chromium" in browser_core or "chrome" in browser_name or "chromium" in browser_name)):
                                     version_str = str(browser_version).strip()
                                     # تحويل إلى الشكل الصحيح (139 -> 139.0)
                                     if "." not in version_str:
@@ -918,13 +772,13 @@ class VfsBot(ABC):
                                 versions.sort(key=lambda x: float(x.split('.')[0]) if x.split('.')[0].isdigit() else 0, reverse=True)
                             except Exception:
                                 pass
-                            logging.debug(f"Found {len(versions)} Firefox versions from profiles: {versions[:5]}")
+                            logging.debug(f"Found {len(versions)} browser versions from profiles: {versions[:5]}")
                             return versions
             except Exception as e:
                 logging.debug(f"Failed to get versions from profiles: {e}")
             
         except Exception as e:
-            logging.debug(f"Failed to get available Firefox versions: {e}")
+            logging.debug(f"Failed to get available browser versions: {e}")
         
         # إذا لم نجد أي إصدارات، حاول استخدام الإصدار من رسالة الخطأ أو إرجاع قائمة فارغة
         if versions:
@@ -936,7 +790,65 @@ class VfsBot(ABC):
         
         # كحل أخير، إذا كان هناك إصدار في رسالة الخطأ، استخدمه
         if error_message:
-            logging.warning("Could not retrieve available Firefox versions from GPM API. Using version from error message if available.")
+            logging.warning("Could not retrieve available browser versions from GPM API. Using version from error message if available.")
+        
+        return versions
+    
+    def _get_available_chrome_versions(self, gpm_url: str) -> List[str]:
+        """الحصول على قائمة إصدارات Chrome المتاحة في GPM"""
+        import requests
+        import re
+        
+        versions = []
+        
+        try:
+            endpoints_to_try = [
+                "/api/v3/browsers",
+                "/api/v3/browser-versions",
+                "/api/v3/browsers/chromium",
+                "/api/v3/browsers?browser_core=chromium",
+            ]
+            
+            for endpoint in endpoints_to_try:
+                try:
+                    response = requests.get(f"{gpm_url}{endpoint}", timeout=10)
+                    if response.status_code == 200:
+                        data = response.json()
+                        browsers = []
+                        if isinstance(data, dict):
+                            if data.get("success", False):
+                                browsers = data.get("data", [])
+                            elif isinstance(data.get("data"), list):
+                                browsers = data.get("data", [])
+                        elif isinstance(data, list):
+                            browsers = data
+                        
+                        if isinstance(browsers, list):
+                            for browser in browsers:
+                                if isinstance(browser, dict):
+                                    browser_core = str(browser.get("browser_core", "")).lower()
+                                    browser_name = str(browser.get("browser_name", "")).lower()
+                                    version = browser.get("version") or browser.get("browser_version") or browser.get("browserVersion")
+                                    
+                                    if version and ("chromium" in browser_core or "chrome" in browser_name or "chromium" in browser_name):
+                                        version_str = str(version).strip()
+                                        if "." not in version_str:
+                                            version_str = f"{version_str}.0"
+                                        version_str = re.sub(r'[^\d.]', '', version_str)
+                                        if version_str and version_str not in versions:
+                                            versions.append(version_str)
+                            
+                            if versions:
+                                try:
+                                    versions.sort(key=lambda x: float(x.split('.')[0]) if x.split('.')[0].isdigit() else 0, reverse=True)
+                                except Exception:
+                                    pass
+                                logging.debug(f"Found {len(versions)} Chrome versions: {versions[:5]}")
+                                return versions
+                except Exception:
+                    continue
+        except Exception as e:
+            logging.debug(f"Failed to get Chrome versions: {e}")
         
         return versions
     
@@ -963,11 +875,7 @@ class VfsBot(ABC):
         retry_delay: int = 2
     ) -> Tuple[playwright.sync_api.Browser, playwright.sync_api.BrowserContext]:
         """الاتصال عبر CDP مع إعادة المحاولة المبسطة"""
-        # Firefox يستخدم منافذ مختلفة، جرب نطاق أوسع
-        if browser_type == "firefox":
-            possible_ports = [6000, 6001, 6002, 6003, 6004, 6005, 9222, 9223, 9224, 9225]
-        else:
-            possible_ports = [9222, 9223, 9224, 9225]
+        possible_ports = [9222, 9223, 9224, 9225]
         
         tried_endpoints = {ws_endpoint}
         
@@ -1021,15 +929,6 @@ class VfsBot(ABC):
                 error_msg = f"Failed to connect via CDP after {max_retries} attempts. Tried endpoints: {', '.join(list(tried_endpoints)[:5])}"
                 if last_error:
                     error_msg += f"\nLast error: {last_error}"
-                if browser_type == "firefox":
-                    error_msg += (
-                        "\nNote: Firefox CDP connection may require:\n"
-                        "1. Ensure GPM Firefox profile has CDP enabled\n"
-                        "2. Check that Firefox version supports CDP\n"
-                        "3. Verify remote_debugging_address is correct\n"
-                        "4. Try restarting GPM or updating Firefox version\n"
-                        f"5. Check if Firefox is running on one of these ports: {', '.join(map(str, possible_ports))}"
-                    )
                 raise GpmClientError(error_msg) from last_error
         
         raise GpmClientError("Failed to connect via CDP")
@@ -1054,105 +953,6 @@ class VfsBot(ABC):
             logging.debug(f"Failed to verify profile: {e}")
             return False
     
-    def _ensure_gpm_profile_exists(self, gpm_url: str, gpm_section: Dict[str, str]) -> str:
-        """
-        الحصول على بروفايل GPM من مجموعة VFS_Bot أو إنشاء جديد إذا لم يوجد
-        
-        Returns:
-            معرف البروفايل
-        """
-        from utils.profile_manager import (
-            get_unused_profile_from_group,
-            mark_profile_as_used,
-            get_used_profiles_count,
-            get_profiles_from_group
-        )
-        import requests
-        import time
-        
-        # محاولة استخدام group_id مباشرة إذا كان موجوداً
-        group_id = gpm_section.get("group_id")
-        group_name = gpm_section.get("group_name", "VFS_Bot")
-        
-        # استخدام group_id إذا كان موجوداً، وإلا استخدم group_name
-        group_identifier = str(group_id) if group_id else group_name
-        
-        # محاولة الحصول على بروفايل غير مستخدم من المجموعة
-        logging.info(f"🔍 Looking for unused profile in group '{group_identifier}'...")
-        unused_profile = get_unused_profile_from_group(gpm_url, group_identifier)
-        
-        if unused_profile:
-            # التحقق من أن البروفايل موجود وصالح
-            if self._verify_gpm_profile(gpm_url, unused_profile):
-                logging.info(f"✅ Found and verified unused profile: {unused_profile}")
-                mark_profile_as_used(unused_profile)
-                used_count = get_used_profiles_count()
-                total_profiles = len(get_profiles_from_group(gpm_url, group_identifier))
-                remaining = total_profiles - used_count
-                logging.info(f"📊 Profile usage: {used_count}/{total_profiles} used | {remaining} remaining")
-                
-                # حفظ معرف البروفايل في الإعدادات
-                from utils.config_writer import save_config_value
-                save_config_value("config/gpm.ini", "gpm", "profile_id", unused_profile)
-                
-                return unused_profile
-            else:
-                logging.warning(f"⚠️ Profile {unused_profile} not found in GPM, marking as used and trying next...")
-                mark_profile_as_used(unused_profile)
-                # محاولة الحصول على بروفايل آخر
-                unused_profile = get_unused_profile_from_group(gpm_url, group_identifier)
-                if unused_profile and self._verify_gpm_profile(gpm_url, unused_profile):
-                    logging.info(f"✅ Found alternative unused profile: {unused_profile}")
-                    mark_profile_as_used(unused_profile)
-                    from utils.config_writer import save_config_value
-                    save_config_value("config/gpm.ini", "gpm", "profile_id", unused_profile)
-                    return unused_profile
-        
-        # إذا لم يوجد بروفايلات غير مستخدمة
-        total_profiles = len(get_profiles_from_group(gpm_url, group_identifier))
-        if total_profiles > 0:
-            # إذا كانت هناك بروفايلات موجودة لكن جميعها مستخدمة، أعد استخدامها من البداية
-            logging.warning(f"⚠️ All {total_profiles} profiles in group '{group_identifier}' are marked as used.")
-            logging.info("🔄 Resetting used profiles list to reuse existing profiles...")
-            from utils.profile_manager import reset_used_profiles
-            reset_used_profiles()
-            
-            # محاولة الحصول على بروفايل مرة أخرى بعد إعادة التعيين
-            unused_profile = get_unused_profile_from_group(gpm_url, group_identifier)
-            if unused_profile and self._verify_gpm_profile(gpm_url, unused_profile):
-                logging.info(f"✅ Found unused profile after reset: {unused_profile}")
-                mark_profile_as_used(unused_profile)
-                used_count = get_used_profiles_count()
-                logging.info(f"📊 Profile usage: {used_count}/{total_profiles} profiles used")
-                
-                # حفظ معرف البروفايل في الإعدادات
-                from utils.config_writer import save_config_value
-                save_config_value("config/gpm.ini", "gpm", "profile_id", unused_profile)
-                
-                return unused_profile
-        
-        # إذا لم يوجد بروفايلات على الإطلاق، إنشاء بروفايل جديد
-        logging.info(f"No unused profiles found in group '{group_identifier}'. Creating new profile...")
-        new_profile_id = self._create_and_save_gpm_profile(gpm_url, gpm_section)
-        if not new_profile_id:
-            raise GpmClientError("Failed to create new Firefox profile in GPM")
-        
-        # تحديد البروفايل الجديد كمستخدم
-        mark_profile_as_used(new_profile_id)
-        
-        # التحقق من إنشاء البروفايل بنجاح
-        max_verification_attempts = 5
-        for attempt in range(1, max_verification_attempts + 1):
-            if self._verify_gpm_profile(gpm_url, new_profile_id):
-                logging.info(f"Firefox profile verified successfully: {new_profile_id}")
-                break
-            if attempt < max_verification_attempts:
-                logging.warning(f"Profile verification attempt {attempt}/{max_verification_attempts} failed. Retrying...")
-                time.sleep(2)
-            else:
-                logging.warning(f"Profile {new_profile_id} could not be verified, but continuing anyway...")
-        
-        return new_profile_id
     
     def _extract_remote_address(self, data: Dict) -> Optional[str]:
         """استخراج remote_debugging_address من استجابة GPM API"""
@@ -1306,72 +1106,60 @@ class VfsBot(ABC):
         import time
         
         profile_name = f"VFS_Bot_{datetime.now().strftime('%Y%m%d_%H%M%S')}"
-        logging.info(f"Creating new Firefox profile with name: {profile_name}")
+        logging.info(f"Creating new Chrome profile with name: {profile_name}")
         
-        # إجبار استخدام Firefox دائماً
-        browser_core = "firefox"
-        browser_name = "Firefox"
+        # البروكسي معطل - لا يتم استخدامه
+        raw_proxy = ""
         
-        # الحصول على الإصدارات المتاحة من GPM واختيار واحد عشوائياً
-        import random
-        available_versions = self._get_available_firefox_versions(gpm_url)
-        firefox_version = None
-        
-        if available_versions:
-            # اختيار إصدار عشوائي من المتاح
-            firefox_version = random.choice(available_versions)
-            logging.info(f"Selected random Firefox version from available versions: {firefox_version}")
-            logging.info(f"Available versions: {', '.join(available_versions[:10])}")
+        # الحصول على إصدار Chrome المتاح من GPM
+        chrome_versions = self._get_available_chrome_versions(gpm_url)
+        chrome_version = None
+        if chrome_versions:
+            chrome_version = chrome_versions[0]  # استخدام أحدث إصدار
+            logging.info(f"Found Chrome version: {chrome_version}")
         else:
-            # إذا لم نتمكن من الحصول على الإصدارات، استخدم الإصدار العشوائي من GPM
-            logging.info("Could not get available versions, using GPM random version selection")
+            logging.warning("Could not find Chrome versions, will let GPM choose automatically")
         
-        # الحصول على بروكسي للبروفايل
-        raw_proxy = self._get_proxy_for_profile(gpm_section)
-        
-        # إعداد payload للبروفايل - استخدام الإصدار العشوائي
+        # إعداد payload للبروفايل مع الإعدادات المحددة
         payload = {
             "profile_name": profile_name,
             "group_name": gpm_section.get("group_name", "VFS_Bot"),
-            # "browser_name":"Firefox",
-            # "browser_version": "137.0",
-            # "browser_core":"firefox",
-            # "is_random_browser_version": True,
+            "browser_core": "chromium",  # Chrome
+            "browser_name": "Chrome",
+            "user_agent": f"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/{chrome_version.split('.')[0] if chrome_version else '142'}.0.0.0 Safari/537.36",
             "raw_proxy": raw_proxy,
-            # "startup_urls": gpm_section.get("startup_urls", ""),
-            # "is_masked_font": str(gpm_section.get("is_masked_font", "true")).lower() == "true",
-            # "is_noise_canvas": str(gpm_section.get("is_noise_canvas", "true")).lower() == "true",
-            # "is_noise_webgl": str(gpm_section.get("is_noise_webgl", "false")).lower() == "true",
-            # "is_noise_client_rect": str(gpm_section.get("is_noise_client_rect", "false")).lower() == "true",
-            # "is_noise_audio_context": str(gpm_section.get("is_noise_audio_context", "true")).lower() == "true",
-            # "is_random_screen": str(gpm_section.get("is_random_screen", "false")).lower() == "true",
-            # "is_masked_webgl_data": str(gpm_section.get("is_masked_webgl_data", "true")).lower() == "true",
-            # "is_masked_media_device": str(gpm_section.get("is_masked_media_device", "true")).lower() == "true",
-            # "is_random_os": str(gpm_section.get("is_random_os", "true")).lower() == "true",
-            # "os": gpm_section.get("os", "Windows 11"),
-            # "webrtc_mode": int(gpm_section.get("webrtc_mode", "2")),
+            "os": "Windows 11",
+            "is_random_os": False,
+            "accept_language": "en-US",
+            "hardware_concurrency": 4,  # CPU core: 4
+            "device_memory": 8.0,
+            "media_audio_inputs": 0,
+            "media_audio_outputs": 0,
+            "media_video_inputs": 1,
+            "is_masked_font": True,  # Font list: Real
+            "is_noise_canvas": False,  # Canvas: Off
+            "is_noise_webgl": False,  # WebGL: Off
+            "is_noise_client_rect": False,  # Client rect: Off
+            "is_noise_audio_context": True,  # Audio Context: On
+            "is_random_screen": True,  # Screen: -1x-1 (random)
+            "is_masked_webgl_data": True,  # WebGL Meta: Masked
+            "is_masked_media_device": True,
+            "webrtc_mode": 2,  # WebRTC: Base on IP
+            "timezone": "",  # Timezone: Base on IP (empty = auto)
         }
         
-        # إذا كان هناك إصدار محدد من القائمة المتاحة، أضفه (لكن GPM سيختار عشوائياً)
-        if firefox_version:
-            payload["user_agent"] = gpm_section.get("user_agent", f"Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:{firefox_version.split('.')[0]}.0) Gecko/20100101 Firefox/{firefox_version.split('.')[0]}.0")
-            logging.info(f"Creating Firefox profile with random version: {firefox_version}")
-        else:
-            # استخدام user agent عام لـ Firefox
-            payload["user_agent"] = gpm_section.get("user_agent", "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:131.0) Gecko/20100101 Firefox/131.0")
-            logging.info("Creating Firefox profile with GPM random version selection")
+        # إضافة browser_version فقط إذا كان متاحاً
+        if chrome_version:
+            payload["browser_version"] = chrome_version
         
-        # محاولة إنشاء البروفايل عبر API مع معالجة أخطاء البروكسي
-        logging.info(f"Attempting to create Firefox profile with random version selection...")
-        max_create_retries = 2  # محاولة واحدة عادية + محاولة بدون بروكسي
-        retry_without_proxy = False
+        logging.info(f"Creating browser profile with specified settings (Chrome {chrome_version or 'auto'}, Windows 11, CPU: 4, Memory: 8GB)")
+        
+        # محاولة إنشاء البروفايل عبر API
+        logging.info("Attempting to create Chrome profile with specified settings...")
+        max_create_retries = 1  # محاولة واحدة فقط (البروكسي معطل)
         
         for create_attempt in range(max_create_retries):
             try:
-                # إذا كانت محاولة إعادة بدون بروكسي، أزل البروكسي من payload
-                if retry_without_proxy:
-                    payload["raw_proxy"] = ""
-                    logging.info("Retrying profile creation without proxy...")
                 
                 response = requests.post(
                     f"{gpm_url}/api/v3/profiles/create",
@@ -1391,9 +1179,7 @@ class VfsBot(ABC):
                         if profile_id:
                             config_file = "config/gpm.ini"
                             if save_config_value(config_file, "gpm", "profile_id", profile_id):
-                                version_info = f"random version {firefox_version}" if firefox_version else "random version (selected by GPM)"
-                                proxy_info = "without proxy" if retry_without_proxy else f"with proxy: {raw_proxy[:30]}..." if raw_proxy else "without proxy"
-                                logging.info(f"✅ Successfully created and saved Firefox profile '{profile_name}' (ID: {profile_id}) with {version_info} {proxy_info}")
+                                logging.info(f"✅ Successfully created and saved Chrome profile '{profile_name}' (ID: {profile_id}) with specified settings (no proxy)")
                                 initialize_config()
                                 # تحديث gpm_section للاستخدام اللاحق
                                 gpm_section["profile_id"] = profile_id
@@ -1412,15 +1198,9 @@ class VfsBot(ABC):
                             logging.warning(f"Profile ID not found in response: {str(data)[:300]}")
                     else:
                         error_msg = data.get("message", "Unknown error") if isinstance(data, dict) else "Unknown error"
-                        # إذا كان الخطأ متعلق بالبروكسي ولم نحاول بعد بدون بروكسي
-                        if ("proxy" in error_msg.lower() or "can not connect" in error_msg.lower()) and raw_proxy and not retry_without_proxy:
-                            logging.warning(f"⚠️ Proxy error detected: {error_msg}")
-                            retry_without_proxy = True
-                            continue
-                        else:
-                            logging.error(f"Failed to create profile: {error_msg}")
-                            if create_attempt == max_create_retries - 1:
-                                break
+                        logging.error(f"Failed to create profile: {error_msg}")
+                        if create_attempt == max_create_retries - 1:
+                            break
                 else:
                     error_text = response.text[:500] if response.text else "No error message"
                     try:
@@ -1429,15 +1209,9 @@ class VfsBot(ABC):
                     except Exception:
                         error_msg = error_text
                     
-                    # إذا كان الخطأ متعلق بالبروكسي ولم نحاول بعد بدون بروكسي
-                    if ("proxy" in error_msg.lower() or "can not connect" in error_msg.lower()) and raw_proxy and not retry_without_proxy:
-                        logging.warning(f"⚠️ Proxy error detected (HTTP {response.status_code}): {error_msg}")
-                        retry_without_proxy = True
-                        continue
-                    else:
-                        logging.error(f"Failed to create profile (HTTP {response.status_code}): {error_msg}")
-                        if create_attempt == max_create_retries - 1:
-                            break
+                    logging.error(f"Failed to create profile (HTTP {response.status_code}): {error_msg}")
+                    if create_attempt == max_create_retries - 1:
+                        break
                             
             except requests.exceptions.Timeout:
                 logging.error(f"Timeout while creating profile (attempt {create_attempt + 1}/{max_create_retries})")
@@ -1474,10 +1248,10 @@ class VfsBot(ABC):
             except Exception as e:
                 logging.error(f"Failed to create profile via Selenium: {e}")
         
-        logging.error("❌ Failed to create Firefox profile using all available methods")
+        logging.error("❌ Failed to create browser profile using all available methods")
         logging.error("Please check:")
         logging.error("1. GPM is running and accessible")
-        logging.error("2. Firefox browser is installed/available in GPM")
+        logging.error("2. Browser is installed/available in GPM")
         logging.error("3. Browser versions are downloaded in GPM (Settings > Browser Management)")
         logging.error("4. Try updating browser_version in config/gpm.ini to an available version")
         return None
@@ -1612,31 +1386,12 @@ class VfsBot(ABC):
     
     def _get_proxy_for_profile(self, gpm_section: Dict[str, str]) -> str:
         """
-        الحصول على بروكسي للبروفايل مع التحقق من صحته
+        إرجاع سلسلة فارغة - البروكسي معطل
         
         Returns:
-            سلسلة البروكسي بصيغة GPM أو سلسلة فارغة إذا لم يكن متاحاً
+            سلسلة فارغة (البروكسي غير مستخدم)
         """
-        from utils.proxy_manager import get_random_proxy, format_proxy_for_gpm, validate_proxy_format
-        
-        # إذا كان هناك بروكسي محدد في الإعدادات، استخدمه بعد التحقق من صحته
-        raw_proxy = gpm_section.get("raw_proxy", "").strip()
-        if raw_proxy:
-            if validate_proxy_format(raw_proxy):
-                return raw_proxy
-            else:
-                logging.warning(f"⚠️ Invalid proxy format in config: {raw_proxy[:50]}... Skipping proxy.")
-                return ""
-        
-        # محاولة الحصول على بروكسي عشوائي من الملف
-        proxy = get_random_proxy("proxies.txt")
-        if proxy:
-            formatted_proxy = format_proxy_for_gpm(proxy)
-            if validate_proxy_format(formatted_proxy):
-                return formatted_proxy
-            else:
-                logging.warning(f"⚠️ Invalid proxy format from file: {proxy[:50]}... Skipping proxy.")
-        
+        # البروكسي معطل - إرجاع سلسلة فارغة دائماً
         return ""
     
     def register_and_activate_account(
@@ -1714,9 +1469,6 @@ class VfsBot(ABC):
             
             logging.info(f"Navigating to registration page: {register_url}")
             
-            # تطبيق stealth محسّن على الصفحة قبل التنقل
-            self._apply_enhanced_stealth_to_page(page)
-            
             # إضافة headers محسّنة لتجنب Cloudflare
             page.set_extra_http_headers({
                 "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7",
@@ -1758,84 +1510,227 @@ class VfsBot(ABC):
             except Exception:
                 pass
             
-            # التحقق من وجود Cloudflare challenge
-            try:
-                cloudflare_selectors = [
-                    'text=Checking your browser',
-                    'text=Just a moment',
-                    '#challenge-form',
-                    '.cf-browser-verification'
-                ]
-                for selector in cloudflare_selectors:
-                    try:
-                        element = page.locator(selector).first
-                        if element.is_visible(timeout=5000):
-                            logging.info("Cloudflare challenge detected, waiting...")
-                            page.wait_for_selector(selector, state="hidden", timeout=30000)
-                            page.wait_for_timeout(2000)
-                    except Exception:
-                        continue
-            except Exception:
-                pass
+            # التحقق من وجود Cloudflare challenge وانتظار حله
+            max_cloudflare_attempts = 5
+            for cf_attempt in range(max_cloudflare_attempts):
+                try:
+                    cloudflare_selectors = [
+                        'text=Checking your browser',
+                        'text=Just a moment',
+                        '#challenge-form',
+                        '.cf-browser-verification',
+                        'text=Please wait',
+                        'text=Verifying you are human'
+                    ]
+                    cf_detected = False
+                    for selector in cloudflare_selectors:
+                        try:
+                            element = page.locator(selector).first
+                            if element.is_visible(timeout=3000):
+                                logging.info(f"Cloudflare challenge detected (attempt {cf_attempt + 1}/{max_cloudflare_attempts}), waiting...")
+                                cf_detected = True
+                                page.wait_for_selector(selector, state="hidden", timeout=60000)
+                                page.wait_for_timeout(int(random.uniform(3, 5) * 1000))
+                                break
+                        except Exception:
+                            continue
+                    
+                    if not cf_detected:
+                        break
+                except Exception:
+                    pass
             
-            # التحقق من وجود خطأ 403
-            try:
-                page_content = page.content()
-                if '"code":"403201"' in page_content or '"code": "403201"' in page_content:
-                    logging.warning("⚠️ 403201 error detected, trying alternative approach...")
-                    # محاولة إعادة تحميل الصفحة
-                    page.wait_for_timeout(int(random.uniform(3, 6) * 1000))
-                    page.reload(wait_until="domcontentloaded", timeout=60000)
-                    page.wait_for_timeout(int(random.uniform(2, 4) * 1000))
-            except Exception:
-                pass
+            # التحقق من وجود خطأ 403201 ومحاولة حله
+            max_403_attempts = 3
+            for attempt_403 in range(max_403_attempts):
+                try:
+                    page_content = page.content()
+                    if '"code":"403201"' in page_content or '"code": "403201"' in page_content:
+                        logging.warning(f"⚠️ 403201 error detected (attempt {attempt_403 + 1}/{max_403_attempts}), trying alternative approach...")
+                        
+                        # انتظار أطول
+                        page.wait_for_timeout(int(random.uniform(5, 10) * 1000))
+                        
+                        # محاولة إعادة تحميل الصفحة
+                        page.reload(wait_until="domcontentloaded", timeout=90000)
+                        page.wait_for_timeout(int(random.uniform(5, 8) * 1000))
+                        
+                        # محاكاة سلوك بشري بعد إعادة التحميل
+                        try:
+                            page.mouse.move(random.randint(100, 500), random.randint(100, 500))
+                            page.wait_for_timeout(int(random.uniform(1, 2) * 1000))
+                            page.mouse.move(random.randint(200, 600), random.randint(200, 600))
+                            page.wait_for_timeout(int(random.uniform(1, 2) * 1000))
+                        except Exception:
+                            pass
+                        
+                        # التحقق مرة أخرى
+                        page_content = page.content()
+                        if '"code":"403201"' not in page_content and '"code": "403201"' not in page_content:
+                            logging.info("✅ 403201 error resolved")
+                            break
+                    else:
+                        break
+                except Exception as e:
+                    logging.debug(f"Error checking 403201: {e}")
+                    if attempt_403 < max_403_attempts - 1:
+                        page.wait_for_timeout(int(random.uniform(3, 5) * 1000))
             
             # انتظار تحميل الصفحة بالكامل
             logging.info("Waiting for page to fully load...")
             try:
-                page.wait_for_load_state("networkidle", timeout=45000)
+                page.wait_for_load_state("networkidle", timeout=60000)
             except Exception:
                 logging.debug("Networkidle timeout, continuing anyway...")
             
-            page.wait_for_timeout(int(random.uniform(3, 6) * 1000))  # انتظار إضافي لتحميل العناصر الديناميكية
+            # انتظار إضافي طويل لتحميل العناصر الديناميكية
+            page.wait_for_timeout(int(random.uniform(5, 10) * 1000))
+            
+            # محاكاة سلوك بشري - تحريك الماوس والتمرير
+            try:
+                page.mouse.move(random.randint(100, 500), random.randint(100, 500))
+                page.wait_for_timeout(int(random.uniform(0.5, 1.5) * 1000))
+                page.evaluate("window.scrollTo(0, 200)")
+                page.wait_for_timeout(int(random.uniform(1, 2) * 1000))
+                page.evaluate("window.scrollTo(0, 0)")
+                page.wait_for_timeout(int(random.uniform(1, 2) * 1000))
+            except Exception:
+                pass
             
             # ملء بيانات التسجيل
             logging.info(f"Filling registration form with email: {email}")
             
-            # Email - محاولة عدة selectors
+            # محاولة العثور على حقول النموذج مع إعادة المحاولة
+            max_form_attempts = 3
             email_input = None
-            email_selectors = [
-                'input[id="inputEmail"]',
-                'input[formcontrolname="email"]',
-                'input[type="email"]',
-                'input[name="email"]'
-            ]
-            for selector in email_selectors:
+            
+            for form_attempt in range(max_form_attempts):
+                # Email - محاولة عدة selectors
+                email_selectors = [
+                    'input[id="inputEmail"]',
+                    'input[formcontrolname="email"]',
+                    'input[type="email"]',
+                    'input[name="email"]',
+                    'input[placeholder*="email" i]',
+                    'input[placeholder*="Email" i]',
+                    'input.mat-input-element[formcontrolname="email"]',
+                    'input[ng-reflect-name="email"]',
+                    'input[data-placeholder*="email" i]'
+                ]
+                
+                for selector in email_selectors:
+                    try:
+                        email_input = page.locator(selector).first
+                        if email_input.is_visible(timeout=10000):
+                            logging.info(f"✅ Found email input field using selector: {selector}")
+                            break
+                    except Exception:
+                        continue
+                
+                if email_input and email_input.is_visible():
+                    break
+                
+                # إذا لم نجد الحقل، انتظر ثم أعد المحاولة
+                if form_attempt < max_form_attempts - 1:
+                    logging.warning(f"Email input field not found (attempt {form_attempt + 1}/{max_form_attempts}), waiting and retrying...")
+                    page.wait_for_timeout(int(random.uniform(5, 10) * 1000))
+                    
+                    # محاولة إعادة تحميل الصفحة
+                    try:
+                        page.reload(wait_until="domcontentloaded", timeout=90000)
+                        page.wait_for_timeout(int(random.uniform(3, 5) * 1000))
+                        page.wait_for_load_state("networkidle", timeout=60000)
+                    except Exception:
+                        pass
+            
+            if not email_input or not email_input.is_visible():
+                logging.error("❌ Email input field not found after all attempts")
+                # محاولة التقاط screenshot للمساعدة في التشخيص
                 try:
-                    email_input = page.locator(selector).first
-                    if email_input.is_visible(timeout=5000):
+                    page.screenshot(path="error_email_field_not_found.png")
+                    logging.info("Screenshot saved to error_email_field_not_found.png")
+                except Exception:
+                    pass
+                return False
+            
+            # ملء الإيميل مع محاكاة الكتابة البشرية
+            try:
+                email_input.click()
+                page.wait_for_timeout(int(random.uniform(300, 600)))
+                email_input.fill(email, timeout=10000)
+                page.wait_for_timeout(int(random.uniform(500, 1000)))
+            except Exception as e:
+                logging.warning(f"Error filling email: {e}, trying alternative method...")
+                email_input.fill(email)
+            
+            page.wait_for_timeout(int(random.uniform(1000, 2000)))
+            
+            # Password - محاولة عدة selectors
+            password_input = None
+            password_selectors = [
+                'input[formcontrolname="password"]',
+                'input[type="password"]',
+                'input[name="password"]',
+                'input[placeholder*="password" i]',
+                'input[placeholder*="Password" i]'
+            ]
+            
+            for selector in password_selectors:
+                try:
+                    password_input = page.locator(selector).first
+                    if password_input.is_visible(timeout=10000):
                         break
                 except Exception:
                     continue
             
-            if not email_input or not email_input.is_visible():
-                logging.error("Email input field not found")
+            if not password_input or not password_input.is_visible():
+                logging.error("Password input field not found")
                 return False
             
-            email_input.fill(email)
-            page.wait_for_timeout(1000)
+            try:
+                password_input.click()
+                page.wait_for_timeout(int(random.uniform(300, 600)))
+                password_input.fill(password, timeout=10000)
+                page.wait_for_timeout(int(random.uniform(500, 1000)))
+            except Exception as e:
+                logging.warning(f"Error filling password: {e}, trying alternative method...")
+                password_input.fill(password)
             
-            # Password
-            password_input = page.locator('input[formcontrolname="password"]').first
-            password_input.wait_for(state="visible", timeout=15000)
-            password_input.fill(password)
-            page.wait_for_timeout(1000)
+            page.wait_for_timeout(int(random.uniform(1000, 2000)))
             
-            # Confirm Password
-            confirm_password_input = page.locator('input[formcontrolname="confirmPassword"]').first
-            confirm_password_input.wait_for(state="visible", timeout=15000)
-            confirm_password_input.fill(password)
-            page.wait_for_timeout(1000)
+            # Confirm Password - محاولة عدة selectors
+            confirm_password_input = None
+            confirm_password_selectors = [
+                'input[formcontrolname="confirmPassword"]',
+                'input[formcontrolname="confirm_password"]',
+                'input[name="confirmPassword"]',
+                'input[name="confirm_password"]',
+                'input[placeholder*="confirm" i]',
+                'input[placeholder*="Confirm" i]'
+            ]
+            
+            for selector in confirm_password_selectors:
+                try:
+                    confirm_password_input = page.locator(selector).first
+                    if confirm_password_input.is_visible(timeout=10000):
+                        break
+                except Exception:
+                    continue
+            
+            if not confirm_password_input or not confirm_password_input.is_visible():
+                logging.error("Confirm password input field not found")
+                return False
+            
+            try:
+                confirm_password_input.click()
+                page.wait_for_timeout(int(random.uniform(300, 600)))
+                confirm_password_input.fill(password, timeout=10000)
+                page.wait_for_timeout(int(random.uniform(500, 1000)))
+            except Exception as e:
+                logging.warning(f"Error filling confirm password: {e}, trying alternative method...")
+                confirm_password_input.fill(password)
+            
+            page.wait_for_timeout(int(random.uniform(1000, 2000)))
             
             # Dial Code (اختيار +20 لمصر)
             try:
@@ -1975,165 +1870,3 @@ class VfsBot(ABC):
             logging.debug(traceback.format_exc())
             return False
     
-    def open_registration_and_activate(
-        self,
-        context: playwright.sync_api.BrowserContext,
-        register_url: str = "https://visa.vfsglobal.com/are/en/prt/register",
-        num_windows: int = 4
-    ) -> List[playwright.sync_api.Page]:
-        """
-        فتح نوافذ متعددة للتسجيل والتفعيل
-        
-        Args:
-            context: سياق المتصفح
-            register_url: رابط التسجيل
-            num_windows: عدد النوافذ المطلوبة
-        
-        Returns:
-            قائمة بالصفحات المفتوحة
-        """
-        import time
-        pages = []
-        successful_registrations = 0
-        
-        for i in range(num_windows):
-            logging.info(f"Opening registration window {i+1}/{num_windows}")
-            try:
-                page = context.new_page()
-                pages.append(page)
-                
-                # انتظار قصير بين النوافذ لتجنب الحمل الزائد
-                if i > 0:
-                    import time
-                    time.sleep(3)  # Keep time.sleep here as it's between different pages/contexts
-                
-                success = self.register_and_activate_account(page, register_url)
-                if success:
-                    successful_registrations += 1
-                    logging.info(f"✅ Window {i+1}/{num_windows} registration and activation completed successfully")
-                else:
-                    logging.warning(f"⚠️ Window {i+1}/{num_windows} registration/activation failed")
-            except Exception as e:
-                logging.error(f"❌ Error in window {i+1}/{num_windows}: {e}")
-                import traceback
-                logging.debug(traceback.format_exc())
-        
-        logging.info(f"Registration process completed: {successful_registrations}/{num_windows} successful")
-        return pages
-    
-    def open_registration_after_profile_creation(
-        self,
-        context: playwright.sync_api.BrowserContext,
-        register_url: str = "https://visa.vfsglobal.com/are/en/prt/register"
-    ) -> None:
-        """
-        فتح رابط التسجيل بعد إنشاء البروفايل
-        
-        Args:
-            context: سياق المتصفح
-            register_url: رابط التسجيل
-        """
-        import time
-        try:
-            page = context.new_page()
-            
-            # تطبيق stealth محسّن على الصفحة
-            try:
-                stealth_sync(page)
-            except Exception as e:
-                logging.debug(f"Stealth sync failed: {e}")
-            
-            # تطبيق إعدادات stealth إضافية
-            self._apply_enhanced_stealth_to_page(page)
-            
-            # إضافة headers محسّنة لتجنب Cloudflare
-            page.set_extra_http_headers({
-                "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7",
-                "Accept-Language": "en-US,en;q=0.9",
-                "Accept-Encoding": "gzip, deflate, br, zstd",
-                "Cache-Control": "max-age=0",
-                "Sec-Fetch-Dest": "document",
-                "Sec-Fetch-Mode": "navigate",
-                "Sec-Fetch-Site": "none",
-                "Sec-Fetch-User": "?1",
-                "Upgrade-Insecure-Requests": "1",
-                "Connection": "keep-alive",
-            })
-            
-            logging.info(f"Opening registration page: {register_url}")
-            
-            # محاولة الوصول إلى الصفحة الرئيسية أولاً لتجنب Cloudflare
-            try:
-                logging.info("Visiting main page first to establish session...")
-                page.goto(
-                    "https://visa.vfsglobal.com/are/en/prt",
-                    wait_until="domcontentloaded",
-                    timeout=60000,
-                )
-                page.wait_for_timeout(int(random.uniform(2, 4) * 1000))
-            except Exception as e:
-                logging.debug(f"Could not visit main page first: {e}")
-            
-            # استخدام إعدادات محسّنة للتنقل
-            page.goto(
-                register_url,
-                wait_until="domcontentloaded",
-                timeout=90000,
-                referer="https://visa.vfsglobal.com/are/en/prt",
-            )
-            
-            # محاكاة سلوك بشري - تحريك الماوس
-            try:
-                page.mouse.move(random.randint(100, 500), random.randint(100, 500))
-                page.wait_for_timeout(int(random.uniform(0.5, 1.5) * 1000))
-            except Exception:
-                pass
-            
-            # انتظار تحميل الصفحة والتحقق من Cloudflare
-            logging.info("Waiting for page to fully load...")
-            try:
-                page.wait_for_load_state("networkidle", timeout=45000)
-            except Exception:
-                logging.debug("Networkidle timeout, continuing anyway...")
-            
-            # التحقق من وجود Cloudflare challenge
-            try:
-                # انتظار اختفاء Cloudflare challenge
-                cloudflare_selectors = [
-                    'text=Checking your browser',
-                    'text=Just a moment',
-                    '#challenge-form',
-                    '.cf-browser-verification'
-                ]
-                for selector in cloudflare_selectors:
-                    try:
-                        element = page.locator(selector).first
-                        if element.is_visible(timeout=5000):
-                            logging.info("Cloudflare challenge detected, waiting...")
-                            page.wait_for_selector(selector, state="hidden", timeout=30000)
-                            page.wait_for_timeout(2000)
-                    except Exception:
-                        continue
-            except Exception:
-                pass
-            
-            # التحقق من وجود خطأ 403
-            try:
-                page_content = page.content()
-                if '"code":"403201"' in page_content or '"code": "403201"' in page_content:
-                    logging.warning("⚠️ 403201 error detected, trying alternative approach...")
-                    # محاولة إعادة تحميل الصفحة
-                    page.wait_for_timeout(int(random.uniform(3, 6) * 1000))
-                    page.reload(wait_until="domcontentloaded", timeout=60000)
-                    page.wait_for_timeout(int(random.uniform(2, 4) * 1000))
-            except Exception:
-                pass
-            
-            # انتظار إضافي مع محاكاة سلوك بشري
-            page.wait_for_timeout(int(random.uniform(2, 4) * 1000))
-            
-            logging.info("✅ Registration page opened successfully")
-        except Exception as e:
-            logging.error(f"❌ Error opening registration page: {e}")
-            import traceback
-            logging.debug(traceback.format_exc())
