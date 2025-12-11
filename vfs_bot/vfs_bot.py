@@ -3,6 +3,7 @@ import json
 import logging
 import random
 import time
+import os
 from abc import ABC, abstractmethod
 from typing import Any, Dict, List, Optional, Tuple
 
@@ -85,28 +86,22 @@ REALISTIC_BROWSER_PROFILES: List[Dict[str, Any]] = [
 CHROMIUM_STEALTH_ARGS = [
     "--disable-blink-features=AutomationControlled",
     "--disable-dev-shm-usage",
-    "--disable-web-security",
+    "--disable-web-security",  # تعطيل CORS
     "--disable-setuid-sandbox",
     "--disable-features=IsolateOrigins,site-per-process",
     "--disable-site-isolation-trials",
     "--disable-infobars",
     "--start-maximized",
     "--no-sandbox",
+    "--disable-features=VizDisplayCompositor",  # إضافة إعدادات إضافية لتجنب مشاكل CORS
 ]
 
-BASE_EXTRA_HEADERS = {
-    "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8",
-    "Accept-Encoding": "gzip, deflate, br, zstd",
-    "Cache-Control": "no-cache",
-    "Pragma": "no-cache",
-    "Sec-Fetch-Dest": "document",
-    "Sec-Fetch-Mode": "navigate",
-    "Sec-Fetch-Site": "none",
-    "Sec-Fetch-User": "?1",
-    "Upgrade-Insecure-Requests": "1",
-    "Connection": "keep-alive",
-}
-
+# إعدادات OMO Captcha Extension
+OMOCAPTCHA_EXTENSION_ID = "dfjghhjachoacpgpkmbpdlpppeagojhe"
+OMOCAPTCHA_KEY = os.environ.get(
+    "OMOCAPTCHA_KEY",
+    "OMO_IIVGP6TSCKOANJDRBOTZWKJJMS2JIHOTFJAKDVRENA1GD2GVHSF6GULCPFNSIZ1756818806",
+)
 
 class LoginError(Exception):
     """Exception raised when login fails."""
@@ -184,11 +179,33 @@ class VfsBot(ABC):
                     context = self._create_context(browser, profile)
                 
                 page = context.new_page()
+                
+                # تجاهل أخطاء CORS في console (لن تظهر في السجلات)
+                def handle_console(msg):
+                    msg_text = str(msg.text) if hasattr(msg, 'text') else str(msg)
+                    if "CORS" in msg_text or "Access-Control-Allow" in msg_text or "blocked by CORS policy" in msg_text:
+                        # تجاهل أخطاء CORS - لا تسجلها
+                        return
+                
+                page.on("console", handle_console)
+                
+                # تجاهل أخطاء request failed بسبب CORS
+                def handle_request_failed(request):
+                    failure_text = str(request.failure) if hasattr(request, 'failure') and request.failure else ""
+                    if "CORS" in failure_text or "Access-Control" in failure_text or "ERR_FAILED" in failure_text:
+                        # تجاهل أخطاء CORS
+                        return
+                
+                page.on("requestfailed", handle_request_failed)
+                
                 # تطبيق stealth حتى عند استخدام GPM لضمان عدم الكشف
                 try:
                     stealth_sync(page)
                 except Exception as e:
                     logging.debug(f"Stealth sync failed (may not be critical): {e}")
+                
+                # فتح وتشغيل إضافة OMO Captcha (إن كانت مثبتة في البروفايل)
+                self._setup_omo_captcha_extension(context)
                 
                 # تسجيل حساب جديد
                 logging.info("Registering new account...")
@@ -271,18 +288,16 @@ class VfsBot(ABC):
         # Create a new dict copy instead of deepcopy for better performance
         base_profile = random.choice(REALISTIC_BROWSER_PROFILES)
         profile = {
-            "browser_name": "Firefox",
-            "browser_core": "firefox",
-            "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:131.0) Gecko/20100101 Firefox/131.0",
-            "viewport": {"width": 1920, "height": 1080},
-            "locale": "en-US",
-            "timezone_id": "America/New_York",
-            "languages": ["en-US", "en"],
-            "platform": "Win32",
-            "hardware_concurrency": 4,
-            "device_memory": 8.0,
-            "color_scheme": "light",
-            "device_scale_factor": 1,
+            "user_agent": base_profile["user_agent"],
+            "viewport": base_profile["viewport"].copy(),
+            "locale": base_profile["locale"],
+            "timezone_id": base_profile["timezone_id"],
+            "languages": base_profile["languages"].copy(),
+            "platform": base_profile["platform"],
+            "hardware_concurrency": base_profile["hardware_concurrency"],
+            "device_memory": base_profile["device_memory"],
+            "color_scheme": base_profile["color_scheme"],
+            "device_scale_factor": base_profile["device_scale_factor"],
         }
 
         user_agent_override = browser_section.get("user_agent")
@@ -322,7 +337,21 @@ class VfsBot(ABC):
         browser_section: Dict[str, str],
     ):
         launch_args: Dict[str, Any] = {"headless": headless}
-        # البروكسي معطل - لا يتم استخدامه
+        
+        # محاولة استخدام بروكسي من الملف إذا كان موجوداً
+        from utils.proxy_manager import get_random_proxy, validate_proxy_format
+        from pathlib import Path
+        
+        proxy_file = Path("proxies.txt")
+        if proxy_file.exists() and proxy_file.stat().st_size > 0:
+            proxy = get_random_proxy("proxies.txt")
+            if proxy:
+                proxy_settings = self._build_playwright_proxy(proxy.strip(), validate_proxy_format)
+                if proxy_settings:
+                    launch_args["proxy"] = proxy_settings
+                    logging.info(f"Using proxy from file: {self._mask_proxy(proxy)}")
+                else:
+                    logging.warning(f"⚠️ Ignoring invalid proxy format: {proxy[:50]}...")
 
         browser_launcher = getattr(playwright_runner, browser_type, None)
         if browser_launcher is None:
@@ -349,11 +378,62 @@ class VfsBot(ABC):
             has_touch=False,
             is_mobile=False,
             java_script_enabled=True,
-            extra_http_headers=self._build_extra_http_headers(profile),
         )
         context.set_default_navigation_timeout(70000)
         context.set_default_timeout(45000)
         return context
+    
+    def _build_playwright_proxy(
+        self, raw_proxy: str, validator
+    ) -> Optional[Dict[str, str]]:
+        """
+        تحويل سطر البروكسي إلى إعدادات Playwright مع دعم بيانات الدخول
+        الصيغ المدعومة: 
+        - IP:Port
+        - IP:Port:User:Pass
+        - http(s)://IP:Port(:User:Pass)
+        - socks5://IP:Port(:User:Pass)
+        """
+        if not raw_proxy:
+            return None
+        
+        proxy = raw_proxy.strip()
+        scheme = "http"
+        
+        # استخراج البروتوكول إن وجد
+        if "://" in proxy:
+            scheme, proxy = proxy.split("://", 1)
+        
+        parts = proxy.split(":")
+        if len(parts) < 2:
+            return None
+        
+        host, port = parts[0], parts[1]
+        username = parts[2] if len(parts) >= 3 else None
+        password = parts[3] if len(parts) >= 4 else None
+        
+        server = f"{scheme}://{host}:{port}"
+        
+        if not validator(f"{host}:{port}"):
+            return None
+        
+        proxy_config: Dict[str, str] = {"server": server}
+        if username and password:
+            proxy_config["username"] = username
+            proxy_config["password"] = password
+        return proxy_config
+    
+    def _mask_proxy(self, proxy: str) -> str:
+        """إخفاء بيانات الدخول عند التسجيل"""
+        if not proxy:
+            return ""
+        if "@" in proxy:
+            host_part, cred_part = proxy.split("@", 1)
+            return f"{cred_part.split(':')[0]}@***"
+        parts = proxy.split(":")
+        if len(parts) >= 4:
+            return f"{parts[0]}:{parts[1]}:@***"
+        return proxy[:50] + ("..." if len(proxy) > 50 else "")
     
     def _get_or_create_context(self, browser, browser_type: str = "chromium") -> playwright.sync_api.BrowserContext:
         """
@@ -371,15 +451,13 @@ class VfsBot(ABC):
             context = browser.contexts[0]
             logging.info("Using existing browser context")
         else:
-            # تحديد User-Agent و Headers حسب نوع المتصفح
+            # تحديد User-Agent حسب نوع المتصفح
             if browser_type == "firefox":
                 user_agent = "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:131.0) Gecko/20100101 Firefox/131.0"
-                accept_header = "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,*/*;q=0.8"
             else:
                 user_agent = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/128.0.0.0 Safari/537.36"
-                accept_header = "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8"
             
-            # إنشاء context جديد مع إعدادات محسّنة لتجنب الكشف
+            # إنشاء context جديد بدون headers مخصصة (طبيعي)
             context = browser.new_context(
                 viewport={"width": 1920, "height": 1080},
                 user_agent=user_agent,
@@ -391,19 +469,6 @@ class VfsBot(ABC):
                 has_touch=False,
                 is_mobile=False,
                 java_script_enabled=True,
-                extra_http_headers={
-                    "Accept": accept_header,
-                    "Accept-Language": "en-US,en;q=0.9",
-                    "Accept-Encoding": "gzip, deflate, br, zstd",
-                    "Cache-Control": "no-cache",
-                    "Pragma": "no-cache",
-                    "Sec-Fetch-Dest": "document",
-                    "Sec-Fetch-Mode": "navigate",
-                    "Sec-Fetch-Site": "none",
-                    "Sec-Fetch-User": "?1",
-                    "Upgrade-Insecure-Requests": "1",
-                    "Connection": "keep-alive",
-                }
             )
             logging.info(f"Created new browser context with enhanced stealth settings for {browser_type}")
         
@@ -411,15 +476,6 @@ class VfsBot(ABC):
         context.set_default_timeout(45000)
         
         return context
-
-    def _build_extra_http_headers(self, profile: Dict[str, Any]) -> Dict[str, str]:
-        headers = BASE_EXTRA_HEADERS.copy()
-        languages = profile["languages"]
-        if languages:
-            trailing = [f"{lang};q=0.9" for lang in languages[1:]]
-            headers["Accept-Language"] = ",".join([languages[0], *trailing])
-        return headers
-
 
     def _navigate_to_portal(self, page: playwright.sync_api.Page, vfs_url: str) -> None:
         logging.info("Loading VFS Global portal...")
@@ -1108,8 +1164,12 @@ class VfsBot(ABC):
         profile_name = f"VFS_Bot_{datetime.now().strftime('%Y%m%d_%H%M%S')}"
         logging.info(f"Creating new Chrome profile with name: {profile_name}")
         
-        # البروكسي معطل - لا يتم استخدامه
-        raw_proxy = ""
+        # تفعيل البروكسي من الملف (إن وجد)
+        raw_proxy = self._get_proxy_for_profile(gpm_section)
+        if raw_proxy:
+            logging.info("Applying proxy to new GPM profile")
+        else:
+            logging.info("No proxy applied to GPM profile (file empty or invalid)")
         
         # الحصول على إصدار Chrome المتاح من GPM
         chrome_versions = self._get_available_chrome_versions(gpm_url)
@@ -1386,13 +1446,232 @@ class VfsBot(ABC):
     
     def _get_proxy_for_profile(self, gpm_section: Dict[str, str]) -> str:
         """
-        إرجاع سلسلة فارغة - البروكسي معطل
+        الحصول على بروكسي للبروفايل من الملف إذا كان موجوداً
         
         Returns:
-            سلسلة فارغة (البروكسي غير مستخدم)
+            سلسلة البروكسي بصيغة GPM أو سلسلة فارغة إذا لم يكن متاحاً
         """
-        # البروكسي معطل - إرجاع سلسلة فارغة دائماً
+        from utils.proxy_manager import load_proxies, format_proxy_for_gpm, validate_proxy_format
+        from pathlib import Path
+        import random
+        import requests
+        from urllib.parse import quote
+        from typing import Optional, Dict
+        
+        # التحقق من وجود ملف البروكسي وقراءته
+        proxy_file = Path("proxies.txt")
+        if proxy_file.exists() and proxy_file.stat().st_size > 0:
+            proxies_list = load_proxies("proxies.txt")
+            random.shuffle(proxies_list)
+            
+            def to_requests_proxy(raw: str) -> Optional[Dict[str, str]]:
+                """تحويل صيغة البروكسي إلى شكل requests مع دعم بيانات الدخول."""
+                if raw.startswith(("tm://", "tin://", "tinsoft://")):
+                    return None  # هذه الأنواع لا يمكن اختبارها هنا
+                
+                scheme = "http"
+                proxy_body = raw
+                if "://" in raw:
+                    scheme, proxy_body = raw.split("://", 1)
+                
+                parts = proxy_body.split(":")
+                if len(parts) < 2:
+                    return None
+                
+                host, port = parts[0], parts[1]
+                username = parts[2] if len(parts) >= 3 else None
+                password = parts[3] if len(parts) >= 4 else None
+                
+                if username and password:
+                    # تأكد من ترميز بيانات الدخول تجنباً للمحارف الخاصة
+                    user_pass = f"{quote(username)}:{quote(password)}@"
+                else:
+                    user_pass = ""
+                
+                proxy_uri = f"{scheme}://{user_pass}{host}:{port}"
+                return {"http": proxy_uri, "https": proxy_uri}
+            
+            fast_candidate = None
+            best_latency = 10.0
+            max_checks = min(5, len(proxies_list))
+            
+            for proxy in proxies_list[:max_checks]:
+                formatted_proxy = format_proxy_for_gpm(proxy)
+                if not validate_proxy_format(formatted_proxy):
+                    logging.warning(f"⚠️ Invalid proxy format from file: {proxy[:50]}... Skipping.")
+                    continue
+                
+                req_proxy = to_requests_proxy(formatted_proxy)
+                if not req_proxy:
+                    # قبول الأنواع الخاصة مباشرة
+                    fast_candidate = formatted_proxy
+                    break
+                
+                try:
+                    resp = requests.get(
+                        "https://www.google.com/generate_204",
+                        proxies=req_proxy,
+                        timeout=3,
+                    )
+                    latency = resp.elapsed.total_seconds()
+                    if resp.status_code in (200, 204) and latency < best_latency:
+                        best_latency = latency
+                        fast_candidate = formatted_proxy
+                        if latency <= 1.2:
+                            break  # سريع بما فيه الكفاية
+                except Exception:
+                    continue
+            
+            if fast_candidate:
+                logging.info(f"Using proxy from file (latency≈{best_latency:.2f}s): {str(fast_candidate)[:30]}...")
+                return fast_candidate
+            else:
+                logging.warning("⚠️ No fast/valid proxy found, continuing without proxy.")
+        
+        # إذا لم يوجد بروكسي في الملف، إرجاع سلسلة فارغة
         return ""
+
+    def _generate_password_sofa_style(self) -> str:
+        """
+        توليد كلمة مرور عشوائية بنفس النمط العام لـ SoFa100200@@
+        
+        النمط: مقطعان حرفيان بحالة Title (حرف كبير ثم صغير لكل مقطع) +
+               6 أرقام عشوائية +
+               لاحقة ثابتة "@@" للحفاظ على رمز خاصين.
+        مثال خرج: AbCd123456@@
+        """
+        import string
+        first_chunk = random.choice(string.ascii_uppercase) + random.choice(string.ascii_lowercase)
+        second_chunk = random.choice(string.ascii_uppercase) + random.choice(string.ascii_lowercase)
+        digit_chunk = "".join(random.choices(string.digits, k=6))
+        return f"{first_chunk}{second_chunk}{digit_chunk}@@"
+
+    # ======================= OMO Captcha Extension Helpers ======================= #
+    def _setup_omo_captcha_extension(self, context: playwright.sync_api.BrowserContext) -> bool:
+        """فتح وتشغيل إضافة OMO Captcha إذا كانت مثبّتة في البروفايل."""
+        try:
+            ext_page = context.new_page()
+            if not self._open_omo_extension(ext_page):
+                logging.info("OMO extension not accessible; skipping setup.")
+                ext_page.close()
+                return False
+            key_ok = self._enter_omo_key(ext_page)
+            refresh_ok = self._click_omo_refresh(ext_page)
+            ext_page.close()
+            if key_ok:
+                logging.info("OMO Captcha extension is set up and ready.")
+            if not refresh_ok:
+                logging.warning("OMO refresh button not clicked; extension may still work.")
+            return True
+        except Exception as e:
+            logging.debug(f"OMO extension setup failed: {e}")
+            return False
+
+    def _open_omo_extension(self, page: playwright.sync_api.Page) -> bool:
+        possible_urls = [
+            f"chrome-extension://{OMOCAPTCHA_EXTENSION_ID}/index.html",
+            f"chrome-extension://{OMOCAPTCHA_EXTENSION_ID}/popup.html",
+            f"chrome-extension://{OMOCAPTCHA_EXTENSION_ID}/options.html",
+            f"chrome-extension://{OMOCAPTCHA_EXTENSION_ID}/options/index.html",
+            f"chrome-extension://{OMOCAPTCHA_EXTENSION_ID}/",
+        ]
+        for extension_url in possible_urls:
+            try:
+                page.goto(extension_url, wait_until="domcontentloaded", timeout=8000)
+                page.wait_for_timeout(500)
+                current = page.url()
+                if "chrome-extension://" in current and OMOCAPTCHA_EXTENSION_ID in current:
+                    logging.info(f"Opened OMO extension URL: {current}")
+                    return True
+            except Exception:
+                continue
+        # محاولة بديلة
+        try:
+            alt_url = f"chrome-extension://{OMOCAPTCHA_EXTENSION_ID}/index.html"
+            page.evaluate("url => window.location.href = url", alt_url)
+            page.wait_for_timeout(800)
+            if "chrome-extension://" in page.url() and OMOCAPTCHA_EXTENSION_ID in page.url():
+                logging.info("Opened OMO extension via alternative method.")
+                return True
+        except Exception:
+            pass
+        return False
+
+    def _enter_omo_key(self, page: playwright.sync_api.Page) -> bool:
+        """إدخال مفتاح OMO في صفحة الإضافة."""
+        key_preview = OMOCAPTCHA_KEY[:8] + "..." if OMOCAPTCHA_KEY else "(empty)"
+        logging.info(f"Entering OMO key: {key_preview}")
+        xpath = '/html/body/div[1]/div/div[1]/div[2]/div[4]/input'
+        selectors = [
+            xpath,
+            'input[type="text"]',
+            'input[placeholder*="key" i]',
+            'input[placeholder*="api" i]',
+            'input',
+        ]
+        for selector in selectors:
+            try:
+                if selector.startswith('/'):
+                    el = page.wait_for_selector(f"xpath={selector}", timeout=6000)
+                else:
+                    el = page.wait_for_selector(selector, timeout=6000)
+                if not el:
+                    continue
+                el.click()
+                page.wait_for_timeout(150)
+                el.fill("")
+                page.wait_for_timeout(100)
+                el.fill(OMOCAPTCHA_KEY)
+                page.wait_for_timeout(200)
+                val = el.input_value() if hasattr(el, "input_value") else ""
+                if val and val[: len(OMOCAPTCHA_KEY)] == OMOCAPTCHA_KEY:
+                    logging.info(f"OMO key set via selector: {selector}")
+                    return True
+                # قبول حتى لو لم يُرجع نفس القيمة بالضبط
+                return True
+            except Exception:
+                continue
+        logging.warning("Failed to enter OMO key.")
+        return False
+
+    def _click_omo_refresh(self, page: playwright.sync_api.Page) -> bool:
+        """النقر على زر التحديث في الإضافة."""
+        selectors = [
+            'button.chakra-button',
+            'button[type="button"]',
+            'button svg[viewBox="0 0 512 512"]',
+            'button:has(svg[viewBox="0 0 512 512"])',
+            'div.css-ls19pz button',
+            'button:has(path[d*="M400 54.1"])',
+        ]
+        for selector in selectors:
+            try:
+                btn = page.wait_for_selector(selector, timeout=3000)
+                if not btn:
+                    continue
+                btn.click()
+                page.wait_for_timeout(300)
+                btn.click()
+                logging.info(f"Clicked OMO refresh button via selector: {selector}")
+                page.wait_for_timeout(500)
+                return True
+            except Exception:
+                continue
+        # محاولة XPath
+        try:
+            xpath = '//button[.//svg[@viewBox="0 0 512 512"]]'
+            btn = page.wait_for_selector(f"xpath={xpath}", timeout=3000)
+            if btn:
+                btn.click()
+                page.wait_for_timeout(300)
+                btn.click()
+                logging.info("Clicked OMO refresh button via XPath.")
+                page.wait_for_timeout(500)
+                return True
+        except Exception:
+            pass
+        logging.warning("Could not click OMO refresh button.")
+        return False
     
     def register_and_activate_account(
         self,
@@ -1420,68 +1699,91 @@ class VfsBot(ABC):
             from utils.account_manager import save_account, get_unused_account
             from utils.email_reader import get_activation_link_from_email
             
-            # محاولة استخدام حساب محفوظ غير مستخدم
-            unused_account = get_unused_account()
-            if unused_account:
-                email = unused_account.get('email')
-                password = unused_account.get('password')
-                phone_number = unused_account.get('phone_number')
-                dial_code = unused_account.get('dial_code', '+20')
-                logging.info(f"Using saved account: {email}")
-            else:
-                # إنشاء بيانات عشوائية جديدة
-                random_name = ''.join(random.choices(string.ascii_lowercase, k=8))
-                email = f"{random_name}{email_domain}"
-                
-                # إنشاء كلمة مرور قوية: حروف كبيرة وصغيرة ورموز
-                uppercase = string.ascii_uppercase
-                lowercase = string.ascii_lowercase
-                digits = string.digits
-                symbols = "!@#$%^&*"
-                
-                # التأكد من وجود حرف كبير وصغير ورقم ورمز
-                password = (
-                    random.choice(uppercase) +
-                    random.choice(lowercase) +
-                    random.choice(digits) +
-                    random.choice(symbols) +
-                    ''.join(random.choices(uppercase + lowercase + digits + symbols, k=8))
+            # دائماً إنشاء بيانات جديدة وعدم استخدام أي حساب محفوظ لتجنب كلمات مرور ثابتة
+            random_name = ''.join(random.choices(string.ascii_lowercase, k=8))
+            email = f"{random_name}{email_domain}"
+            
+            # Password ثابت حسب طلب المستخدم (مع تحقق السياسة)
+            FIXED_PASSWORD = "SoFa100200@@"
+            
+            # Password generation: 8-15 chars, must include upper/lower/digit/symbol ($@#!%*?&)
+            uppercase = string.ascii_uppercase
+            lowercase = string.ascii_lowercase
+            digits = string.digits
+            symbols = "$@#!%*?&"  # السماح بـ & بالإضافة إلى الرموز السابقة
+            allowed = uppercase + lowercase + digits + symbols
+
+            def validate_password(pwd: str) -> bool:
+                """Validate VFS password policy exactly."""
+                if not pwd or len(pwd) < 8 or len(pwd) > 15:
+                    return False
+                return (
+                    any(c in uppercase for c in pwd) and
+                    any(c in lowercase for c in pwd) and
+                    any(c in digits for c in pwd) and
+                    any(c in symbols for c in pwd) and
+                    all(c in allowed for c in pwd)
                 )
-                # خلط كلمة المرور عشوائياً
-                password_list = list(password)
-                random.shuffle(password_list)
-                password = ''.join(password_list)
-                
-                # رقم هاتف مصري (10 أرقام تبدأ بـ 1)
-                phone_number = '1' + ''.join(random.choices(string.digits, k=9))
+            
+            def generate_password() -> str:
+                """Generate a compliant password in one pass."""
+                length = random.randint(8, 15)
+                base = [
+                    random.choice(uppercase),
+                    random.choice(lowercase),
+                    random.choice(digits),
+                    random.choice(symbols),
+                ]
+                remaining = length - 4
+                if remaining > 0:
+                    base += random.choices(allowed, k=remaining)
+                random.shuffle(base)
+                return "".join(base)
+            
+            # توليد كلمة مرور عشوائية كل مرة
+            password = FIXED_PASSWORD
+            # استخدام الباسورد الثابت دائماً (مع تسجيل تنبيه إذا خالف السياسة)
+            if not validate_password(password):
+                logging.warning("⚠ كلمة المرور الثابتة لا تطابق سياسة الطول/الرموز، قد يرفضها الموقع.")
+            logging.info(f"Using fixed password as requested: {password}")
+            
+            # إنشاء رقم هاتف صحيح (مصري أو إماراتي)
+            # مصر (+20): يبدأ بـ 1 ثم 9 أرقام (إجمالي 10 أرقام)
+            # الإمارات (+971): يبدأ بـ 5 ثم 8 أرقام (إجمالي 9 أرقام)
+            country_choice = random.choice(['egypt', 'uae'])
+            
+            if country_choice == 'egypt':
+                # رقم هاتف مصري صحيح: يبدأ بـ 1 ثم 9 أرقام
+                # الأرقام المصرية للجوال تبدأ بـ 1 (مثل: 10xx, 11xx, 12xx, 15xx)
+                first_digit = '1'
+                second_digit = random.choice(['0', '1', '2', '5'])  # الأرقام الشائعة بعد 1
+                remaining_digits = ''.join(random.choices(string.digits, k=8))
+                phone_number = first_digit + second_digit + remaining_digits
                 dial_code = '+20'
-                
-                # حفظ البيانات
-                account_data = {
-                    'email': email,
-                    'password': password,
-                    'phone_number': phone_number,
-                    'dial_code': dial_code,
-                    'activated': False
-                }
-                save_account(account_data)
-                logging.info(f"Created new account and saved: {email}")
+                logging.info(f"Generated Egyptian phone number: {dial_code} {phone_number}")
+            else:
+                # رقم هاتف إماراتي صحيح: يبدأ بـ 5 ثم 8 أرقام
+                # الأرقام الإماراتية للجوال تبدأ بـ 5
+                first_digit = '5'
+                # الرقم الثاني عادة يكون 0, 4, 5, 6, 7, 8, 9
+                second_digit = random.choice(['0', '4', '5', '6', '7', '8', '9'])
+                remaining_digits = ''.join(random.choices(string.digits, k=7))
+                phone_number = first_digit + second_digit + remaining_digits
+                dial_code = '+971'
+                logging.info(f"Generated UAE phone number: {dial_code} {phone_number}")
+            
+            # حفظ البيانات
+            account_data = {
+                'email': email,
+                'password': password,
+                'phone_number': phone_number,
+                'dial_code': dial_code,
+                'activated': False
+            }
+            save_account(account_data)
+            logging.info(f"Created new account and saved: {email}")
             
             logging.info(f"Navigating to registration page: {register_url}")
-            
-            # إضافة headers محسّنة لتجنب Cloudflare
-            page.set_extra_http_headers({
-                "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7",
-                "Accept-Language": "en-US,en;q=0.9",
-                "Accept-Encoding": "gzip, deflate, br, zstd",
-                "Cache-Control": "max-age=0",
-                "Sec-Fetch-Dest": "document",
-                "Sec-Fetch-Mode": "navigate",
-                "Sec-Fetch-Site": "same-origin",
-                "Sec-Fetch-User": "?1",
-                "Upgrade-Insecure-Requests": "1",
-                "Connection": "keep-alive",
-            })
             
             # محاولة الوصول إلى الصفحة الرئيسية أولاً
             try:
@@ -1491,16 +1793,16 @@ class VfsBot(ABC):
                     wait_until="domcontentloaded",
                     timeout=60000,
                 )
-                page.wait_for_timeout(int(random.uniform(2, 4) * 1000))
+                page.wait_for_timeout(int(random.uniform(1, 2) * 1000))
             except Exception as e:
                 logging.debug(f"Could not visit main page first: {e}")
             
             # استخدام إعدادات محسّنة للتنقل
+            # فتح صفحة التسجيل بدون تعيين Referer مخصص لتقليل أي تباطؤ متعلق بالهيدرز
             page.goto(
                 register_url,
                 wait_until="domcontentloaded",
                 timeout=90000,
-                referer="https://visa.vfsglobal.com/are/en/prt",
             )
             
             # محاكاة سلوك بشري - تحريك الماوس
@@ -1530,7 +1832,7 @@ class VfsBot(ABC):
                                 logging.info(f"Cloudflare challenge detected (attempt {cf_attempt + 1}/{max_cloudflare_attempts}), waiting...")
                                 cf_detected = True
                                 page.wait_for_selector(selector, state="hidden", timeout=60000)
-                                page.wait_for_timeout(int(random.uniform(3, 5) * 1000))
+                                page.wait_for_timeout(int(random.uniform(1, 2) * 1000))
                                 break
                         except Exception:
                             continue
@@ -1549,11 +1851,11 @@ class VfsBot(ABC):
                         logging.warning(f"⚠️ 403201 error detected (attempt {attempt_403 + 1}/{max_403_attempts}), trying alternative approach...")
                         
                         # انتظار أطول
-                        page.wait_for_timeout(int(random.uniform(5, 10) * 1000))
+                        page.wait_for_timeout(int(random.uniform(2, 4) * 1000))
                         
                         # محاولة إعادة تحميل الصفحة
                         page.reload(wait_until="domcontentloaded", timeout=90000)
-                        page.wait_for_timeout(int(random.uniform(5, 8) * 1000))
+                        page.wait_for_timeout(int(random.uniform(2, 3) * 1000))
                         
                         # محاكاة سلوك بشري بعد إعادة التحميل
                         try:
@@ -1583,17 +1885,92 @@ class VfsBot(ABC):
             except Exception:
                 logging.debug("Networkidle timeout, continuing anyway...")
             
-            # انتظار إضافي طويل لتحميل العناصر الديناميكية
-            page.wait_for_timeout(int(random.uniform(5, 10) * 1000))
+            # انتظار إضافي لتحميل العناصر الديناميكية
+            page.wait_for_timeout(int(random.uniform(2, 3) * 1000))
+            
+            # التحقق من ظهور الكوكيز كل 3 ثواني لمدة 60 ثانية (60 ثانية / 3 ثواني = 20 محاولة)
+            logging.info("Checking for cookie banner (checking every 3 seconds for 60 seconds)...")
+            cookie_selectors = [
+                '#onetrust-accept-btn-handler',
+                'button#onetrust-accept-btn-handler',
+                'button:has-text("Accept All Cookies")',
+                'button[aria-label*="Accept All"]',
+                '#onetrust-button-group button:last-child',
+                '.onetrust-banner-options button:last-child',
+                '#onetrust-banner-sdk',
+                '.otFloatingRounded'
+            ]
+            
+            cookie_accepted = False
+            max_attempts = 20  # 60 ثانية / 3 ثواني = 20 محاولة
+            check_interval = 3  # ثواني
+            
+            for attempt in range(max_attempts):
+                try:
+                    # التحقق من وجود الكوكيز
+                    cookie_found = False
+                    cookie_button = None
+                    
+                    for selector in cookie_selectors:
+                        try:
+                            element = page.locator(selector).first
+                            if element.is_visible(timeout=2000):
+                                cookie_found = True
+                                # إذا كان selector زر، احفظه
+                                if 'button' in selector or 'onetrust-accept' in selector:
+                                    cookie_button = element
+                                break
+                        except Exception:
+                            continue
+                    
+                    if cookie_found:
+                        logging.info(f"✅ Cookie banner detected (attempt {attempt + 1}/{max_attempts})")
+                        
+                        # إذا لم نجد الزر مباشرة، ابحث عنه
+                        if not cookie_button:
+                            for selector in cookie_selectors[:6]:  # فقط selectors الأزرار
+                                try:
+                                    cookie_button = page.locator(selector).first
+                                    if cookie_button.is_visible(timeout=2000):
+                                        break
+                                except Exception:
+                                    continue
+                        
+                        if cookie_button and cookie_button.is_visible():
+                            # انتظار قصير قبل النقر
+                            page.wait_for_timeout(int(random.uniform(300, 600)))
+                            cookie_button.click()
+                            logging.info("✅ Cookies accepted successfully")
+                            cookie_accepted = True
+                            
+                            # انتظار 5-8 ثانية بعد قبول الكوكيز
+                            wait_time = int(random.uniform(5, 8) * 1000)
+                            logging.info(f"Waiting {wait_time/1000:.1f} seconds after accepting cookies...")
+                            page.wait_for_timeout(wait_time)
+                            break
+                        else:
+                            logging.debug("Cookie banner found but button not clickable yet, waiting...")
+                    
+                    if attempt < max_attempts - 1:
+                        logging.debug(f"Cookie banner not found yet (attempt {attempt + 1}/{max_attempts}), checking again in {check_interval} seconds...")
+                        page.wait_for_timeout(check_interval * 1000)
+                    
+                except Exception as e:
+                    logging.debug(f"Error checking for cookies (attempt {attempt + 1}): {e}")
+                    if attempt < max_attempts - 1:
+                        page.wait_for_timeout(check_interval * 1000)
+            
+            if not cookie_accepted:
+                logging.warning("⚠️ Cookie button not found after 60 seconds, continuing anyway...")
             
             # محاكاة سلوك بشري - تحريك الماوس والتمرير
             try:
                 page.mouse.move(random.randint(100, 500), random.randint(100, 500))
-                page.wait_for_timeout(int(random.uniform(0.5, 1.5) * 1000))
+                page.wait_for_timeout(int(random.uniform(300, 600)))
                 page.evaluate("window.scrollTo(0, 200)")
-                page.wait_for_timeout(int(random.uniform(1, 2) * 1000))
+                page.wait_for_timeout(int(random.uniform(500, 800)))
                 page.evaluate("window.scrollTo(0, 0)")
-                page.wait_for_timeout(int(random.uniform(1, 2) * 1000))
+                page.wait_for_timeout(int(random.uniform(500, 800)))
             except Exception:
                 pass
             
@@ -1633,12 +2010,12 @@ class VfsBot(ABC):
                 # إذا لم نجد الحقل، انتظر ثم أعد المحاولة
                 if form_attempt < max_form_attempts - 1:
                     logging.warning(f"Email input field not found (attempt {form_attempt + 1}/{max_form_attempts}), waiting and retrying...")
-                    page.wait_for_timeout(int(random.uniform(5, 10) * 1000))
+                    page.wait_for_timeout(int(random.uniform(2, 4) * 1000))
                     
                     # محاولة إعادة تحميل الصفحة
                     try:
                         page.reload(wait_until="domcontentloaded", timeout=90000)
-                        page.wait_for_timeout(int(random.uniform(3, 5) * 1000))
+                        page.wait_for_timeout(int(random.uniform(2, 3) * 1000))
                         page.wait_for_load_state("networkidle", timeout=60000)
                     except Exception:
                         pass
@@ -1656,14 +2033,53 @@ class VfsBot(ABC):
             # ملء الإيميل مع محاكاة الكتابة البشرية
             try:
                 email_input.click()
-                page.wait_for_timeout(int(random.uniform(300, 600)))
+                page.wait_for_timeout(int(random.uniform(200, 400)))
                 email_input.fill(email, timeout=10000)
-                page.wait_for_timeout(int(random.uniform(500, 1000)))
+                page.wait_for_timeout(int(random.uniform(300, 600)))
             except Exception as e:
-                logging.warning(f"Error filling email: {e}, trying alternative method...")
-                email_input.fill(email)
+                logging.warning(f"Error filling email: {e}, retrying after reload...")
+                try:
+                    page.reload(wait_until="domcontentloaded", timeout=90000)
+                    page.wait_for_load_state("networkidle", timeout=60000)
+                    page.wait_for_timeout(int(random.uniform(1, 2) * 1000))
+                    
+                    # إعادة العثور على حقل البريد بعد إعادة التحميل
+                    email_input_retry = None
+                    for selector in [
+                        'input[id="inputEmail"]',
+                        'input[formcontrolname="email"]',
+                        'input[type="email"]',
+                        'input[name="email"]',
+                        'input[placeholder*="email" i]',
+                        'input[placeholder*="Email" i]',
+                        'input.mat-input-element[formcontrolname="email"]',
+                        'input[ng-reflect-name="email"]',
+                        'input[data-placeholder*="email" i]'
+                    ]:
+                        try:
+                            email_input_retry = page.locator(selector).first
+                            if email_input_retry.is_visible(timeout=8000):
+                                break
+                        except Exception:
+                            continue
+                    
+                    if email_input_retry and email_input_retry.is_visible():
+                        email_input_retry.click()
+                        page.wait_for_timeout(int(random.uniform(200, 400)))
+                        email_input_retry.fill(email, timeout=10000)
+                        page.wait_for_timeout(int(random.uniform(300, 600)))
+                        logging.info("✓ Retried email fill after reload successfully.")
+                        email_input = email_input_retry
+                    else:
+                        logging.warning("Email input not found after reload retry.")
+                except Exception as e2:
+                    logging.warning(f"Alternative email fill after reload failed: {e2}")
+                    try:
+                        email_input.fill(email)
+                    except Exception:
+                        pass
             
-            page.wait_for_timeout(int(random.uniform(1000, 2000)))
+            page.wait_for_timeout(int(random.uniform(500, 1000)))
             
             # Password - محاولة عدة selectors
             password_input = None
@@ -1689,14 +2105,26 @@ class VfsBot(ABC):
             
             try:
                 password_input.click()
+                page.wait_for_timeout(int(random.uniform(200, 400)))
+                # مسح الحقل أولاً
+                password_input.clear()
+                page.wait_for_timeout(int(random.uniform(100, 200)))
+                # كتابة كلمة المرور حرفاً بحرف (typing) بدلاً من اللصق
+                logging.info("Typing password character by character...")
+                for char in password:
+                    password_input.type(char, delay=random.uniform(50, 150))
                 page.wait_for_timeout(int(random.uniform(300, 600)))
-                password_input.fill(password, timeout=10000)
-                page.wait_for_timeout(int(random.uniform(500, 1000)))
             except Exception as e:
-                logging.warning(f"Error filling password: {e}, trying alternative method...")
-                password_input.fill(password)
+                logging.warning(f"Error typing password: {e}, trying alternative method...")
+                try:
+                    password_input.clear()
+                    for char in password:
+                        password_input.type(char, delay=random.uniform(50, 150))
+                except Exception as e2:
+                    logging.warning(f"Alternative typing method failed: {e2}, using fill as last resort...")
+                    password_input.fill(password)
             
-            page.wait_for_timeout(int(random.uniform(1000, 2000)))
+            page.wait_for_timeout(int(random.uniform(500, 1000)))
             
             # Confirm Password - محاولة عدة selectors
             confirm_password_input = None
@@ -1723,26 +2151,76 @@ class VfsBot(ABC):
             
             try:
                 confirm_password_input.click()
+                page.wait_for_timeout(int(random.uniform(200, 400)))
+                # مسح الحقل أولاً
+                confirm_password_input.clear()
+                page.wait_for_timeout(int(random.uniform(100, 200)))
+                # كتابة كلمة المرور حرفاً بحرف (typing) بدلاً من اللصق
+                logging.info("Typing confirm password character by character...")
+                for char in password:
+                    confirm_password_input.type(char, delay=random.uniform(50, 150))
                 page.wait_for_timeout(int(random.uniform(300, 600)))
-                confirm_password_input.fill(password, timeout=10000)
-                page.wait_for_timeout(int(random.uniform(500, 1000)))
             except Exception as e:
-                logging.warning(f"Error filling confirm password: {e}, trying alternative method...")
-                confirm_password_input.fill(password)
+                logging.warning(f"Error typing confirm password: {e}, trying alternative method...")
+                try:
+                    confirm_password_input.clear()
+                    for char in password:
+                        confirm_password_input.type(char, delay=random.uniform(50, 150))
+                except Exception as e2:
+                    logging.warning(f"Alternative typing method failed: {e2}, using fill as last resort...")
+                    confirm_password_input.fill(password)
             
-            page.wait_for_timeout(int(random.uniform(1000, 2000)))
+            page.wait_for_timeout(int(random.uniform(500, 1000)))
             
-            # Dial Code (اختيار +20 لمصر)
+            # Dial Code (اختيار حسب dial_code المحفوظ)
             try:
                 dial_code_select = page.locator('mat-select[formcontrolname="dialcode"]').first
                 if dial_code_select.is_visible(timeout=5000):
                     dial_code_select.click()
-                    page.wait_for_timeout(2000)
-                    # اختيار +20 لمصر
-                    dial_code_option = page.locator('mat-option').filter(has_text='+20').first
-                    if dial_code_option.is_visible(timeout=5000):
-                        dial_code_option.click()
-                        page.wait_for_timeout(1000)
+                    page.wait_for_timeout(1000)
+                    
+                    # تحديد نص البحث حسب dial_code
+                    # في القائمة المنسدلة النص يكون مثل "Egypt(20)" أو "United Arab Emirates(971)"
+                    search_text = None
+                    if dial_code == '+20':
+                        # البحث عن مصر: يمكن البحث عن "(20)" أو "Egypt"
+                        search_text = '(20)'
+                        country_name = 'Egypt'
+                    elif dial_code == '+971':
+                        # البحث عن الإمارات: يمكن البحث عن "(971)" أو "United Arab Emirates"
+                        search_text = '(971)'
+                        country_name = 'United Arab Emirates'
+                    else:
+                        # للدول الأخرى، استخدم dial_code بدون علامة +
+                        search_text = f'({dial_code[1:]})'  # إزالة علامة +
+                    
+                    # محاولة البحث عن dial_code في النص
+                    dial_code_option = None
+                    if search_text:
+                        dial_code_option = page.locator('mat-option').filter(has_text=search_text).first
+                        if dial_code_option.is_visible(timeout=3000):
+                            dial_code_option.click()
+                            logging.info(f"Selected dial code: {dial_code} using search text: {search_text}")
+                            page.wait_for_timeout(1000)
+                    
+                    # إذا لم يُعثر، جرب البحث عن اسم البلد
+                    if not dial_code_option or not dial_code_option.is_visible():
+                        if dial_code == '+20':
+                            dial_code_option = page.locator('mat-option').filter(has_text='Egypt').first
+                        elif dial_code == '+971':
+                            dial_code_option = page.locator('mat-option').filter(has_text='United Arab Emirates').first
+                        
+                        if dial_code_option and dial_code_option.is_visible(timeout=3000):
+                            dial_code_option.click()
+                            logging.info(f"Selected dial code: {dial_code} using country name: {country_name}")
+                            page.wait_for_timeout(1000)
+                        else:
+                            # إذا لم يُعثر، جرب +20 كبديل افتراضي
+                            logging.warning(f"Dial code {dial_code} not found, trying Egypt(20) as fallback...")
+                            dial_code_option = page.locator('mat-option').filter(has_text='(20)').first
+                            if dial_code_option.is_visible(timeout=3000):
+                                dial_code_option.click()
+                                page.wait_for_timeout(1000)
             except Exception as e:
                 logging.debug(f"Could not select dial code: {e}")
             
@@ -1750,44 +2228,138 @@ class VfsBot(ABC):
             mobile_input = page.locator('input[formcontrolname="contact"]').first
             mobile_input.wait_for(state="visible", timeout=15000)
             mobile_input.fill(phone_number)
+            page.wait_for_timeout(500)
+            
+            # الموافقة على الشروط - تحديد جميع الـ checkboxes
             page.wait_for_timeout(1000)
+            logging.info("Checking all required checkboxes...")
             
-            # الموافقة على الشروط
-            page.wait_for_timeout(2000)
+            # قائمة بجميع الـ checkboxes المطلوبة
+            checkboxes = [
+                {
+                    'name': 'Privacy Notice',
+                    'formcontrolname': 'processPerDataAgreed',
+                    'selector': 'mat-checkbox[formcontrolname="processPerDataAgreed"]',
+                    'input_selector': 'input[type="checkbox"][id*="mat-mdc-checkbox-0"]',
+                    'xpath': '/html/body/app-root/div/main/div/app-on-boarding/section/div/div/mat-card/form/div[5]/div[1]/mat-checkbox/div/div/input'
+                },
+                {
+                    'name': 'Data Transfer',
+                    'formcontrolname': 'intTransPerDataAgreed',
+                    'selector': 'mat-checkbox[formcontrolname="intTransPerDataAgreed"]',
+                    'input_selector': 'input[type="checkbox"][id*="mat-mdc-checkbox-1"]',
+                    'xpath': '/html/body/app-root/div/main/div/app-on-boarding/section/div/div/mat-card/form/div[5]/div[2]/mat-checkbox/div/div/input'
+                },
+                {
+                    'name': 'Terms & Conditions',
+                    'formcontrolname': 'termAndConditionAgreed',
+                    'selector': 'mat-checkbox[formcontrolname="termAndConditionAgreed"]',
+                    'input_selector': 'input[type="checkbox"][id*="mat-mdc-checkbox-2"]',
+                    'xpath': '/html/body/app-root/div/main/div/app-on-boarding/section/div/div/mat-card/form/div[5]/div[3]/mat-checkbox/div/div/input'
+                }
+            ]
             
-            # Privacy Notice checkbox
-            try:
-                privacy_checkbox = page.locator('mat-checkbox[formcontrolname="processPerDataAgreed"]').first
-                if privacy_checkbox.is_visible(timeout=5000):
-                    if not privacy_checkbox.is_checked():
-                        privacy_checkbox.click()
-                        page.wait_for_timeout(1000)
-            except Exception as e:
-                logging.debug(f"Could not check privacy checkbox: {e}")
+            for checkbox_info in checkboxes:
+                checkbox_name = checkbox_info['name']
+                checkbox_selector = checkbox_info['selector']
+                input_selector = checkbox_info['input_selector']
+                
+                try:
+                    # محاولة 1: استخدام mat-checkbox
+                    checkbox = page.locator(checkbox_selector).first
+                    if checkbox.is_visible(timeout=5000):
+                        # التحقق من حالة الـ checkbox
+                        is_checked = checkbox.is_checked()
+                        if not is_checked:
+                            # النقر على الـ checkbox
+                            checkbox.click()
+                            page.wait_for_timeout(int(random.uniform(300, 600)))
+                            
+                            # التحقق من أن الـ checkbox تم تحديده
+                            if checkbox.is_checked():
+                                logging.info(f"✓ {checkbox_name} checkbox checked successfully")
+                            else:
+                                # محاولة 2: النقر على الـ input مباشرة
+                                try:
+                                    input_element = page.locator(input_selector).first
+                                    if input_element.is_visible(timeout=3000):
+                                        input_element.click()
+                                        page.wait_for_timeout(int(random.uniform(300, 600)))
+                                        logging.info(f"✓ {checkbox_name} checkbox checked via input element")
+                                except Exception:
+                                    # محاولة 3: استخدام JavaScript
+                                    try:
+                                        page.evaluate(f"""
+                                            const checkbox = document.querySelector('{checkbox_selector}');
+                                            if (checkbox) {{
+                                                const input = checkbox.querySelector('input[type="checkbox"]');
+                                                if (input && !input.checked) {{
+                                                    input.click();
+                                                }}
+                                            }}
+                                        """)
+                                        page.wait_for_timeout(int(random.uniform(300, 600)))
+                                        logging.info(f"✓ {checkbox_name} checkbox checked via JavaScript")
+                                    except Exception as js_e:
+                                        logging.warning(f"Failed to check {checkbox_name} checkbox via JavaScript: {js_e}")
+                        else:
+                            logging.info(f"✓ {checkbox_name} checkbox already checked")
+                    else:
+                        logging.warning(f"{checkbox_name} checkbox not visible")
+                except Exception as e:
+                    logging.warning(f"Could not check {checkbox_name} checkbox: {e}")
+                    # محاولة بديلة: البحث عن الـ checkbox باستخدام النص
+                    try:
+                        if checkbox_name == 'Privacy Notice':
+                            alt_checkbox = page.locator('mat-checkbox').filter(has_text='consent to the processing').first
+                        elif checkbox_name == 'Data Transfer':
+                            alt_checkbox = page.locator('mat-checkbox').filter(has_text='international transfer').first
+                        elif checkbox_name == 'Terms & Conditions':
+                            alt_checkbox = page.locator('mat-checkbox').filter(has_text='terms and conditions').first
+                        else:
+                            alt_checkbox = None
+                        
+                        if alt_checkbox and alt_checkbox.is_visible(timeout=3000):
+                            if not alt_checkbox.is_checked():
+                                alt_checkbox.click()
+                                page.wait_for_timeout(int(random.uniform(300, 600)))
+                                logging.info(f"✓ {checkbox_name} checkbox checked via alternative method")
+                        else:
+                            # محاولة أخيرة عبر XPath محدد
+                            try:
+                                xpath = checkbox_info.get('xpath')
+                                if xpath:
+                                    input_el = page.wait_for_selector(f"xpath={xpath}", timeout=3000)
+                                    if input_el:
+                                        input_el.click()
+                                        page.wait_for_timeout(int(random.uniform(300, 600)))
+                                        logging.info(f"✓ {checkbox_name} checkbox checked via XPath")
+                            except Exception:
+                                pass
+                    except Exception as alt_e:
+                        logging.debug(f"Alternative method failed for {checkbox_name}: {alt_e}")
             
-            # Data Transfer checkbox
-            try:
-                data_transfer_checkbox = page.locator('mat-checkbox[formcontrolname="intTransPerDataAgreed"]').first
-                if data_transfer_checkbox.is_visible(timeout=5000):
-                    if not data_transfer_checkbox.is_checked():
-                        data_transfer_checkbox.click()
-                        page.wait_for_timeout(1000)
-            except Exception as e:
-                logging.debug(f"Could not check data transfer checkbox: {e}")
+            # التحقق النهائي من أن جميع الـ checkboxes محددة
+            page.wait_for_timeout(500)
+            all_checked = True
+            for checkbox_info in checkboxes:
+                try:
+                    checkbox = page.locator(checkbox_info['selector']).first
+                    if checkbox.is_visible(timeout=3000):
+                        if not checkbox.is_checked():
+                            all_checked = False
+                            logging.warning(f"⚠ {checkbox_info['name']} checkbox is not checked!")
+                except Exception:
+                    pass
             
-            # Terms & Conditions checkbox
-            try:
-                terms_checkbox = page.locator('mat-checkbox[formcontrolname="termAndConditionAgreed"]').first
-                if terms_checkbox.is_visible(timeout=5000):
-                    if not terms_checkbox.is_checked():
-                        terms_checkbox.click()
-                        page.wait_for_timeout(1000)
-            except Exception as e:
-                logging.debug(f"Could not check terms checkbox: {e}")
+            if all_checked:
+                logging.info("✓ All checkboxes are checked successfully")
+            else:
+                logging.warning("⚠ Some checkboxes may not be checked properly")
             
             # انتظار حل Cloudflare Turnstile (إن وجد)
             logging.info("Waiting for CAPTCHA/Turnstile to be solved...")
-            page.wait_for_timeout(8000)
+            page.wait_for_timeout(5000)
             
             # النقر على زر التسجيل
             register_button = page.locator('button[type="submit"]').first

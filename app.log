@@ -1941,3 +1941,912 @@ utils.gpm_client.GpmClientError: Failed to connect to GPM: 'VfsBotPt' object has
 [2025-12-11 06:50:33,980] INFO [vfs_bot.py:261] Stopped profile ca1e4205-78d8-44f8-9494-784e19281cee
 [2025-12-11 06:50:34,184] INFO [run_vfs_bot.py:317] الانتظار 18 ثانية قبل المحاولة التالية...
 [2025-12-11 06:50:36,759] INFO [run_vfs_bot.py:326] تم إيقاف البوت بواسطة المستخدم
+[2025-12-11 07:10:19,078] INFO [run_vfs_bot.py:294] المحاولة رقم 1
+[2025-12-11 07:10:19,093] INFO [vfs_bot.py:136] Starting VFS Bot for AE-PT
+[2025-12-11 07:10:19,946] INFO [vfs_bot.py:467] Creating new GPM profile...
+[2025-12-11 07:10:19,949] INFO [vfs_bot.py:1097] Creating new Chrome profile with name: VFS_Bot_20251211_071019
+[2025-12-11 07:10:19,965] WARNING [vfs_bot.py:1109] Could not find Chrome versions, will let GPM choose automatically
+[2025-12-11 07:10:19,966] INFO [vfs_bot.py:1143] Creating browser profile with specified settings (Chrome auto, Windows 11, CPU: 4, Memory: 8GB)
+[2025-12-11 07:10:19,966] INFO [vfs_bot.py:1146] Attempting to create Chrome profile with specified settings...
+[2025-12-11 07:10:20,920] INFO [vfs_bot.py:1170] ✅ Successfully created and saved Chrome profile 'VFS_Bot_20251211_071019' (ID: 6ff2f352-0c7f-457c-80df-f9a805ac3f71) with specified settings (no proxy)
+[2025-12-11 07:10:22,926] INFO [vfs_bot.py:1178] ✅ Profile 6ff2f352-0c7f-457c-80df-f9a805ac3f71 verified in GPM
+[2025-12-11 07:10:22,926] INFO [vfs_bot.py:478] Starting profile 6ff2f352-0c7f-457c-80df-f9a805ac3f71 via GPM API...
+[2025-12-11 07:10:23,382] INFO [vfs_bot.py:578] Extracted remote address: 127.0.0.1:49257, normalized to: http://127.0.0.1:49257 (Browser: chromium)
+[2025-12-11 07:10:23,383] INFO [vfs_bot.py:582] Waiting 8s for chromium browser to start...
+[2025-12-11 07:10:37,616] INFO [vfs_bot.py:360] Using existing browser context
+[2025-12-11 07:10:37,617] INFO [vfs_bot.py:886] ✅ Connected via Chromium CDP: http://127.0.0.1:49257
+[2025-12-11 07:10:37,617] INFO [vfs_bot.py:629] ✅ Successfully connected to GPM profile 6ff2f352-0c7f-457c-80df-f9a805ac3f71 via Chromium
+[2025-12-11 07:10:37,751] INFO [vfs_bot.py:182] Registering new account...
+[2025-12-11 07:10:37,764] INFO [vfs_bot.py:1418] Using saved account: kozxiukv@storage-te.com
+[2025-12-11 07:10:37,773] INFO [vfs_bot.py:1458] Navigating to registration page: https://visa.vfsglobal.com/are/en/prt/register
+[2025-12-11 07:10:37,781] INFO [vfs_bot.py:1476] Visiting main page first to establish session...
+[2025-12-11 07:10:42,099] WARNING [vfs_bot.py:1537] ⚠️ 403201 error detected (attempt 1/3), trying alternative approach...
+[2025-12-11 07:11:01,687] WARNING [vfs_bot.py:1537] ⚠️ 403201 error detected (attempt 2/3), trying alternative approach...
+[2025-12-11 07:11:19,090] WARNING [vfs_bot.py:1537] ⚠️ 403201 error detected (attempt 3/3), trying alternative approach...
+[2025-12-11 07:11:36,991] INFO [vfs_bot.py:1568] Waiting for page to fully load...
+[2025-12-11 07:11:47,690] INFO [vfs_bot.py:1589] Filling registration form with email: kozxiukv@storage-te.com
+[2025-12-11 07:11:47,775] WARNING [vfs_bot.py:1623] Email input field not found (attempt 1/3), waiting and retrying...
+[2025-12-11 07:11:50,071] ERROR [vfs_bot.py:1856] ❌ Error during registration: Page.wait_for_timeout: Target page, context or browser has been closed
+[2025-12-11 07:11:50,076] ERROR [vfs_bot.py:187] Failed to register and activate account
+[2025-12-11 07:11:50,107] INFO [vfs_bot.py:249] Stopped profile 6ff2f352-0c7f-457c-80df-f9a805ac3f71
+[2025-12-11 07:11:50,176] INFO [run_vfs_bot.py:317] الانتظار 50 ثانية قبل المحاولة التالية...
+[2025-12-11 07:12:02,051] INFO [run_vfs_bot.py:326] تم إيقاف البوت بواسطة المستخدم
+[2025-12-11 07:12:23,432] INFO [run_vfs_bot.py:294] المحاولة رقم 1
+[2025-12-11 07:12:23,447] INFO [vfs_bot.py:136] Starting VFS Bot for AE-PT
+[2025-12-11 07:12:24,159] INFO [vfs_bot.py:467] Creating new GPM profile...
+[2025-12-11 07:12:24,160] INFO [vfs_bot.py:1097] Creating new Chrome profile with name: VFS_Bot_20251211_071224
+[2025-12-11 07:12:24,166] WARNING [vfs_bot.py:1109] Could not find Chrome versions, will let GPM choose automatically
+[2025-12-11 07:12:24,167] INFO [vfs_bot.py:1143] Creating browser profile with specified settings (Chrome auto, Windows 11, CPU: 4, Memory: 8GB)
+[2025-12-11 07:12:24,167] INFO [vfs_bot.py:1146] Attempting to create Chrome profile with specified settings...
+[2025-12-11 07:12:24,318] INFO [vfs_bot.py:1170] ✅ Successfully created and saved Chrome profile 'VFS_Bot_20251211_071224' (ID: 326a68ba-c31e-4477-8691-e7a908d17312) with specified settings (no proxy)
+[2025-12-11 07:12:26,340] INFO [vfs_bot.py:1178] ✅ Profile 326a68ba-c31e-4477-8691-e7a908d17312 verified in GPM
+[2025-12-11 07:12:26,341] INFO [vfs_bot.py:478] Starting profile 326a68ba-c31e-4477-8691-e7a908d17312 via GPM API...
+[2025-12-11 07:12:26,619] INFO [vfs_bot.py:578] Extracted remote address: 127.0.0.1:60764, normalized to: http://127.0.0.1:60764 (Browser: chromium)
+[2025-12-11 07:12:26,621] INFO [vfs_bot.py:582] Waiting 8s for chromium browser to start...
+[2025-12-11 07:12:40,830] INFO [vfs_bot.py:360] Using existing browser context
+[2025-12-11 07:12:40,876] INFO [vfs_bot.py:886] ✅ Connected via Chromium CDP: http://127.0.0.1:60764
+[2025-12-11 07:12:40,876] INFO [vfs_bot.py:629] ✅ Successfully connected to GPM profile 326a68ba-c31e-4477-8691-e7a908d17312 via Chromium
+[2025-12-11 07:12:41,059] INFO [vfs_bot.py:182] Registering new account...
+[2025-12-11 07:12:41,069] INFO [vfs_bot.py:1418] Using saved account: kozxiukv@storage-te.com
+[2025-12-11 07:12:41,070] INFO [vfs_bot.py:1458] Navigating to registration page: https://visa.vfsglobal.com/are/en/prt/register
+[2025-12-11 07:12:41,077] INFO [vfs_bot.py:1476] Visiting main page first to establish session...
+[2025-12-11 07:12:44,407] WARNING [vfs_bot.py:1537] ⚠️ 403201 error detected (attempt 1/3), trying alternative approach...
+[2025-12-11 07:12:59,684] WARNING [vfs_bot.py:1537] ⚠️ 403201 error detected (attempt 2/3), trying alternative approach...
+[2025-12-11 07:13:15,091] WARNING [vfs_bot.py:1537] ⚠️ 403201 error detected (attempt 3/3), trying alternative approach...
+[2025-12-11 07:13:26,500] INFO [vfs_bot.py:1568] Waiting for page to fully load...
+[2025-12-11 07:13:26,626] ERROR [vfs_bot.py:1856] ❌ Error during registration: Page.wait_for_timeout: Target page, context or browser has been closed
+[2025-12-11 07:13:26,634] ERROR [vfs_bot.py:187] Failed to register and activate account
+[2025-12-11 07:13:27,024] INFO [vfs_bot.py:249] Stopped profile 326a68ba-c31e-4477-8691-e7a908d17312
+[2025-12-11 07:13:27,175] INFO [run_vfs_bot.py:317] الانتظار 22 ثانية قبل المحاولة التالية...
+[2025-12-11 07:13:29,885] INFO [run_vfs_bot.py:326] تم إيقاف البوت بواسطة المستخدم
+[2025-12-11 07:15:57,882] INFO [run_vfs_bot.py:294] المحاولة رقم 1
+[2025-12-11 07:15:57,885] INFO [vfs_bot.py:135] Starting VFS Bot for AE-PT
+[2025-12-11 07:15:58,579] INFO [vfs_bot.py:479] Creating new GPM profile...
+[2025-12-11 07:15:58,580] INFO [vfs_bot.py:1109] Creating new Chrome profile with name: VFS_Bot_20251211_071558
+[2025-12-11 07:15:58,599] WARNING [vfs_bot.py:1121] Could not find Chrome versions, will let GPM choose automatically
+[2025-12-11 07:15:58,600] INFO [vfs_bot.py:1155] Creating browser profile with specified settings (Chrome auto, Windows 11, CPU: 4, Memory: 8GB)
+[2025-12-11 07:15:58,600] INFO [vfs_bot.py:1158] Attempting to create Chrome profile with specified settings...
+[2025-12-11 07:15:58,827] INFO [vfs_bot.py:1182] ✅ Successfully created and saved Chrome profile 'VFS_Bot_20251211_071558' (ID: 134cc720-8d89-4476-b699-0a07349237b7) with specified settings (no proxy)
+[2025-12-11 07:16:00,894] INFO [vfs_bot.py:1190] ✅ Profile 134cc720-8d89-4476-b699-0a07349237b7 verified in GPM
+[2025-12-11 07:16:00,895] INFO [vfs_bot.py:490] Starting profile 134cc720-8d89-4476-b699-0a07349237b7 via GPM API...
+[2025-12-11 07:16:01,215] INFO [vfs_bot.py:590] Extracted remote address: 127.0.0.1:65481, normalized to: http://127.0.0.1:65481 (Browser: chromium)
+[2025-12-11 07:16:01,219] INFO [vfs_bot.py:594] Waiting 8s for chromium browser to start...
+[2025-12-11 07:16:15,407] INFO [vfs_bot.py:396] Using existing browser context
+[2025-12-11 07:16:15,407] INFO [vfs_bot.py:898] ✅ Connected via Chromium CDP: http://127.0.0.1:65481
+[2025-12-11 07:16:15,408] INFO [vfs_bot.py:641] ✅ Successfully connected to GPM profile 134cc720-8d89-4476-b699-0a07349237b7 via Chromium
+[2025-12-11 07:16:15,595] INFO [vfs_bot.py:200] Registering new account...
+[2025-12-11 07:16:15,602] INFO [vfs_bot.py:1446] Using saved account: kozxiukv@storage-te.com
+[2025-12-11 07:16:15,602] INFO [vfs_bot.py:1594] Navigating to registration page: https://visa.vfsglobal.com/are/en/prt/register
+[2025-12-11 07:16:15,602] INFO [vfs_bot.py:1598] Visiting main page first to establish session...
+[2025-12-11 07:16:18,368] WARNING [vfs_bot.py:1659] ⚠️ 403201 error detected (attempt 1/3), trying alternative approach...
+[2025-12-11 07:16:26,104] ERROR [vfs_bot.py:2194] ❌ Error during registration: Page.wait_for_timeout: Target page, context or browser has been closed
+[2025-12-11 07:16:26,108] ERROR [vfs_bot.py:205] Failed to register and activate account
+[2025-12-11 07:16:26,135] INFO [vfs_bot.py:267] Stopped profile 134cc720-8d89-4476-b699-0a07349237b7
+[2025-12-11 07:16:26,234] INFO [run_vfs_bot.py:317] الانتظار 28 ثانية قبل المحاولة التالية...
+[2025-12-11 07:16:28,238] INFO [run_vfs_bot.py:326] تم إيقاف البوت بواسطة المستخدم
+[2025-12-11 07:18:21,647] INFO [run_vfs_bot.py:294] المحاولة رقم 1
+[2025-12-11 07:18:21,664] INFO [vfs_bot.py:135] Starting VFS Bot for AE-PT
+[2025-12-11 07:18:22,291] INFO [vfs_bot.py:524] Creating new GPM profile...
+[2025-12-11 07:18:22,293] INFO [vfs_bot.py:1154] Creating new Chrome profile with name: VFS_Bot_20251211_071822
+[2025-12-11 07:18:22,304] WARNING [vfs_bot.py:1166] Could not find Chrome versions, will let GPM choose automatically
+[2025-12-11 07:18:22,304] INFO [vfs_bot.py:1200] Creating browser profile with specified settings (Chrome auto, Windows 11, CPU: 4, Memory: 8GB)
+[2025-12-11 07:18:22,304] INFO [vfs_bot.py:1203] Attempting to create Chrome profile with specified settings...
+[2025-12-11 07:18:22,444] INFO [vfs_bot.py:1227] ✅ Successfully created and saved Chrome profile 'VFS_Bot_20251211_071822' (ID: ccec1ff0-3d06-496c-bde9-a348c73b1828) with specified settings (no proxy)
+[2025-12-11 07:18:24,449] INFO [vfs_bot.py:1235] ✅ Profile ccec1ff0-3d06-496c-bde9-a348c73b1828 verified in GPM
+[2025-12-11 07:18:24,449] INFO [vfs_bot.py:535] Starting profile ccec1ff0-3d06-496c-bde9-a348c73b1828 via GPM API...
+[2025-12-11 07:18:24,715] INFO [vfs_bot.py:635] Extracted remote address: 127.0.0.1:59567, normalized to: http://127.0.0.1:59567 (Browser: chromium)
+[2025-12-11 07:18:24,720] INFO [vfs_bot.py:639] Waiting 8s for chromium browser to start...
+[2025-12-11 07:18:38,943] INFO [vfs_bot.py:441] Using existing browser context
+[2025-12-11 07:18:38,943] INFO [vfs_bot.py:943] ✅ Connected via Chromium CDP: http://127.0.0.1:59567
+[2025-12-11 07:18:38,943] INFO [vfs_bot.py:686] ✅ Successfully connected to GPM profile ccec1ff0-3d06-496c-bde9-a348c73b1828 via Chromium
+[2025-12-11 07:18:39,057] INFO [vfs_bot.py:200] Registering new account...
+[2025-12-11 07:18:39,067] INFO [vfs_bot.py:1491] Using saved account: kozxiukv@storage-te.com
+[2025-12-11 07:18:39,073] INFO [vfs_bot.py:1639] Navigating to registration page: https://visa.vfsglobal.com/are/en/prt/register
+[2025-12-11 07:18:39,074] INFO [vfs_bot.py:1643] Visiting main page first to establish session...
+[2025-12-11 07:18:41,641] WARNING [vfs_bot.py:1704] ⚠️ 403201 error detected (attempt 1/3), trying alternative approach...
+[2025-12-11 07:18:50,550] WARNING [vfs_bot.py:1704] ⚠️ 403201 error detected (attempt 2/3), trying alternative approach...
+[2025-12-11 07:18:59,688] WARNING [vfs_bot.py:1704] ⚠️ 403201 error detected (attempt 3/3), trying alternative approach...
+[2025-12-11 07:19:07,717] INFO [vfs_bot.py:1735] Waiting for page to fully load...
+[2025-12-11 07:19:09,200] ERROR [vfs_bot.py:2239] ❌ Error during registration: Page.wait_for_timeout: Target page, context or browser has been closed
+[2025-12-11 07:19:09,204] ERROR [vfs_bot.py:205] Failed to register and activate account
+[2025-12-11 07:19:09,312] INFO [vfs_bot.py:267] Stopped profile ccec1ff0-3d06-496c-bde9-a348c73b1828
+[2025-12-11 07:19:09,449] INFO [run_vfs_bot.py:317] الانتظار 11 ثانية قبل المحاولة التالية...
+[2025-12-11 07:19:10,436] INFO [run_vfs_bot.py:326] تم إيقاف البوت بواسطة المستخدم
+[2025-12-11 07:19:12,871] INFO [run_vfs_bot.py:294] المحاولة رقم 1
+[2025-12-11 07:19:12,876] INFO [vfs_bot.py:135] Starting VFS Bot for AE-PT
+[2025-12-11 07:19:13,606] INFO [vfs_bot.py:524] Creating new GPM profile...
+[2025-12-11 07:19:13,608] INFO [vfs_bot.py:1154] Creating new Chrome profile with name: VFS_Bot_20251211_071913
+[2025-12-11 07:19:13,616] INFO [proxy_manager.py:25] Loaded 30 proxies from proxies.txt
+[2025-12-11 07:19:13,617] INFO [vfs_bot.py:1454] Using proxy from file: p.webshare.io:80:topqdsqw-AE-1...
+[2025-12-11 07:19:13,618] INFO [vfs_bot.py:1159] Applying proxy to new GPM profile
+[2025-12-11 07:19:13,628] WARNING [vfs_bot.py:1170] Could not find Chrome versions, will let GPM choose automatically
+[2025-12-11 07:19:13,628] INFO [vfs_bot.py:1204] Creating browser profile with specified settings (Chrome auto, Windows 11, CPU: 4, Memory: 8GB)
+[2025-12-11 07:19:13,629] INFO [vfs_bot.py:1207] Attempting to create Chrome profile with specified settings...
+[2025-12-11 07:19:13,781] INFO [vfs_bot.py:1231] ✅ Successfully created and saved Chrome profile 'VFS_Bot_20251211_071913' (ID: cb3f18de-9a5d-4dff-a727-a6d107540c4e) with specified settings (no proxy)
+[2025-12-11 07:19:15,788] INFO [vfs_bot.py:1239] ✅ Profile cb3f18de-9a5d-4dff-a727-a6d107540c4e verified in GPM
+[2025-12-11 07:19:15,789] INFO [vfs_bot.py:535] Starting profile cb3f18de-9a5d-4dff-a727-a6d107540c4e via GPM API...
+[2025-12-11 07:19:17,657] INFO [vfs_bot.py:635] Extracted remote address: 127.0.0.1:64544, normalized to: http://127.0.0.1:64544 (Browser: chromium)
+[2025-12-11 07:19:17,664] INFO [vfs_bot.py:639] Waiting 8s for chromium browser to start...
+[2025-12-11 07:19:31,796] INFO [vfs_bot.py:441] Using existing browser context
+[2025-12-11 07:19:31,797] INFO [vfs_bot.py:943] ✅ Connected via Chromium CDP: http://127.0.0.1:64544
+[2025-12-11 07:19:31,803] INFO [vfs_bot.py:686] ✅ Successfully connected to GPM profile cb3f18de-9a5d-4dff-a727-a6d107540c4e via Chromium
+[2025-12-11 07:19:31,904] INFO [vfs_bot.py:200] Registering new account...
+[2025-12-11 07:19:31,911] INFO [vfs_bot.py:1495] Using saved account: kozxiukv@storage-te.com
+[2025-12-11 07:19:31,912] INFO [vfs_bot.py:1643] Navigating to registration page: https://visa.vfsglobal.com/are/en/prt/register
+[2025-12-11 07:19:31,912] INFO [vfs_bot.py:1647] Visiting main page first to establish session...
+[2025-12-11 07:19:46,433] INFO [vfs_bot.py:1739] Waiting for page to fully load...
+[2025-12-11 07:20:05,520] INFO [vfs_bot.py:1749] Checking for cookie banner (checking every 3 seconds for 60 seconds)...
+[2025-12-11 07:20:16,670] INFO [vfs_bot.py:1784] ✅ Cookie banner detected (attempt 4/20)
+[2025-12-11 07:20:17,899] INFO [vfs_bot.py:1800] ✅ Cookies accepted successfully
+[2025-12-11 07:20:17,900] INFO [vfs_bot.py:1805] Waiting 5.2 seconds after accepting cookies...
+[2025-12-11 07:20:24,942] INFO [vfs_bot.py:1835] Filling registration form with email: kozxiukv@storage-te.com
+[2025-12-11 07:20:24,952] INFO [vfs_bot.py:1859] ✅ Found email input field using selector: input[id="inputEmail"]
+[2025-12-11 07:20:27,172] INFO [vfs_bot.py:1931] Typing password character by character...
+[2025-12-11 07:20:30,126] INFO [vfs_bot.py:1977] Typing confirm password character by character...
+[2025-12-11 07:20:34,387] INFO [vfs_bot.py:2021] Selected dial code: +20 using search text: (20)
+[2025-12-11 07:20:35,403] WARNING [vfs_bot.py:2037] Dial code +20 not found, trying Egypt(20) as fallback...
+[2025-12-11 07:20:37,039] INFO [vfs_bot.py:2053] Checking all required checkboxes...
+[2025-12-11 07:20:37,060] WARNING [vfs_bot.py:2125] Could not check Privacy Notice checkbox: Locator.is_checked: Error: Not a checkbox or radio button
+Call log:
+  - waiting for locator("mat-checkbox[formcontrolname=\"processPerDataAgreed\"]").first
+
+[2025-12-11 07:20:37,099] WARNING [vfs_bot.py:2125] Could not check Data Transfer checkbox: Locator.is_checked: Error: Not a checkbox or radio button
+Call log:
+  - waiting for locator("mat-checkbox[formcontrolname=\"intTransPerDataAgreed\"]").first
+
+[2025-12-11 07:20:37,217] WARNING [vfs_bot.py:2125] Could not check Terms & Conditions checkbox: Locator.is_checked: Error: Not a checkbox or radio button
+Call log:
+  - waiting for locator("mat-checkbox[formcontrolname=\"termAndConditionAgreed\"]").first
+
+[2025-12-11 07:20:37,781] INFO [vfs_bot.py:2159] ✓ All checkboxes are checked successfully
+[2025-12-11 07:20:37,781] INFO [vfs_bot.py:2164] Waiting for CAPTCHA/Turnstile to be solved...
+[2025-12-11 07:20:57,772] INFO [run_vfs_bot.py:326] تم إيقاف البوت بواسطة المستخدم
+[2025-12-11 07:20:57,805] ERROR [base_events.py:1875] Future exception was never retrieved
+future: <Future finished exception=TargetClosedError('Target page, context or browser has been closed')>
+playwright._impl._errors.TargetClosedError: Target page, context or browser has been closed
+[2025-12-11 07:20:57,836] ERROR [base_events.py:1875] Future exception was never retrieved
+future: <Future finished exception=TargetClosedError('Target page, context or browser has been closed')>
+playwright._impl._errors.TargetClosedError: Target page, context or browser has been closed
+[2025-12-11 07:22:59,832] INFO [run_vfs_bot.py:294] المحاولة رقم 1
+[2025-12-11 07:22:59,834] INFO [vfs_bot.py:135] Starting VFS Bot for AE-PT
+[2025-12-11 07:23:00,480] INFO [vfs_bot.py:524] Creating new GPM profile...
+[2025-12-11 07:23:00,482] INFO [vfs_bot.py:1154] Creating new Chrome profile with name: VFS_Bot_20251211_072300
+[2025-12-11 07:23:00,484] INFO [proxy_manager.py:25] Loaded 100 proxies from proxies.txt
+[2025-12-11 07:23:00,484] INFO [vfs_bot.py:1454] Using proxy from file: 74.81.81.81:10067:7e6b40608e8f...
+[2025-12-11 07:23:00,484] INFO [vfs_bot.py:1159] Applying proxy to new GPM profile
+[2025-12-11 07:23:00,508] WARNING [vfs_bot.py:1170] Could not find Chrome versions, will let GPM choose automatically
+[2025-12-11 07:23:00,509] INFO [vfs_bot.py:1204] Creating browser profile with specified settings (Chrome auto, Windows 11, CPU: 4, Memory: 8GB)
+[2025-12-11 07:23:00,509] INFO [vfs_bot.py:1207] Attempting to create Chrome profile with specified settings...
+[2025-12-11 07:23:00,683] INFO [vfs_bot.py:1231] ✅ Successfully created and saved Chrome profile 'VFS_Bot_20251211_072300' (ID: 420cb2ac-c7d6-443e-b2b0-ec03db4c00e4) with specified settings (no proxy)
+[2025-12-11 07:23:02,686] INFO [vfs_bot.py:1239] ✅ Profile 420cb2ac-c7d6-443e-b2b0-ec03db4c00e4 verified in GPM
+[2025-12-11 07:23:02,687] INFO [vfs_bot.py:535] Starting profile 420cb2ac-c7d6-443e-b2b0-ec03db4c00e4 via GPM API...
+[2025-12-11 07:23:04,091] INFO [vfs_bot.py:635] Extracted remote address: 127.0.0.1:59098, normalized to: http://127.0.0.1:59098 (Browser: chromium)
+[2025-12-11 07:23:04,101] INFO [vfs_bot.py:639] Waiting 8s for chromium browser to start...
+[2025-12-11 07:23:18,222] INFO [vfs_bot.py:441] Using existing browser context
+[2025-12-11 07:23:18,251] INFO [vfs_bot.py:943] ✅ Connected via Chromium CDP: http://127.0.0.1:59098
+[2025-12-11 07:23:18,252] INFO [vfs_bot.py:686] ✅ Successfully connected to GPM profile 420cb2ac-c7d6-443e-b2b0-ec03db4c00e4 via Chromium
+[2025-12-11 07:23:18,364] INFO [vfs_bot.py:200] Registering new account...
+[2025-12-11 07:23:18,385] INFO [vfs_bot.py:1495] Using saved account: kozxiukv@storage-te.com
+[2025-12-11 07:23:18,387] INFO [vfs_bot.py:1606] Navigating to registration page: https://visa.vfsglobal.com/are/en/prt/register
+[2025-12-11 07:23:18,388] INFO [vfs_bot.py:1610] Visiting main page first to establish session...
+[2025-12-11 07:23:18,682] ERROR [vfs_bot.py:2206] ❌ Error during registration: Page.goto: net::ERR_TUNNEL_CONNECTION_FAILED at https://visa.vfsglobal.com/are/en/prt/register
+Call log:
+  - navigating to "https://visa.vfsglobal.com/are/en/prt/register", waiting until "domcontentloaded"
+
+[2025-12-11 07:23:18,695] ERROR [vfs_bot.py:205] Failed to register and activate account
+[2025-12-11 07:23:18,747] INFO [vfs_bot.py:267] Stopped profile 420cb2ac-c7d6-443e-b2b0-ec03db4c00e4
+[2025-12-11 07:23:18,762] INFO [run_vfs_bot.py:317] الانتظار 31 ثانية قبل المحاولة التالية...
+[2025-12-11 07:23:25,907] INFO [run_vfs_bot.py:326] تم إيقاف البوت بواسطة المستخدم
+[2025-12-11 07:24:21,387] INFO [run_vfs_bot.py:294] المحاولة رقم 1
+[2025-12-11 07:24:21,390] INFO [vfs_bot.py:135] Starting VFS Bot for AE-PT
+[2025-12-11 07:24:22,034] INFO [vfs_bot.py:524] Creating new GPM profile...
+[2025-12-11 07:24:22,035] INFO [vfs_bot.py:1154] Creating new Chrome profile with name: VFS_Bot_20251211_072422
+[2025-12-11 07:24:22,036] INFO [proxy_manager.py:25] Loaded 100 proxies from proxies.txt
+[2025-12-11 07:24:22,036] INFO [vfs_bot.py:1454] Using proxy from file: gw.dataimpulse.com:10034:7e6b4...
+[2025-12-11 07:24:22,036] INFO [vfs_bot.py:1159] Applying proxy to new GPM profile
+[2025-12-11 07:24:22,058] WARNING [vfs_bot.py:1170] Could not find Chrome versions, will let GPM choose automatically
+[2025-12-11 07:24:22,059] INFO [vfs_bot.py:1204] Creating browser profile with specified settings (Chrome auto, Windows 11, CPU: 4, Memory: 8GB)
+[2025-12-11 07:24:22,059] INFO [vfs_bot.py:1207] Attempting to create Chrome profile with specified settings...
+[2025-12-11 07:24:22,202] INFO [vfs_bot.py:1231] ✅ Successfully created and saved Chrome profile 'VFS_Bot_20251211_072422' (ID: ab61706a-8088-4474-b7b3-85259136e9b6) with specified settings (no proxy)
+[2025-12-11 07:24:24,210] INFO [vfs_bot.py:1239] ✅ Profile ab61706a-8088-4474-b7b3-85259136e9b6 verified in GPM
+[2025-12-11 07:24:24,210] INFO [vfs_bot.py:535] Starting profile ab61706a-8088-4474-b7b3-85259136e9b6 via GPM API...
+[2025-12-11 07:24:25,444] INFO [vfs_bot.py:635] Extracted remote address: 127.0.0.1:61300, normalized to: http://127.0.0.1:61300 (Browser: chromium)
+[2025-12-11 07:24:25,444] INFO [vfs_bot.py:639] Waiting 8s for chromium browser to start...
+[2025-12-11 07:24:39,530] INFO [vfs_bot.py:441] Using existing browser context
+[2025-12-11 07:24:39,553] INFO [vfs_bot.py:943] ✅ Connected via Chromium CDP: http://127.0.0.1:61300
+[2025-12-11 07:24:39,554] INFO [vfs_bot.py:686] ✅ Successfully connected to GPM profile ab61706a-8088-4474-b7b3-85259136e9b6 via Chromium
+[2025-12-11 07:24:39,649] INFO [vfs_bot.py:200] Registering new account...
+[2025-12-11 07:24:39,676] INFO [vfs_bot.py:1495] Using saved account: kozxiukv@storage-te.com
+[2025-12-11 07:24:39,687] INFO [vfs_bot.py:1606] Navigating to registration page: https://visa.vfsglobal.com/are/en/prt/register
+[2025-12-11 07:24:39,687] INFO [vfs_bot.py:1610] Visiting main page first to establish session...
+[2025-12-11 07:24:39,871] ERROR [vfs_bot.py:2206] ❌ Error during registration: Page.goto: net::ERR_TUNNEL_CONNECTION_FAILED at https://visa.vfsglobal.com/are/en/prt/register
+Call log:
+  - navigating to "https://visa.vfsglobal.com/are/en/prt/register", waiting until "domcontentloaded"
+
+[2025-12-11 07:24:39,890] ERROR [vfs_bot.py:205] Failed to register and activate account
+[2025-12-11 07:24:39,921] INFO [vfs_bot.py:267] Stopped profile ab61706a-8088-4474-b7b3-85259136e9b6
+[2025-12-11 07:24:39,979] INFO [run_vfs_bot.py:317] الانتظار 41 ثانية قبل المحاولة التالية...
+[2025-12-11 07:24:42,706] INFO [run_vfs_bot.py:326] تم إيقاف البوت بواسطة المستخدم
+[2025-12-11 07:25:53,027] INFO [run_vfs_bot.py:294] المحاولة رقم 1
+[2025-12-11 07:25:53,042] INFO [vfs_bot.py:135] Starting VFS Bot for AE-PT
+[2025-12-11 07:25:53,692] INFO [vfs_bot.py:524] Creating new GPM profile...
+[2025-12-11 07:25:53,693] INFO [vfs_bot.py:1154] Creating new Chrome profile with name: VFS_Bot_20251211_072553
+[2025-12-11 07:25:53,694] INFO [proxy_manager.py:25] Loaded 30 proxies from proxies.txt
+[2025-12-11 07:25:53,694] INFO [vfs_bot.py:1454] Using proxy from file: p.webshare.io:80:topqdsqw-AE-5...
+[2025-12-11 07:25:53,694] INFO [vfs_bot.py:1159] Applying proxy to new GPM profile
+[2025-12-11 07:25:53,701] WARNING [vfs_bot.py:1170] Could not find Chrome versions, will let GPM choose automatically
+[2025-12-11 07:25:53,702] INFO [vfs_bot.py:1204] Creating browser profile with specified settings (Chrome auto, Windows 11, CPU: 4, Memory: 8GB)
+[2025-12-11 07:25:53,702] INFO [vfs_bot.py:1207] Attempting to create Chrome profile with specified settings...
+[2025-12-11 07:25:53,842] INFO [vfs_bot.py:1231] ✅ Successfully created and saved Chrome profile 'VFS_Bot_20251211_072553' (ID: 9693642b-afa1-483c-91f8-f1afa482f44b) with specified settings (no proxy)
+[2025-12-11 07:25:55,848] INFO [vfs_bot.py:1239] ✅ Profile 9693642b-afa1-483c-91f8-f1afa482f44b verified in GPM
+[2025-12-11 07:25:55,848] INFO [vfs_bot.py:535] Starting profile 9693642b-afa1-483c-91f8-f1afa482f44b via GPM API...
+[2025-12-11 07:25:58,627] INFO [vfs_bot.py:635] Extracted remote address: 127.0.0.1:52734, normalized to: http://127.0.0.1:52734 (Browser: chromium)
+[2025-12-11 07:25:58,629] INFO [vfs_bot.py:639] Waiting 8s for chromium browser to start...
+[2025-12-11 07:26:12,840] INFO [vfs_bot.py:441] Using existing browser context
+[2025-12-11 07:26:12,840] INFO [vfs_bot.py:943] ✅ Connected via Chromium CDP: http://127.0.0.1:52734
+[2025-12-11 07:26:12,841] INFO [vfs_bot.py:686] ✅ Successfully connected to GPM profile 9693642b-afa1-483c-91f8-f1afa482f44b via Chromium
+[2025-12-11 07:26:12,969] INFO [vfs_bot.py:200] Registering new account...
+[2025-12-11 07:26:12,977] INFO [vfs_bot.py:1495] Using saved account: kozxiukv@storage-te.com
+[2025-12-11 07:26:12,979] INFO [vfs_bot.py:1606] Navigating to registration page: https://visa.vfsglobal.com/are/en/prt/register
+[2025-12-11 07:26:12,979] INFO [vfs_bot.py:1610] Visiting main page first to establish session...
+[2025-12-11 07:26:21,406] INFO [vfs_bot.py:1702] Waiting for page to fully load...
+[2025-12-11 07:26:27,408] INFO [vfs_bot.py:1712] Checking for cookie banner (checking every 3 seconds for 60 seconds)...
+[2025-12-11 07:26:33,252] INFO [vfs_bot.py:1747] ✅ Cookie banner detected (attempt 2/20)
+[2025-12-11 07:26:33,760] INFO [vfs_bot.py:1763] ✅ Cookies accepted successfully
+[2025-12-11 07:26:33,761] INFO [vfs_bot.py:1768] Waiting 5.6 seconds after accepting cookies...
+[2025-12-11 07:26:40,959] INFO [vfs_bot.py:1798] Filling registration form with email: kozxiukv@storage-te.com
+[2025-12-11 07:26:40,964] INFO [vfs_bot.py:1822] ✅ Found email input field using selector: input[id="inputEmail"]
+[2025-12-11 07:26:43,049] INFO [vfs_bot.py:1894] Typing password character by character...
+[2025-12-11 07:26:46,939] INFO [vfs_bot.py:1940] Typing confirm password character by character...
+[2025-12-11 07:26:51,006] INFO [vfs_bot.py:1984] Selected dial code: +20 using search text: (20)
+[2025-12-11 07:26:52,031] WARNING [vfs_bot.py:2000] Dial code +20 not found, trying Egypt(20) as fallback...
+[2025-12-11 07:26:53,690] INFO [vfs_bot.py:2016] Checking all required checkboxes...
+[2025-12-11 07:26:53,705] WARNING [vfs_bot.py:2088] Could not check Privacy Notice checkbox: Locator.is_checked: Error: Not a checkbox or radio button
+Call log:
+  - waiting for locator("mat-checkbox[formcontrolname=\"processPerDataAgreed\"]").first
+
+[2025-12-11 07:26:53,732] WARNING [vfs_bot.py:2088] Could not check Data Transfer checkbox: Locator.is_checked: Error: Not a checkbox or radio button
+Call log:
+  - waiting for locator("mat-checkbox[formcontrolname=\"intTransPerDataAgreed\"]").first
+
+[2025-12-11 07:26:53,793] WARNING [vfs_bot.py:2088] Could not check Terms & Conditions checkbox: Locator.is_checked: Error: Not a checkbox or radio button
+Call log:
+  - waiting for locator("mat-checkbox[formcontrolname=\"termAndConditionAgreed\"]").first
+
+[2025-12-11 07:26:54,379] INFO [vfs_bot.py:2122] ✓ All checkboxes are checked successfully
+[2025-12-11 07:26:54,379] INFO [vfs_bot.py:2127] Waiting for CAPTCHA/Turnstile to be solved...
+[2025-12-11 07:27:19,565] WARNING [vfs_bot.py:2145] Register button remained disabled, clicking anyway...
+[2025-12-11 07:27:28,122] INFO [run_vfs_bot.py:326] تم إيقاف البوت بواسطة المستخدم
+[2025-12-11 07:27:28,152] ERROR [base_events.py:1875] Future exception was never retrieved
+future: <Future finished exception=TargetClosedError('Target page, context or browser has been closed')>
+playwright._impl._errors.TargetClosedError: Target page, context or browser has been closed
+[2025-12-11 07:27:28,153] ERROR [base_events.py:1875] Future exception was never retrieved
+future: <Future finished exception=TargetClosedError('Target page, context or browser has been closed')>
+playwright._impl._errors.TargetClosedError: Target page, context or browser has been closed
+[2025-12-11 07:27:58,554] INFO [run_vfs_bot.py:294] المحاولة رقم 1
+[2025-12-11 07:27:58,557] INFO [vfs_bot.py:135] Starting VFS Bot for AE-PT
+[2025-12-11 07:27:59,220] INFO [vfs_bot.py:524] Creating new GPM profile...
+[2025-12-11 07:27:59,222] INFO [vfs_bot.py:1154] Creating new Chrome profile with name: VFS_Bot_20251211_072759
+[2025-12-11 07:27:59,224] INFO [proxy_manager.py:25] Loaded 30 proxies from proxies.txt
+[2025-12-11 07:27:59,225] INFO [vfs_bot.py:1454] Using proxy from file: p.webshare.io:80:topqdsqw-AE-7...
+[2025-12-11 07:27:59,225] INFO [vfs_bot.py:1159] Applying proxy to new GPM profile
+[2025-12-11 07:27:59,271] WARNING [vfs_bot.py:1170] Could not find Chrome versions, will let GPM choose automatically
+[2025-12-11 07:27:59,273] INFO [vfs_bot.py:1204] Creating browser profile with specified settings (Chrome auto, Windows 11, CPU: 4, Memory: 8GB)
+[2025-12-11 07:27:59,274] INFO [vfs_bot.py:1207] Attempting to create Chrome profile with specified settings...
+[2025-12-11 07:27:59,405] INFO [vfs_bot.py:1231] ✅ Successfully created and saved Chrome profile 'VFS_Bot_20251211_072759' (ID: 884177b5-77b4-472c-8979-cd3624bb4222) with specified settings (no proxy)
+[2025-12-11 07:28:01,415] INFO [vfs_bot.py:1239] ✅ Profile 884177b5-77b4-472c-8979-cd3624bb4222 verified in GPM
+[2025-12-11 07:28:01,416] INFO [vfs_bot.py:535] Starting profile 884177b5-77b4-472c-8979-cd3624bb4222 via GPM API...
+[2025-12-11 07:28:02,621] INFO [vfs_bot.py:635] Extracted remote address: 127.0.0.1:54951, normalized to: http://127.0.0.1:54951 (Browser: chromium)
+[2025-12-11 07:28:02,626] INFO [vfs_bot.py:639] Waiting 8s for chromium browser to start...
+[2025-12-11 07:28:16,817] INFO [vfs_bot.py:441] Using existing browser context
+[2025-12-11 07:28:16,822] INFO [vfs_bot.py:943] ✅ Connected via Chromium CDP: http://127.0.0.1:54951
+[2025-12-11 07:28:16,823] INFO [vfs_bot.py:686] ✅ Successfully connected to GPM profile 884177b5-77b4-472c-8979-cd3624bb4222 via Chromium
+[2025-12-11 07:28:16,956] INFO [vfs_bot.py:200] Registering new account...
+[2025-12-11 07:28:16,999] INFO [vfs_bot.py:1495] Using saved account: kozxiukv@storage-te.com
+[2025-12-11 07:28:16,999] INFO [vfs_bot.py:1614] Navigating to registration page: https://visa.vfsglobal.com/are/en/prt/register
+[2025-12-11 07:28:16,999] INFO [vfs_bot.py:1618] Visiting main page first to establish session...
+[2025-12-11 07:28:23,470] INFO [vfs_bot.py:1710] Waiting for page to fully load...
+[2025-12-11 07:28:30,209] INFO [vfs_bot.py:1720] Checking for cookie banner (checking every 3 seconds for 60 seconds)...
+[2025-12-11 07:28:39,122] INFO [vfs_bot.py:1755] ✅ Cookie banner detected (attempt 3/20)
+[2025-12-11 07:28:39,663] INFO [vfs_bot.py:1771] ✅ Cookies accepted successfully
+[2025-12-11 07:28:39,663] INFO [vfs_bot.py:1776] Waiting 6.2 seconds after accepting cookies...
+[2025-12-11 07:28:48,081] INFO [vfs_bot.py:1806] Filling registration form with email: kozxiukv@storage-te.com
+[2025-12-11 07:28:48,087] INFO [vfs_bot.py:1830] ✅ Found email input field using selector: input[id="inputEmail"]
+[2025-12-11 07:28:50,252] INFO [vfs_bot.py:1902] Typing password character by character...
+[2025-12-11 07:28:53,486] INFO [vfs_bot.py:1948] Typing confirm password character by character...
+[2025-12-11 07:28:57,665] INFO [vfs_bot.py:1992] Selected dial code: +20 using search text: (20)
+[2025-12-11 07:28:58,972] WARNING [vfs_bot.py:2008] Dial code +20 not found, trying Egypt(20) as fallback...
+[2025-12-11 07:29:00,608] INFO [vfs_bot.py:2024] Checking all required checkboxes...
+[2025-12-11 07:29:00,619] WARNING [vfs_bot.py:2096] Could not check Privacy Notice checkbox: Locator.is_checked: Error: Not a checkbox or radio button
+Call log:
+  - waiting for locator("mat-checkbox[formcontrolname=\"processPerDataAgreed\"]").first
+
+[2025-12-11 07:29:00,646] WARNING [vfs_bot.py:2096] Could not check Data Transfer checkbox: Locator.is_checked: Error: Not a checkbox or radio button
+Call log:
+  - waiting for locator("mat-checkbox[formcontrolname=\"intTransPerDataAgreed\"]").first
+
+[2025-12-11 07:29:00,756] WARNING [vfs_bot.py:2096] Could not check Terms & Conditions checkbox: Locator.is_checked: Error: Not a checkbox or radio button
+Call log:
+  - waiting for locator("mat-checkbox[formcontrolname=\"termAndConditionAgreed\"]").first
+
+[2025-12-11 07:29:01,329] INFO [vfs_bot.py:2130] ✓ All checkboxes are checked successfully
+[2025-12-11 07:29:01,331] INFO [vfs_bot.py:2135] Waiting for CAPTCHA/Turnstile to be solved...
+[2025-12-11 07:29:26,994] WARNING [vfs_bot.py:2153] Register button remained disabled, clicking anyway...
+[2025-12-11 07:29:44,461] INFO [run_vfs_bot.py:326] تم إيقاف البوت بواسطة المستخدم
+[2025-12-11 07:29:44,492] ERROR [base_events.py:1875] Future exception was never retrieved
+future: <Future finished exception=TargetClosedError('Target page, context or browser has been closed')>
+playwright._impl._errors.TargetClosedError: Target page, context or browser has been closed
+[2025-12-11 07:29:44,493] ERROR [base_events.py:1875] Future exception was never retrieved
+future: <Future finished exception=TargetClosedError('Target page, context or browser has been closed')>
+playwright._impl._errors.TargetClosedError: Target page, context or browser has been closed
+[2025-12-11 07:30:23,004] INFO [run_vfs_bot.py:294] المحاولة رقم 1
+[2025-12-11 07:30:23,022] INFO [vfs_bot.py:135] Starting VFS Bot for AE-PT
+[2025-12-11 07:30:23,795] INFO [vfs_bot.py:524] Creating new GPM profile...
+[2025-12-11 07:30:23,797] INFO [vfs_bot.py:1154] Creating new Chrome profile with name: VFS_Bot_20251211_073023
+[2025-12-11 07:30:23,798] INFO [proxy_manager.py:25] Loaded 30 proxies from proxies.txt
+[2025-12-11 07:30:23,799] INFO [vfs_bot.py:1454] Using proxy from file: p.webshare.io:80:topqdsqw-AE-1...
+[2025-12-11 07:30:23,799] INFO [vfs_bot.py:1159] Applying proxy to new GPM profile
+[2025-12-11 07:30:23,806] WARNING [vfs_bot.py:1170] Could not find Chrome versions, will let GPM choose automatically
+[2025-12-11 07:30:23,806] INFO [vfs_bot.py:1204] Creating browser profile with specified settings (Chrome auto, Windows 11, CPU: 4, Memory: 8GB)
+[2025-12-11 07:30:23,806] INFO [vfs_bot.py:1207] Attempting to create Chrome profile with specified settings...
+[2025-12-11 07:30:23,982] INFO [vfs_bot.py:1231] ✅ Successfully created and saved Chrome profile 'VFS_Bot_20251211_073023' (ID: ff1d2bd9-1830-4600-a830-e40e794c12af) with specified settings (no proxy)
+[2025-12-11 07:30:25,988] INFO [vfs_bot.py:1239] ✅ Profile ff1d2bd9-1830-4600-a830-e40e794c12af verified in GPM
+[2025-12-11 07:30:25,989] INFO [vfs_bot.py:535] Starting profile ff1d2bd9-1830-4600-a830-e40e794c12af via GPM API...
+[2025-12-11 07:30:26,949] INFO [vfs_bot.py:635] Extracted remote address: 127.0.0.1:60117, normalized to: http://127.0.0.1:60117 (Browser: chromium)
+[2025-12-11 07:30:26,950] INFO [vfs_bot.py:639] Waiting 8s for chromium browser to start...
+[2025-12-11 07:30:41,087] INFO [vfs_bot.py:441] Using existing browser context
+[2025-12-11 07:30:41,129] INFO [vfs_bot.py:943] ✅ Connected via Chromium CDP: http://127.0.0.1:60117
+[2025-12-11 07:30:41,136] INFO [vfs_bot.py:686] ✅ Successfully connected to GPM profile ff1d2bd9-1830-4600-a830-e40e794c12af via Chromium
+[2025-12-11 07:30:41,344] INFO [vfs_bot.py:200] Registering new account...
+[2025-12-11 07:30:41,354] INFO [vfs_bot.py:1495] Using saved account: kozxiukv@storage-te.com
+[2025-12-11 07:30:41,354] INFO [vfs_bot.py:1614] Navigating to registration page: https://visa.vfsglobal.com/are/en/prt/register
+[2025-12-11 07:30:41,354] INFO [vfs_bot.py:1618] Visiting main page first to establish session...
+[2025-12-11 07:30:47,838] INFO [vfs_bot.py:1710] Waiting for page to fully load...
+[2025-12-11 07:31:05,174] INFO [vfs_bot.py:1720] Checking for cookie banner (checking every 3 seconds for 60 seconds)...
+[2025-12-11 07:31:08,818] INFO [vfs_bot.py:1755] ✅ Cookie banner detected (attempt 2/20)
+[2025-12-11 07:31:09,476] INFO [vfs_bot.py:1771] ✅ Cookies accepted successfully
+[2025-12-11 07:31:09,505] INFO [vfs_bot.py:1776] Waiting 8.0 seconds after accepting cookies...
+[2025-12-11 07:31:19,314] INFO [vfs_bot.py:1806] Filling registration form with email: kozxiukv@storage-te.com
+[2025-12-11 07:31:19,320] INFO [vfs_bot.py:1830] ✅ Found email input field using selector: input[id="inputEmail"]
+[2025-12-11 07:31:21,485] INFO [vfs_bot.py:1902] Typing password character by character...
+[2025-12-11 07:31:25,641] INFO [vfs_bot.py:1948] Typing confirm password character by character...
+[2025-12-11 07:31:29,844] INFO [vfs_bot.py:1992] Selected dial code: +20 using search text: (20)
+[2025-12-11 07:31:30,875] WARNING [vfs_bot.py:2008] Dial code +20 not found, trying Egypt(20) as fallback...
+[2025-12-11 07:31:32,519] INFO [vfs_bot.py:2024] Checking all required checkboxes...
+[2025-12-11 07:31:32,532] WARNING [vfs_bot.py:2096] Could not check Privacy Notice checkbox: Locator.is_checked: Error: Not a checkbox or radio button
+Call log:
+  - waiting for locator("mat-checkbox[formcontrolname=\"processPerDataAgreed\"]").first
+
+[2025-12-11 07:31:32,573] WARNING [vfs_bot.py:2096] Could not check Data Transfer checkbox: Locator.is_checked: Error: Not a checkbox or radio button
+Call log:
+  - waiting for locator("mat-checkbox[formcontrolname=\"intTransPerDataAgreed\"]").first
+
+[2025-12-11 07:31:32,619] WARNING [vfs_bot.py:2096] Could not check Terms & Conditions checkbox: Locator.is_checked: Error: Not a checkbox or radio button
+Call log:
+  - waiting for locator("mat-checkbox[formcontrolname=\"termAndConditionAgreed\"]").first
+
+[2025-12-11 07:31:34,030] INFO [vfs_bot.py:2130] ✓ All checkboxes are checked successfully
+[2025-12-11 07:31:34,030] INFO [vfs_bot.py:2135] Waiting for CAPTCHA/Turnstile to be solved...
+[2025-12-11 07:32:00,379] INFO [run_vfs_bot.py:326] تم إيقاف البوت بواسطة المستخدم
+[2025-12-11 07:32:00,408] ERROR [base_events.py:1875] Future exception was never retrieved
+future: <Future finished exception=TargetClosedError('Target page, context or browser has been closed')>
+playwright._impl._errors.TargetClosedError: Target page, context or browser has been closed
+[2025-12-11 07:32:00,413] ERROR [base_events.py:1875] Future exception was never retrieved
+future: <Future finished exception=TargetClosedError('Target page, context or browser has been closed')>
+playwright._impl._errors.TargetClosedError: Target page, context or browser has been closed
+[2025-12-11 07:32:02,265] INFO [run_vfs_bot.py:294] المحاولة رقم 1
+[2025-12-11 07:32:02,275] INFO [vfs_bot.py:135] Starting VFS Bot for AE-PT
+[2025-12-11 07:32:03,374] INFO [vfs_bot.py:524] Creating new GPM profile...
+[2025-12-11 07:32:03,375] INFO [vfs_bot.py:1154] Creating new Chrome profile with name: VFS_Bot_20251211_073203
+[2025-12-11 07:32:03,376] INFO [proxy_manager.py:25] Loaded 30 proxies from proxies.txt
+[2025-12-11 07:32:03,377] INFO [vfs_bot.py:1454] Using proxy from file: p.webshare.io:80:topqdsqw-AE-2...
+[2025-12-11 07:32:03,377] INFO [vfs_bot.py:1159] Applying proxy to new GPM profile
+[2025-12-11 07:32:03,388] WARNING [vfs_bot.py:1170] Could not find Chrome versions, will let GPM choose automatically
+[2025-12-11 07:32:03,388] INFO [vfs_bot.py:1204] Creating browser profile with specified settings (Chrome auto, Windows 11, CPU: 4, Memory: 8GB)
+[2025-12-11 07:32:03,388] INFO [vfs_bot.py:1207] Attempting to create Chrome profile with specified settings...
+[2025-12-11 07:32:03,609] INFO [vfs_bot.py:1231] ✅ Successfully created and saved Chrome profile 'VFS_Bot_20251211_073203' (ID: 4bb41857-3146-4340-85a2-00f4fd9c063f) with specified settings (no proxy)
+[2025-12-11 07:32:05,617] INFO [vfs_bot.py:1239] ✅ Profile 4bb41857-3146-4340-85a2-00f4fd9c063f verified in GPM
+[2025-12-11 07:32:05,617] INFO [vfs_bot.py:535] Starting profile 4bb41857-3146-4340-85a2-00f4fd9c063f via GPM API...
+[2025-12-11 07:32:08,787] INFO [vfs_bot.py:635] Extracted remote address: 127.0.0.1:57343, normalized to: http://127.0.0.1:57343 (Browser: chromium)
+[2025-12-11 07:32:08,803] INFO [vfs_bot.py:639] Waiting 8s for chromium browser to start...
+[2025-12-11 07:32:23,050] INFO [vfs_bot.py:441] Using existing browser context
+[2025-12-11 07:32:23,053] INFO [vfs_bot.py:943] ✅ Connected via Chromium CDP: http://127.0.0.1:57343
+[2025-12-11 07:32:23,053] INFO [vfs_bot.py:686] ✅ Successfully connected to GPM profile 4bb41857-3146-4340-85a2-00f4fd9c063f via Chromium
+[2025-12-11 07:32:23,177] INFO [vfs_bot.py:200] Registering new account...
+[2025-12-11 07:32:23,190] INFO [vfs_bot.py:1495] Using saved account: kozxiukv@storage-te.com
+[2025-12-11 07:32:23,192] INFO [vfs_bot.py:1614] Navigating to registration page: https://visa.vfsglobal.com/are/en/prt/register
+[2025-12-11 07:32:23,193] INFO [vfs_bot.py:1618] Visiting main page first to establish session...
+[2025-12-11 07:32:30,518] INFO [vfs_bot.py:1710] Waiting for page to fully load...
+[2025-12-11 07:32:43,112] INFO [vfs_bot.py:1720] Checking for cookie banner (checking every 3 seconds for 60 seconds)...
+[2025-12-11 07:32:43,118] INFO [vfs_bot.py:1755] ✅ Cookie banner detected (attempt 1/20)
+[2025-12-11 07:32:43,731] INFO [vfs_bot.py:1771] ✅ Cookies accepted successfully
+[2025-12-11 07:32:43,731] INFO [vfs_bot.py:1776] Waiting 5.5 seconds after accepting cookies...
+[2025-12-11 07:32:50,973] INFO [vfs_bot.py:1806] Filling registration form with email: kozxiukv@storage-te.com
+[2025-12-11 07:32:50,980] INFO [vfs_bot.py:1830] ✅ Found email input field using selector: input[id="inputEmail"]
+[2025-12-11 07:32:53,876] INFO [vfs_bot.py:1902] Typing password character by character...
+[2025-12-11 07:32:57,519] INFO [vfs_bot.py:1948] Typing confirm password character by character...
+[2025-12-11 07:33:01,675] INFO [vfs_bot.py:1992] Selected dial code: +20 using search text: (20)
+[2025-12-11 07:33:02,711] WARNING [vfs_bot.py:2008] Dial code +20 not found, trying Egypt(20) as fallback...
+[2025-12-11 07:33:04,364] INFO [vfs_bot.py:2024] Checking all required checkboxes...
+[2025-12-11 07:33:05,269] WARNING [vfs_bot.py:2096] Could not check Privacy Notice checkbox: Locator.is_checked: Error: Not a checkbox or radio button
+Call log:
+  - waiting for locator("mat-checkbox[formcontrolname=\"processPerDataAgreed\"]").first
+
+[2025-12-11 07:33:05,305] WARNING [vfs_bot.py:2096] Could not check Data Transfer checkbox: Locator.is_checked: Error: Not a checkbox or radio button
+Call log:
+  - waiting for locator("mat-checkbox[formcontrolname=\"intTransPerDataAgreed\"]").first
+
+[2025-12-11 07:33:05,347] WARNING [vfs_bot.py:2096] Could not check Terms & Conditions checkbox: Locator.is_checked: Error: Not a checkbox or radio button
+Call log:
+  - waiting for locator("mat-checkbox[formcontrolname=\"termAndConditionAgreed\"]").first
+
+[2025-12-11 07:33:05,888] INFO [vfs_bot.py:2130] ✓ All checkboxes are checked successfully
+[2025-12-11 07:33:05,888] INFO [vfs_bot.py:2135] Waiting for CAPTCHA/Turnstile to be solved...
+[2025-12-11 07:33:32,360] WARNING [vfs_bot.py:2153] Register button remained disabled, clicking anyway...
+[2025-12-11 07:33:39,604] INFO [run_vfs_bot.py:326] تم إيقاف البوت بواسطة المستخدم
+[2025-12-11 07:33:39,673] ERROR [base_events.py:1875] Future exception was never retrieved
+future: <Future finished exception=TargetClosedError('Target page, context or browser has been closed')>
+playwright._impl._errors.TargetClosedError: Target page, context or browser has been closed
+[2025-12-11 07:33:39,674] ERROR [base_events.py:1875] Future exception was never retrieved
+future: <Future finished exception=TargetClosedError('Target page, context or browser has been closed')>
+playwright._impl._errors.TargetClosedError: Target page, context or browser has been closed
+[2025-12-11 07:34:23,364] INFO [run_vfs_bot.py:294] المحاولة رقم 1
+[2025-12-11 07:34:23,408] INFO [vfs_bot.py:135] Starting VFS Bot for AE-PT
+[2025-12-11 07:34:24,211] INFO [vfs_bot.py:524] Creating new GPM profile...
+[2025-12-11 07:34:24,213] INFO [vfs_bot.py:1154] Creating new Chrome profile with name: VFS_Bot_20251211_073424
+[2025-12-11 07:34:24,214] INFO [proxy_manager.py:25] Loaded 30 proxies from proxies.txt
+[2025-12-11 07:34:24,215] INFO [vfs_bot.py:1454] Using proxy from file: p.webshare.io:80:topqdsqw-AE-1...
+[2025-12-11 07:34:24,215] INFO [vfs_bot.py:1159] Applying proxy to new GPM profile
+[2025-12-11 07:34:24,222] WARNING [vfs_bot.py:1170] Could not find Chrome versions, will let GPM choose automatically
+[2025-12-11 07:34:24,222] INFO [vfs_bot.py:1204] Creating browser profile with specified settings (Chrome auto, Windows 11, CPU: 4, Memory: 8GB)
+[2025-12-11 07:34:24,222] INFO [vfs_bot.py:1207] Attempting to create Chrome profile with specified settings...
+[2025-12-11 07:34:24,415] INFO [vfs_bot.py:1231] ✅ Successfully created and saved Chrome profile 'VFS_Bot_20251211_073424' (ID: cdd06ca8-3c4a-4b1a-96f4-f493aa654f31) with specified settings (no proxy)
+[2025-12-11 07:34:26,419] INFO [vfs_bot.py:1239] ✅ Profile cdd06ca8-3c4a-4b1a-96f4-f493aa654f31 verified in GPM
+[2025-12-11 07:34:26,420] INFO [vfs_bot.py:535] Starting profile cdd06ca8-3c4a-4b1a-96f4-f493aa654f31 via GPM API...
+[2025-12-11 07:34:30,577] INFO [vfs_bot.py:635] Extracted remote address: 127.0.0.1:55676, normalized to: http://127.0.0.1:55676 (Browser: chromium)
+[2025-12-11 07:34:30,577] INFO [vfs_bot.py:639] Waiting 8s for chromium browser to start...
+[2025-12-11 07:34:44,715] INFO [vfs_bot.py:441] Using existing browser context
+[2025-12-11 07:34:44,718] INFO [vfs_bot.py:943] ✅ Connected via Chromium CDP: http://127.0.0.1:55676
+[2025-12-11 07:34:44,719] INFO [vfs_bot.py:686] ✅ Successfully connected to GPM profile cdd06ca8-3c4a-4b1a-96f4-f493aa654f31 via Chromium
+[2025-12-11 07:34:44,825] INFO [vfs_bot.py:200] Registering new account...
+[2025-12-11 07:34:44,849] INFO [vfs_bot.py:1495] Using saved account: kozxiukv@storage-te.com
+[2025-12-11 07:34:44,849] INFO [vfs_bot.py:1608] Navigating to registration page: https://visa.vfsglobal.com/are/en/prt/register
+[2025-12-11 07:34:44,850] INFO [vfs_bot.py:1612] Visiting main page first to establish session...
+[2025-12-11 07:34:51,538] INFO [vfs_bot.py:1704] Waiting for page to fully load...
+[2025-12-11 07:35:05,280] INFO [vfs_bot.py:1714] Checking for cookie banner (checking every 3 seconds for 60 seconds)...
+[2025-12-11 07:35:12,932] INFO [vfs_bot.py:1749] ✅ Cookie banner detected (attempt 3/20)
+[2025-12-11 07:35:13,634] INFO [vfs_bot.py:1765] ✅ Cookies accepted successfully
+[2025-12-11 07:35:13,635] INFO [vfs_bot.py:1770] Waiting 7.0 seconds after accepting cookies...
+[2025-12-11 07:35:22,298] INFO [vfs_bot.py:1800] Filling registration form with email: kozxiukv@storage-te.com
+[2025-12-11 07:35:22,303] INFO [vfs_bot.py:1824] ✅ Found email input field using selector: input[id="inputEmail"]
+[2025-12-11 07:35:24,891] INFO [vfs_bot.py:1896] Typing password character by character...
+[2025-12-11 07:35:28,066] INFO [vfs_bot.py:1942] Typing confirm password character by character...
+[2025-12-11 07:35:32,162] INFO [vfs_bot.py:1986] Selected dial code: +20 using search text: (20)
+[2025-12-11 07:35:33,184] WARNING [vfs_bot.py:2002] Dial code +20 not found, trying Egypt(20) as fallback...
+[2025-12-11 07:35:34,830] INFO [vfs_bot.py:2018] Checking all required checkboxes...
+[2025-12-11 07:35:34,843] WARNING [vfs_bot.py:2090] Could not check Privacy Notice checkbox: Locator.is_checked: Error: Not a checkbox or radio button
+Call log:
+  - waiting for locator("mat-checkbox[formcontrolname=\"processPerDataAgreed\"]").first
+
+[2025-12-11 07:35:34,868] WARNING [vfs_bot.py:2090] Could not check Data Transfer checkbox: Locator.is_checked: Error: Not a checkbox or radio button
+Call log:
+  - waiting for locator("mat-checkbox[formcontrolname=\"intTransPerDataAgreed\"]").first
+
+[2025-12-11 07:35:34,931] WARNING [vfs_bot.py:2090] Could not check Terms & Conditions checkbox: Locator.is_checked: Error: Not a checkbox or radio button
+Call log:
+  - waiting for locator("mat-checkbox[formcontrolname=\"termAndConditionAgreed\"]").first
+
+[2025-12-11 07:35:35,505] INFO [vfs_bot.py:2124] ✓ All checkboxes are checked successfully
+[2025-12-11 07:35:35,506] INFO [vfs_bot.py:2129] Waiting for CAPTCHA/Turnstile to be solved...
+[2025-12-11 07:36:00,765] WARNING [vfs_bot.py:2147] Register button remained disabled, clicking anyway...
+[2025-12-11 07:36:45,784] ERROR [vfs_bot.py:2208] ❌ Error during registration: Locator.click: Timeout 45000ms exceeded.
+Call log:
+  - waiting for locator("button[type=\"submit\"]").first
+    - locator resolved to <button id="trigger" type="submit" disabled="true" mat-raised-button="" mat-ripple-loader-disabled="" mat-ripple-loader-uninitialized="" mat-ripple-loader-class-name="mat-mdc-button-ripple" class="btn mat-btn-lg btn-block btn-brand-orange ot-submit-button mdc-button mdc-button--raised mat-mdc-raised-button btn-brand-ash mat-mdc-button-disabled mat-unthemed mat-mdc-button-base">…</button>
+  - attempting click action
+    2 × waiting for element to be visible, enabled and stable
+      - element is not enabled
+    - retrying click action
+    - waiting 20ms
+    2 × waiting for element to be visible, enabled and stable
+      - element is not enabled
+    - retrying click action
+      - waiting 100ms
+    70 × waiting for element to be visible, enabled and stable
+       - element is not enabled
+     - retrying click action
+       - waiting 500ms
+
+[2025-12-11 07:36:45,791] ERROR [vfs_bot.py:205] Failed to register and activate account
+[2025-12-11 07:36:45,822] INFO [vfs_bot.py:267] Stopped profile cdd06ca8-3c4a-4b1a-96f4-f493aa654f31
+[2025-12-11 07:36:45,914] INFO [run_vfs_bot.py:317] الانتظار 36 ثانية قبل المحاولة التالية...
+[2025-12-11 07:36:48,925] INFO [run_vfs_bot.py:326] تم إيقاف البوت بواسطة المستخدم
+[2025-12-11 07:36:51,102] INFO [run_vfs_bot.py:294] المحاولة رقم 1
+[2025-12-11 07:36:51,105] INFO [vfs_bot.py:135] Starting VFS Bot for AE-PT
+[2025-12-11 07:36:52,028] INFO [vfs_bot.py:524] Creating new GPM profile...
+[2025-12-11 07:36:52,030] INFO [vfs_bot.py:1154] Creating new Chrome profile with name: VFS_Bot_20251211_073652
+[2025-12-11 07:36:52,032] INFO [proxy_manager.py:25] Loaded 30 proxies from proxies.txt
+[2025-12-11 07:36:52,032] INFO [vfs_bot.py:1454] Using proxy from file: p.webshare.io:80:topqdsqw-AE-1...
+[2025-12-11 07:36:52,032] INFO [vfs_bot.py:1159] Applying proxy to new GPM profile
+[2025-12-11 07:36:52,039] WARNING [vfs_bot.py:1170] Could not find Chrome versions, will let GPM choose automatically
+[2025-12-11 07:36:52,040] INFO [vfs_bot.py:1204] Creating browser profile with specified settings (Chrome auto, Windows 11, CPU: 4, Memory: 8GB)
+[2025-12-11 07:36:52,040] INFO [vfs_bot.py:1207] Attempting to create Chrome profile with specified settings...
+[2025-12-11 07:36:52,262] INFO [vfs_bot.py:1231] ✅ Successfully created and saved Chrome profile 'VFS_Bot_20251211_073652' (ID: 3bce62b7-2d0f-4ed6-8c1e-fb1fd15ff1ff) with specified settings (no proxy)
+[2025-12-11 07:36:54,300] INFO [vfs_bot.py:1239] ✅ Profile 3bce62b7-2d0f-4ed6-8c1e-fb1fd15ff1ff verified in GPM
+[2025-12-11 07:36:54,300] INFO [vfs_bot.py:535] Starting profile 3bce62b7-2d0f-4ed6-8c1e-fb1fd15ff1ff via GPM API...
+[2025-12-11 07:36:55,924] INFO [vfs_bot.py:635] Extracted remote address: 127.0.0.1:58530, normalized to: http://127.0.0.1:58530 (Browser: chromium)
+[2025-12-11 07:36:55,950] INFO [vfs_bot.py:639] Waiting 8s for chromium browser to start...
+[2025-12-11 07:37:10,129] INFO [vfs_bot.py:441] Using existing browser context
+[2025-12-11 07:37:10,139] INFO [vfs_bot.py:943] ✅ Connected via Chromium CDP: http://127.0.0.1:58530
+[2025-12-11 07:37:10,139] INFO [vfs_bot.py:686] ✅ Successfully connected to GPM profile 3bce62b7-2d0f-4ed6-8c1e-fb1fd15ff1ff via Chromium
+[2025-12-11 07:37:10,275] INFO [vfs_bot.py:200] Registering new account...
+[2025-12-11 07:37:10,297] INFO [vfs_bot.py:1532] ✓ Generated valid password (len=14, attempt=1): 49*TXMV2mQr!Bb
+[2025-12-11 07:37:10,302] INFO [vfs_bot.py:1600] Navigating to registration page: https://visa.vfsglobal.com/are/en/prt/register
+[2025-12-11 07:37:10,303] INFO [vfs_bot.py:1604] Visiting main page first to establish session...
+[2025-12-11 07:37:21,299] INFO [vfs_bot.py:1696] Waiting for page to fully load...
+[2025-12-11 07:37:49,439] INFO [vfs_bot.py:1706] Checking for cookie banner (checking every 3 seconds for 60 seconds)...
+[2025-12-11 07:38:08,477] INFO [vfs_bot.py:1741] ✅ Cookie banner detected (attempt 7/20)
+[2025-12-11 07:38:09,012] INFO [vfs_bot.py:1757] ✅ Cookies accepted successfully
+[2025-12-11 07:38:09,013] INFO [vfs_bot.py:1762] Waiting 5.7 seconds after accepting cookies...
+[2025-12-11 07:38:16,750] INFO [vfs_bot.py:1792] Filling registration form with email: xgdlwods@storage-te.com
+[2025-12-11 07:38:16,756] INFO [vfs_bot.py:1816] ✅ Found email input field using selector: input[id="inputEmail"]
+[2025-12-11 07:38:49,273] INFO [run_vfs_bot.py:326] تم إيقاف البوت بواسطة المستخدم
+[2025-12-11 07:38:49,304] ERROR [base_events.py:1875] Future exception was never retrieved
+future: <Future finished exception=TargetClosedError('Target page, context or browser has been closed')>
+playwright._impl._errors.TargetClosedError: Target page, context or browser has been closed
+[2025-12-11 07:38:49,306] ERROR [base_events.py:1875] Future exception was never retrieved
+future: <Future finished exception=TargetClosedError('Target page, context or browser has been closed')>
+playwright._impl._errors.TargetClosedError: Target page, context or browser has been closed
+[2025-12-11 07:38:51,276] INFO [run_vfs_bot.py:294] المحاولة رقم 1
+[2025-12-11 07:38:51,289] INFO [vfs_bot.py:135] Starting VFS Bot for AE-PT
+[2025-12-11 07:38:52,063] INFO [vfs_bot.py:524] Creating new GPM profile...
+[2025-12-11 07:38:52,065] INFO [vfs_bot.py:1154] Creating new Chrome profile with name: VFS_Bot_20251211_073852
+[2025-12-11 07:38:52,067] INFO [proxy_manager.py:25] Loaded 30 proxies from proxies.txt
+[2025-12-11 07:38:52,067] INFO [vfs_bot.py:1454] Using proxy from file: p.webshare.io:80:topqdsqw-AE-2...
+[2025-12-11 07:38:52,067] INFO [vfs_bot.py:1159] Applying proxy to new GPM profile
+[2025-12-11 07:38:52,113] WARNING [vfs_bot.py:1170] Could not find Chrome versions, will let GPM choose automatically
+[2025-12-11 07:38:52,113] INFO [vfs_bot.py:1204] Creating browser profile with specified settings (Chrome auto, Windows 11, CPU: 4, Memory: 8GB)
+[2025-12-11 07:38:52,114] INFO [vfs_bot.py:1207] Attempting to create Chrome profile with specified settings...
+[2025-12-11 07:38:52,263] INFO [vfs_bot.py:1231] ✅ Successfully created and saved Chrome profile 'VFS_Bot_20251211_073852' (ID: 98c6afe9-a62c-4aec-ad38-57466b8e4211) with specified settings (no proxy)
+[2025-12-11 07:38:54,268] INFO [vfs_bot.py:1239] ✅ Profile 98c6afe9-a62c-4aec-ad38-57466b8e4211 verified in GPM
+[2025-12-11 07:38:54,269] INFO [vfs_bot.py:535] Starting profile 98c6afe9-a62c-4aec-ad38-57466b8e4211 via GPM API...
+[2025-12-11 07:38:56,075] INFO [vfs_bot.py:635] Extracted remote address: 127.0.0.1:49933, normalized to: http://127.0.0.1:49933 (Browser: chromium)
+[2025-12-11 07:38:56,077] INFO [vfs_bot.py:639] Waiting 8s for chromium browser to start...
+[2025-12-11 07:39:10,261] INFO [vfs_bot.py:441] Using existing browser context
+[2025-12-11 07:39:10,262] INFO [vfs_bot.py:943] ✅ Connected via Chromium CDP: http://127.0.0.1:49933
+[2025-12-11 07:39:10,262] INFO [vfs_bot.py:686] ✅ Successfully connected to GPM profile 98c6afe9-a62c-4aec-ad38-57466b8e4211 via Chromium
+[2025-12-11 07:39:10,430] INFO [vfs_bot.py:200] Registering new account...
+[2025-12-11 07:39:10,436] INFO [vfs_bot.py:1532] ✓ Generated valid password (len=9, attempt=1): **Gb&2RD2
+[2025-12-11 07:39:10,437] INFO [vfs_bot.py:1600] Navigating to registration page: https://visa.vfsglobal.com/are/en/prt/register
+[2025-12-11 07:39:10,437] INFO [vfs_bot.py:1604] Visiting main page first to establish session...
+[2025-12-11 07:39:24,060] INFO [vfs_bot.py:1696] Waiting for page to fully load...
+[2025-12-11 07:39:41,563] INFO [vfs_bot.py:1706] Checking for cookie banner (checking every 3 seconds for 60 seconds)...
+[2025-12-11 07:39:50,187] INFO [vfs_bot.py:1741] ✅ Cookie banner detected (attempt 3/20)
+[2025-12-11 07:39:50,666] INFO [vfs_bot.py:1757] ✅ Cookies accepted successfully
+[2025-12-11 07:39:50,666] INFO [vfs_bot.py:1762] Waiting 5.7 seconds after accepting cookies...
+[2025-12-11 07:39:58,034] INFO [vfs_bot.py:1792] Filling registration form with email: ldlbjaiv@storage-te.com
+[2025-12-11 07:39:58,040] INFO [vfs_bot.py:1816] ✅ Found email input field using selector: input[id="inputEmail"]
+[2025-12-11 07:40:43,094] WARNING [vfs_bot.py:1854] Error filling email: Locator.click: Timeout 45000ms exceeded.
+Call log:
+  - waiting for locator("input[id=\"inputEmail\"]").first
+    - locator resolved to <input matinput="" type="text" required="" id="inputEmail" autocomplete="off" aria-required="true" formcontrolname="emailid" placeholder="jane.doe@email.com" class="mat-mdc-input-element ot-form-control ng-untouched ng-pristine ng-invalid mat-mdc-form-field-input-control mdc-text-field__input cdk-text-field-autofill-monitored"/>
+  - attempting click action
+    2 × waiting for element to be visible, enabled and stable
+      - element is visible, enabled and stable
+      - scrolling into view if needed
+      - done scrolling
+      - <div _ngcontent-ng-c2643326188="" class="ngx-overlay loading-foreground">…</div> from <ngx-ui-loader _nghost-ng-c2643326188="">…</ngx-ui-loader> subtree intercepts pointer events
+    - retrying click action
+    - waiting 20ms
+    2 × waiting for element to be visible, enabled and stable
+      - element is visible, enabled and stable
+      - scrolling into view if needed
+      - done scrolling
+      - <div _ngcontent-ng-c2643326188="" class="ngx-overlay loading-foreground">…</div> from <ngx-ui-loader _nghost-ng-c2643326188="">…</ngx-ui-loader> subtree intercepts pointer events
+    - retrying click action
+      - waiting 100ms
+    21 × waiting for element to be visible, enabled and stable
+       - element is visible, enabled and stable
+       - scrolling into view if needed
+       - done scrolling
+       - <div _ngcontent-ng-c2643326188="" class="ngx-overlay loading-foreground">…</div> from <ngx-ui-loader _nghost-ng-c2643326188="">…</ngx-ui-loader> subtree intercepts pointer events
+     - retrying click action
+       - waiting 500ms
+    - waiting for element to be visible, enabled and stable
+    - element is not stable
+  50 × retrying click action
+       - waiting 500ms
+       - waiting for element to be visible, enabled and stable
+       - element is visible, enabled and stable
+       - scrolling into view if needed
+       - done scrolling
+       - <div _ngcontent-ng-c2643326188="" class="ngx-overlay loading-foreground">…</div> from <ngx-ui-loader _nghost-ng-c2643326188="">…</ngx-ui-loader> subtree intercepts pointer events
+  - retrying click action
+    - waiting 500ms
+, trying alternative method...
+[2025-12-11 07:41:28,764] WARNING [vfs_bot.py:1893] Error typing password: Locator.click: Timeout 45000ms exceeded.
+Call log:
+  - waiting for locator("input[formcontrolname=\"password\"]").first
+    - locator resolved to <input matinput="" required="" id="password" type="password" autocomplete="off" aria-required="true" placeholder="**********" formcontrolname="password" class="mat-mdc-input-element ng-untouched ng-pristine ng-invalid mat-mdc-form-field-input-control mdc-text-field__input cdk-text-field-autofill-monitored"/>
+  - attempting click action
+    2 × waiting for element to be visible, enabled and stable
+      - element is visible, enabled and stable
+      - scrolling into view if needed
+      - done scrolling
+      - <div _ngcontent-ng-c2643326188="" class="ngx-overlay loading-foreground">…</div> from <ngx-ui-loader _nghost-ng-c2643326188="">…</ngx-ui-loader> subtree intercepts pointer events
+    - retrying click action
+    - waiting 20ms
+    2 × waiting for element to be visible, enabled and stable
+      - element is visible, enabled and stable
+      - scrolling into view if needed
+      - done scrolling
+      - <div _ngcontent-ng-c2643326188="" class="ngx-overlay loading-foreground">…</div> from <ngx-ui-loader _nghost-ng-c2643326188="">…</ngx-ui-loader> subtree intercepts pointer events
+    - retrying click action
+      - waiting 100ms
+    34 × waiting for element to be visible, enabled and stable
+       - element is visible, enabled and stable
+       - scrolling into view if needed
+       - done scrolling
+       - <div _ngcontent-ng-c2643326188="" class="ngx-overlay loading-foreground">…</div> from <ngx-ui-loader _nghost-ng-c2643326188="">…</ngx-ui-loader> subtree intercepts pointer events
+     - retrying click action
+       - waiting 500ms
+    9 × waiting for element to be visible, enabled and stable
+      - element is visible, enabled and stable
+      - scrolling into view if needed
+      - done scrolling
+      - <div _ngcontent-ng-c2643326188="" class="sk-ball-spin-clockwise">…</div> from <ngx-ui-loader _nghost-ng-c2643326188="">…</ngx-ui-loader> subtree intercepts pointer events
+    - retrying click action
+      - waiting 500ms
+      - waiting for element to be visible, enabled and stable
+      - element is visible, enabled and stable
+      - scrolling into view if needed
+      - done scrolling
+      - <div _ngcontent-ng-c2643326188="" class="ngx-overlay loading-foreground">…</div> from <ngx-ui-loader _nghost-ng-c2643326188="">…</ngx-ui-loader> subtree intercepts pointer events
+    - retrying click action
+      - waiting 500ms
+      - waiting for element to be visible, enabled and stable
+      - element is visible, enabled and stable
+      - scrolling into view if needed
+      - done scrolling
+      - <div _ngcontent-ng-c2643326188="" class="ngx-overlay loading-foreground">…</div> from <ngx-ui-loader _nghost-ng-c2643326188="">…</ngx-ui-loader> subtree intercepts pointer events
+    - retrying click action
+      - waiting 500ms
+      - waiting for element to be visible, enabled and stable
+      - element is visible, enabled and stable
+      - scrolling into view if needed
+      - done scrolling
+      - <div _ngcontent-ng-c2643326188="" class="ngx-overlay loading-foreground">…</div> from <ngx-ui-loader _nghost-ng-c2643326188="">…</ngx-ui-loader> subtree intercepts pointer events
+    - retrying click action
+      - waiting 500ms
+    - waiting for element to be visible, enabled and stable
+    - element is visible, enabled and stable
+    - scrolling into view if needed
+    - done scrolling
+    - <div _ngcontent-ng-c2643326188="" class="sk-ball-spin-clockwise">…</div> from <ngx-ui-loader _nghost-ng-c2643326188="">…</ngx-ui-loader> subtree intercepts pointer events
+  2 × retrying click action
+      - waiting 500ms
+      - waiting for element to be visible, enabled and stable
+      - element is visible, enabled and stable
+      - scrolling into view if needed
+      - done scrolling
+      - <div _ngcontent-ng-c2643326188="" class="ngx-overlay loading-foreground">…</div> from <ngx-ui-loader _nghost-ng-c2643326188="">…</ngx-ui-loader> subtree intercepts pointer events
+  - retrying click action
+    - waiting 500ms
+, trying alternative method...
+[2025-12-11 07:42:07,658] INFO [vfs_bot.py:1934] Typing confirm password character by character...
+[2025-12-11 07:42:11,566] ERROR [vfs_bot.py:2200] ❌ Error during registration: cannot access local variable 'phone_number' where it is not associated with a value
+[2025-12-11 07:42:11,569] ERROR [vfs_bot.py:205] Failed to register and activate account
+[2025-12-11 07:42:11,600] INFO [vfs_bot.py:267] Stopped profile 98c6afe9-a62c-4aec-ad38-57466b8e4211
+[2025-12-11 07:42:11,671] INFO [run_vfs_bot.py:317] الانتظار 21 ثانية قبل المحاولة التالية...
+[2025-12-11 07:42:15,148] INFO [run_vfs_bot.py:326] تم إيقاف البوت بواسطة المستخدم
+[2025-12-11 07:42:50,920] INFO [run_vfs_bot.py:294] المحاولة رقم 1
+[2025-12-11 07:42:50,929] INFO [vfs_bot.py:135] Starting VFS Bot for AE-PT
+[2025-12-11 07:42:52,040] INFO [vfs_bot.py:524] Creating new GPM profile...
+[2025-12-11 07:42:52,042] INFO [vfs_bot.py:1154] Creating new Chrome profile with name: VFS_Bot_20251211_074252
+[2025-12-11 07:42:52,043] INFO [proxy_manager.py:25] Loaded 30 proxies from proxies.txt
+[2025-12-11 07:42:52,046] WARNING [vfs_bot.py:1498] ⚠️ No fast/valid proxy found, continuing without proxy.
+[2025-12-11 07:42:52,046] INFO [vfs_bot.py:1161] No proxy applied to GPM profile (file empty or invalid)
+[2025-12-11 07:42:52,058] WARNING [vfs_bot.py:1170] Could not find Chrome versions, will let GPM choose automatically
+[2025-12-11 07:42:52,059] INFO [vfs_bot.py:1204] Creating browser profile with specified settings (Chrome auto, Windows 11, CPU: 4, Memory: 8GB)
+[2025-12-11 07:42:52,060] INFO [vfs_bot.py:1207] Attempting to create Chrome profile with specified settings...
+[2025-12-11 07:42:52,223] INFO [vfs_bot.py:1231] ✅ Successfully created and saved Chrome profile 'VFS_Bot_20251211_074252' (ID: d3c4772a-d91a-4dee-bb07-a681e4e234e6) with specified settings (no proxy)
+[2025-12-11 07:42:54,228] INFO [vfs_bot.py:1239] ✅ Profile d3c4772a-d91a-4dee-bb07-a681e4e234e6 verified in GPM
+[2025-12-11 07:42:54,228] INFO [vfs_bot.py:535] Starting profile d3c4772a-d91a-4dee-bb07-a681e4e234e6 via GPM API...
+[2025-12-11 07:42:54,797] INFO [vfs_bot.py:635] Extracted remote address: 127.0.0.1:60328, normalized to: http://127.0.0.1:60328 (Browser: chromium)
+[2025-12-11 07:42:54,803] INFO [vfs_bot.py:639] Waiting 8s for chromium browser to start...
+[2025-12-11 07:43:08,901] INFO [vfs_bot.py:441] Using existing browser context
+[2025-12-11 07:43:08,902] INFO [vfs_bot.py:943] ✅ Connected via Chromium CDP: http://127.0.0.1:60328
+[2025-12-11 07:43:08,902] INFO [vfs_bot.py:686] ✅ Successfully connected to GPM profile d3c4772a-d91a-4dee-bb07-a681e4e234e6 via Chromium
+[2025-12-11 07:43:08,997] INFO [vfs_bot.py:200] Registering new account...
+[2025-12-11 07:43:09,004] INFO [vfs_bot.py:1573] ✓ Generated valid password (len=12, attempt=1): @HpZxePl5@5m
+[2025-12-11 07:43:09,004] INFO [vfs_bot.py:1641] Navigating to registration page: https://visa.vfsglobal.com/are/en/prt/register
+[2025-12-11 07:43:09,005] INFO [vfs_bot.py:1645] Visiting main page first to establish session...
+[2025-12-11 07:43:11,805] WARNING [vfs_bot.py:1706] ⚠️ 403201 error detected (attempt 1/3), trying alternative approach...
+[2025-12-11 07:43:17,918] ERROR [vfs_bot.py:2241] ❌ Error during registration: Page.wait_for_timeout: Target page, context or browser has been closed
+[2025-12-11 07:43:17,922] ERROR [vfs_bot.py:205] Failed to register and activate account
+[2025-12-11 07:43:18,103] INFO [vfs_bot.py:267] Stopped profile d3c4772a-d91a-4dee-bb07-a681e4e234e6
+[2025-12-11 07:43:18,228] INFO [run_vfs_bot.py:317] الانتظار 39 ثانية قبل المحاولة التالية...
+[2025-12-11 07:43:19,295] INFO [run_vfs_bot.py:326] تم إيقاف البوت بواسطة المستخدم
+[2025-12-11 07:43:20,950] INFO [run_vfs_bot.py:294] المحاولة رقم 1
+[2025-12-11 07:43:20,956] INFO [vfs_bot.py:135] Starting VFS Bot for AE-PT
+[2025-12-11 07:43:21,641] INFO [vfs_bot.py:524] Creating new GPM profile...
+[2025-12-11 07:43:21,642] INFO [vfs_bot.py:1154] Creating new Chrome profile with name: VFS_Bot_20251211_074321
+[2025-12-11 07:43:21,643] INFO [proxy_manager.py:25] Loaded 30 proxies from proxies.txt
+[2025-12-11 07:43:21,646] WARNING [vfs_bot.py:1498] ⚠️ No fast/valid proxy found, continuing without proxy.
+[2025-12-11 07:43:21,646] INFO [vfs_bot.py:1161] No proxy applied to GPM profile (file empty or invalid)
+[2025-12-11 07:43:21,653] WARNING [vfs_bot.py:1170] Could not find Chrome versions, will let GPM choose automatically
+[2025-12-11 07:43:21,653] INFO [vfs_bot.py:1204] Creating browser profile with specified settings (Chrome auto, Windows 11, CPU: 4, Memory: 8GB)
+[2025-12-11 07:43:21,653] INFO [vfs_bot.py:1207] Attempting to create Chrome profile with specified settings...
+[2025-12-11 07:43:21,783] INFO [vfs_bot.py:1231] ✅ Successfully created and saved Chrome profile 'VFS_Bot_20251211_074321' (ID: c54392c7-4c2e-4cf9-800b-940d90f80635) with specified settings (no proxy)
+[2025-12-11 07:43:23,786] INFO [vfs_bot.py:1239] ✅ Profile c54392c7-4c2e-4cf9-800b-940d90f80635 verified in GPM
+[2025-12-11 07:43:23,787] INFO [vfs_bot.py:535] Starting profile c54392c7-4c2e-4cf9-800b-940d90f80635 via GPM API...
+[2025-12-11 07:43:24,124] INFO [vfs_bot.py:635] Extracted remote address: 127.0.0.1:57491, normalized to: http://127.0.0.1:57491 (Browser: chromium)
+[2025-12-11 07:43:24,130] INFO [vfs_bot.py:639] Waiting 8s for chromium browser to start...
+[2025-12-11 07:43:38,255] INFO [vfs_bot.py:441] Using existing browser context
+[2025-12-11 07:43:38,260] INFO [vfs_bot.py:943] ✅ Connected via Chromium CDP: http://127.0.0.1:57491
+[2025-12-11 07:43:38,260] INFO [vfs_bot.py:686] ✅ Successfully connected to GPM profile c54392c7-4c2e-4cf9-800b-940d90f80635 via Chromium
+[2025-12-11 07:43:38,358] INFO [vfs_bot.py:200] Registering new account...
+[2025-12-11 07:43:38,406] INFO [vfs_bot.py:1573] ✓ Generated valid password (len=13, attempt=1): ya?DM?1m0jgI6
+[2025-12-11 07:43:38,406] INFO [vfs_bot.py:1641] Navigating to registration page: https://visa.vfsglobal.com/are/en/prt/register
+[2025-12-11 07:43:38,407] INFO [vfs_bot.py:1645] Visiting main page first to establish session...
+[2025-12-11 07:43:40,838] WARNING [vfs_bot.py:1706] ⚠️ 403201 error detected (attempt 1/3), trying alternative approach...
+[2025-12-11 07:43:49,604] WARNING [vfs_bot.py:1706] ⚠️ 403201 error detected (attempt 2/3), trying alternative approach...
+[2025-12-11 07:43:56,229] ERROR [vfs_bot.py:2280] ❌ Error during registration: Page.wait_for_timeout: Target page, context or browser has been closed
+[2025-12-11 07:43:56,232] ERROR [vfs_bot.py:205] Failed to register and activate account
+[2025-12-11 07:43:56,261] INFO [vfs_bot.py:267] Stopped profile c54392c7-4c2e-4cf9-800b-940d90f80635
+[2025-12-11 07:43:56,511] INFO [run_vfs_bot.py:317] الانتظار 50 ثانية قبل المحاولة التالية...
+[2025-12-11 07:43:57,114] INFO [run_vfs_bot.py:326] تم إيقاف البوت بواسطة المستخدم
+[2025-12-11 07:51:50,923] INFO [run_vfs_bot.py:294] المحاولة رقم 1
+[2025-12-11 07:51:50,928] INFO [vfs_bot.py:135] Starting VFS Bot for AE-PT
+[2025-12-11 07:51:51,579] INFO [vfs_bot.py:524] Creating new GPM profile...
+[2025-12-11 07:51:51,580] INFO [vfs_bot.py:1154] Creating new Chrome profile with name: VFS_Bot_20251211_075151
+[2025-12-11 07:51:51,582] INFO [proxy_manager.py:25] Loaded 30 proxies from proxies.txt
+[2025-12-11 07:51:51,584] WARNING [vfs_bot.py:1498] ⚠️ No fast/valid proxy found, continuing without proxy.
+[2025-12-11 07:51:51,585] INFO [vfs_bot.py:1161] No proxy applied to GPM profile (file empty or invalid)
+[2025-12-11 07:51:51,592] WARNING [vfs_bot.py:1170] Could not find Chrome versions, will let GPM choose automatically
+[2025-12-11 07:51:51,592] INFO [vfs_bot.py:1204] Creating browser profile with specified settings (Chrome auto, Windows 11, CPU: 4, Memory: 8GB)
+[2025-12-11 07:51:51,592] INFO [vfs_bot.py:1207] Attempting to create Chrome profile with specified settings...
+[2025-12-11 07:51:51,748] INFO [vfs_bot.py:1231] ✅ Successfully created and saved Chrome profile 'VFS_Bot_20251211_075151' (ID: c5211721-5c6f-4a0e-8505-fdcc8e37f8b0) with specified settings (no proxy)
+[2025-12-11 07:51:53,754] INFO [vfs_bot.py:1239] ✅ Profile c5211721-5c6f-4a0e-8505-fdcc8e37f8b0 verified in GPM
+[2025-12-11 07:51:53,754] INFO [vfs_bot.py:535] Starting profile c5211721-5c6f-4a0e-8505-fdcc8e37f8b0 via GPM API...
+[2025-12-11 07:51:54,066] INFO [vfs_bot.py:635] Extracted remote address: 127.0.0.1:65209, normalized to: http://127.0.0.1:65209 (Browser: chromium)
+[2025-12-11 07:51:54,066] INFO [vfs_bot.py:639] Waiting 8s for chromium browser to start...
+[2025-12-11 07:52:08,307] INFO [vfs_bot.py:441] Using existing browser context
+[2025-12-11 07:52:08,307] INFO [vfs_bot.py:943] ✅ Connected via Chromium CDP: http://127.0.0.1:65209
+[2025-12-11 07:52:08,307] INFO [vfs_bot.py:686] ✅ Successfully connected to GPM profile c5211721-5c6f-4a0e-8505-fdcc8e37f8b0 via Chromium
+[2025-12-11 07:52:08,416] INFO [vfs_bot.py:200] Registering new account...
+[2025-12-11 07:52:08,428] INFO [vfs_bot.py:1573] ✓ Generated valid password (len=15, attempt=1): PzC#8w0$O$Su&r8
+[2025-12-11 07:52:08,432] INFO [vfs_bot.py:1641] Navigating to registration page: https://visa.vfsglobal.com/are/en/prt/register
+[2025-12-11 07:52:08,433] INFO [vfs_bot.py:1645] Visiting main page first to establish session...
+[2025-12-11 07:52:11,054] WARNING [vfs_bot.py:1706] ⚠️ 403201 error detected (attempt 1/3), trying alternative approach...
+[2025-12-11 07:52:18,794] WARNING [vfs_bot.py:1706] ⚠️ 403201 error detected (attempt 2/3), trying alternative approach...
+[2025-12-11 07:52:27,668] WARNING [vfs_bot.py:1706] ⚠️ 403201 error detected (attempt 3/3), trying alternative approach...
+[2025-12-11 07:52:35,575] INFO [vfs_bot.py:1737] Waiting for page to fully load...
+[2025-12-11 07:52:38,428] INFO [vfs_bot.py:1747] Checking for cookie banner (checking every 3 seconds for 60 seconds)...
+[2025-12-11 07:52:59,482] INFO [run_vfs_bot.py:326] تم إيقاف البوت بواسطة المستخدم
+[2025-12-11 07:52:59,506] ERROR [base_events.py:1875] Future exception was never retrieved
+future: <Future finished exception=TargetClosedError('Target page, context or browser has been closed')>
+playwright._impl._errors.TargetClosedError: Target page, context or browser has been closed
+[2025-12-11 07:52:59,507] ERROR [base_events.py:1875] Future exception was never retrieved
+future: <Future finished exception=TargetClosedError('Target page, context or browser has been closed')>
+playwright._impl._errors.TargetClosedError: Target page, context or browser has been closed
+[2025-12-11 07:53:01,401] INFO [run_vfs_bot.py:294] المحاولة رقم 1
+[2025-12-11 07:53:01,421] INFO [vfs_bot.py:135] Starting VFS Bot for AE-PT
+[2025-12-11 07:53:02,480] INFO [vfs_bot.py:524] Creating new GPM profile...
+[2025-12-11 07:53:02,481] INFO [vfs_bot.py:1154] Creating new Chrome profile with name: VFS_Bot_20251211_075302
+[2025-12-11 07:53:02,482] INFO [proxy_manager.py:25] Loaded 30 proxies from proxies.txt
+[2025-12-11 07:53:11,532] INFO [vfs_bot.py:1514] Using proxy from file (latency≈1.54s): socks5://p.webshare.io:80:topq...
+[2025-12-11 07:53:11,534] INFO [vfs_bot.py:1159] Applying proxy to new GPM profile
+[2025-12-11 07:53:11,555] WARNING [vfs_bot.py:1170] Could not find Chrome versions, will let GPM choose automatically
+[2025-12-11 07:53:11,556] INFO [vfs_bot.py:1204] Creating browser profile with specified settings (Chrome auto, Windows 11, CPU: 4, Memory: 8GB)
+[2025-12-11 07:53:11,556] INFO [vfs_bot.py:1207] Attempting to create Chrome profile with specified settings...
+[2025-12-11 07:53:11,688] INFO [vfs_bot.py:1231] ✅ Successfully created and saved Chrome profile 'VFS_Bot_20251211_075302' (ID: 57bc4d08-5f4b-4f64-8356-12120f45bedf) with specified settings (no proxy)
+[2025-12-11 07:53:13,709] INFO [vfs_bot.py:1239] ✅ Profile 57bc4d08-5f4b-4f64-8356-12120f45bedf verified in GPM
+[2025-12-11 07:53:13,738] INFO [vfs_bot.py:535] Starting profile 57bc4d08-5f4b-4f64-8356-12120f45bedf via GPM API...
+[2025-12-11 07:53:14,920] INFO [vfs_bot.py:635] Extracted remote address: 127.0.0.1:51283, normalized to: http://127.0.0.1:51283 (Browser: chromium)
+[2025-12-11 07:53:14,929] INFO [vfs_bot.py:639] Waiting 8s for chromium browser to start...
+[2025-12-11 07:53:29,097] INFO [vfs_bot.py:441] Using existing browser context
+[2025-12-11 07:53:29,097] INFO [vfs_bot.py:943] ✅ Connected via Chromium CDP: http://127.0.0.1:51283
+[2025-12-11 07:53:29,101] INFO [vfs_bot.py:686] ✅ Successfully connected to GPM profile 57bc4d08-5f4b-4f64-8356-12120f45bedf via Chromium
+[2025-12-11 07:53:29,221] INFO [vfs_bot.py:200] Registering new account...
+[2025-12-11 07:53:29,228] INFO [vfs_bot.py:1592] ✓ Generated valid password (len=15, attempt=1): 3!AD$y$JJ&m0?Ji
+[2025-12-11 07:53:29,228] INFO [vfs_bot.py:1660] Navigating to registration page: https://visa.vfsglobal.com/are/en/prt/register
+[2025-12-11 07:53:29,229] INFO [vfs_bot.py:1664] Visiting main page first to establish session...
+[2025-12-11 07:53:35,333] INFO [vfs_bot.py:1756] Waiting for page to fully load...
+[2025-12-11 07:53:41,001] INFO [vfs_bot.py:1766] Checking for cookie banner (checking every 3 seconds for 60 seconds)...
+[2025-12-11 07:53:47,181] INFO [vfs_bot.py:1801] ✅ Cookie banner detected (attempt 2/20)
+[2025-12-11 07:53:48,102] INFO [vfs_bot.py:1817] ✅ Cookies accepted successfully
+[2025-12-11 07:53:48,102] INFO [vfs_bot.py:1822] Waiting 7.3 seconds after accepting cookies...
+[2025-12-11 07:53:57,379] INFO [vfs_bot.py:1852] Filling registration form with email: rkwdzjof@storage-te.com
+[2025-12-11 07:53:57,385] INFO [vfs_bot.py:1876] ✅ Found email input field using selector: input[id="inputEmail"]
+[2025-12-11 07:54:00,018] INFO [vfs_bot.py:1987] Typing password character by character...
+[2025-12-11 07:54:03,581] INFO [vfs_bot.py:2033] Typing confirm password character by character...
+[2025-12-11 07:54:07,702] ERROR [vfs_bot.py:2299] ❌ Error during registration: cannot access local variable 'phone_number' where it is not associated with a value
+[2025-12-11 07:54:07,703] ERROR [vfs_bot.py:205] Failed to register and activate account
+[2025-12-11 07:54:07,742] INFO [vfs_bot.py:267] Stopped profile 57bc4d08-5f4b-4f64-8356-12120f45bedf
+[2025-12-11 07:54:07,803] INFO [run_vfs_bot.py:317] الانتظار 37 ثانية قبل المحاولة التالية...
+[2025-12-11 07:54:40,794] INFO [run_vfs_bot.py:326] تم إيقاف البوت بواسطة المستخدم
+[2025-12-11 07:55:19,764] INFO [run_vfs_bot.py:294] المحاولة رقم 1
+[2025-12-11 07:55:19,768] INFO [vfs_bot.py:135] Starting VFS Bot for AE-PT
+[2025-12-11 07:55:21,042] INFO [vfs_bot.py:524] Creating new GPM profile...
+[2025-12-11 07:55:21,043] INFO [vfs_bot.py:1154] Creating new Chrome profile with name: VFS_Bot_20251211_075521
+[2025-12-11 07:55:21,044] INFO [proxy_manager.py:25] Loaded 30 proxies from proxies.txt
+[2025-12-11 07:55:29,223] INFO [vfs_bot.py:1514] Using proxy from file (latency≈1.50s): socks5://p.webshare.io:80:topq...
+[2025-12-11 07:55:29,226] INFO [vfs_bot.py:1159] Applying proxy to new GPM profile
+[2025-12-11 07:55:29,276] WARNING [vfs_bot.py:1170] Could not find Chrome versions, will let GPM choose automatically
+[2025-12-11 07:55:29,279] INFO [vfs_bot.py:1204] Creating browser profile with specified settings (Chrome auto, Windows 11, CPU: 4, Memory: 8GB)
+[2025-12-11 07:55:29,281] INFO [vfs_bot.py:1207] Attempting to create Chrome profile with specified settings...
+[2025-12-11 07:55:29,434] INFO [vfs_bot.py:1231] ✅ Successfully created and saved Chrome profile 'VFS_Bot_20251211_075521' (ID: ba0df695-b722-436b-b387-9e3a20510082) with specified settings (no proxy)
+[2025-12-11 07:55:31,441] INFO [vfs_bot.py:1239] ✅ Profile ba0df695-b722-436b-b387-9e3a20510082 verified in GPM
+[2025-12-11 07:55:31,441] INFO [vfs_bot.py:535] Starting profile ba0df695-b722-436b-b387-9e3a20510082 via GPM API...
+[2025-12-11 07:55:32,228] INFO [vfs_bot.py:635] Extracted remote address: 127.0.0.1:62570, normalized to: http://127.0.0.1:62570 (Browser: chromium)
+[2025-12-11 07:55:32,234] INFO [vfs_bot.py:639] Waiting 8s for chromium browser to start...
+[2025-12-11 07:55:46,507] INFO [vfs_bot.py:441] Using existing browser context
+[2025-12-11 07:55:46,512] INFO [vfs_bot.py:943] ✅ Connected via Chromium CDP: http://127.0.0.1:62570
+[2025-12-11 07:55:46,513] INFO [vfs_bot.py:686] ✅ Successfully connected to GPM profile ba0df695-b722-436b-b387-9e3a20510082 via Chromium
+[2025-12-11 07:55:46,622] INFO [vfs_bot.py:200] Registering new account...
+[2025-12-11 07:55:46,642] INFO [vfs_bot.py:1630] Using fixed password as requested: SoFa100200@@
+[2025-12-11 07:55:46,652] INFO [vfs_bot.py:1655] Generated UAE phone number: +971 577489807
+[2025-12-11 07:55:46,654] INFO [account_manager.py:48] Account saved: ydqvqyza@storage-te.com
+[2025-12-11 07:55:46,655] INFO [vfs_bot.py:1666] Created new account and saved: ydqvqyza@storage-te.com
+[2025-12-11 07:55:46,663] INFO [vfs_bot.py:1668] Navigating to registration page: https://visa.vfsglobal.com/are/en/prt/register
+[2025-12-11 07:55:46,663] INFO [vfs_bot.py:1672] Visiting main page first to establish session...
+[2025-12-11 07:55:57,241] INFO [vfs_bot.py:1764] Waiting for page to fully load...
+[2025-12-11 07:56:11,958] INFO [vfs_bot.py:1774] Checking for cookie banner (checking every 3 seconds for 60 seconds)...
+[2025-12-11 07:56:20,354] INFO [vfs_bot.py:1809] ✅ Cookie banner detected (attempt 3/20)
+[2025-12-11 07:56:21,450] INFO [vfs_bot.py:1825] ✅ Cookies accepted successfully
+[2025-12-11 07:56:21,450] INFO [vfs_bot.py:1830] Waiting 5.8 seconds after accepting cookies...
+[2025-12-11 07:56:29,125] INFO [vfs_bot.py:1860] Filling registration form with email: ydqvqyza@storage-te.com
+[2025-12-11 07:56:29,130] INFO [vfs_bot.py:1884] ✅ Found email input field using selector: input[id="inputEmail"]
+[2025-12-11 07:56:31,388] INFO [vfs_bot.py:1995] Typing password character by character...
+[2025-12-11 07:56:35,204] INFO [vfs_bot.py:2041] Typing confirm password character by character...
+[2025-12-11 07:56:39,163] INFO [vfs_bot.py:2085] Selected dial code: +971 using search text: (971)
+[2025-12-11 07:56:40,182] WARNING [vfs_bot.py:2101] Dial code +971 not found, trying Egypt(20) as fallback...
+[2025-12-11 07:56:41,843] INFO [vfs_bot.py:2117] Checking all required checkboxes...
+[2025-12-11 07:56:41,877] WARNING [vfs_bot.py:2189] Could not check Privacy Notice checkbox: Locator.is_checked: Error: Not a checkbox or radio button
+Call log:
+  - waiting for locator("mat-checkbox[formcontrolname=\"processPerDataAgreed\"]").first
+
+[2025-12-11 07:56:41,937] WARNING [vfs_bot.py:2189] Could not check Data Transfer checkbox: Locator.is_checked: Error: Not a checkbox or radio button
+Call log:
+  - waiting for locator("mat-checkbox[formcontrolname=\"intTransPerDataAgreed\"]").first
+
+[2025-12-11 07:56:41,970] WARNING [vfs_bot.py:2189] Could not check Terms & Conditions checkbox: Locator.is_checked: Error: Not a checkbox or radio button
+Call log:
+  - waiting for locator("mat-checkbox[formcontrolname=\"termAndConditionAgreed\"]").first
+
+[2025-12-11 07:56:42,539] INFO [vfs_bot.py:2223] ✓ All checkboxes are checked successfully
+[2025-12-11 07:56:42,539] INFO [vfs_bot.py:2228] Waiting for CAPTCHA/Turnstile to be solved...
+[2025-12-11 07:57:08,128] WARNING [vfs_bot.py:2246] Register button remained disabled, clicking anyway...
+[2025-12-11 07:57:53,152] ERROR [vfs_bot.py:2307] ❌ Error during registration: Locator.click: Timeout 45000ms exceeded.
+Call log:
+  - waiting for locator("button[type=\"submit\"]").first
+    - locator resolved to <button id="trigger" type="submit" disabled="true" mat-raised-button="" mat-ripple-loader-disabled="" mat-ripple-loader-uninitialized="" mat-ripple-loader-class-name="mat-mdc-button-ripple" class="btn mat-btn-lg btn-block btn-brand-orange ot-submit-button mdc-button mdc-button--raised mat-mdc-raised-button btn-brand-ash mat-mdc-button-disabled mat-unthemed mat-mdc-button-base">…</button>
+  - attempting click action
+    2 × waiting for element to be visible, enabled and stable
+      - element is not enabled
+    - retrying click action
+    - waiting 20ms
+    2 × waiting for element to be visible, enabled and stable
+      - element is not stable
+    - retrying click action
+      - waiting 100ms
+    - waiting for element to be visible, enabled and stable
+    - element is not stable
+  74 × retrying click action
+       - waiting 500ms
+       - waiting for element to be visible, enabled and stable
+       - element is not enabled
+  - retrying click action
+    - waiting 500ms
+
+[2025-12-11 07:57:53,159] ERROR [vfs_bot.py:205] Failed to register and activate account
+[2025-12-11 07:57:53,183] INFO [vfs_bot.py:267] Stopped profile ba0df695-b722-436b-b387-9e3a20510082
+[2025-12-11 07:57:53,213] INFO [run_vfs_bot.py:317] الانتظار 49 ثانية قبل المحاولة التالية...
+[2025-12-11 07:58:11,370] INFO [run_vfs_bot.py:326] تم إيقاف البوت بواسطة المستخدم
+[2025-12-11 08:00:03,720] INFO [run_vfs_bot.py:294] المحاولة رقم 1
+[2025-12-11 08:00:03,731] INFO [vfs_bot.py:143] Starting VFS Bot for AE-PT
+[2025-12-11 08:00:06,141] INFO [vfs_bot.py:535] Creating new GPM profile...
+[2025-12-11 08:00:06,164] INFO [vfs_bot.py:1165] Creating new Chrome profile with name: VFS_Bot_20251211_080006
+[2025-12-11 08:00:06,192] INFO [proxy_manager.py:25] Loaded 30 proxies from proxies.txt
+[2025-12-11 08:00:14,774] INFO [run_vfs_bot.py:326] تم إيقاف البوت بواسطة المستخدم
