@@ -25,27 +25,54 @@ def load_accounts() -> List[Dict]:
         return []
 
 
-def save_account(account_data: Dict) -> bool:
-    """حفظ حساب جديد في الملف"""
+def save_account(account_data: Dict, session_id: Optional[str] = None) -> bool:
+    """حفظ حساب جديد في الملف مع session_id منفصل لكل نافذة/جلسة"""
     try:
-        accounts = load_accounts()
+        import uuid
+        # إنشاء session_id فريد إذا لم يكن موجوداً
+        if not session_id:
+            session_id = str(uuid.uuid4())[:8]
         
-        # التحقق من عدم وجود حساب بنفس الإيميل
-        if any(acc.get('email') == account_data.get('email') for acc in accounts):
-            logging.warning(f"Account with email {account_data.get('email')} already exists")
+        # إضافة session_id إلى بيانات الحساب
+        account_data['session_id'] = session_id
+        
+        # حفظ في ملف منفصل لكل session
+        session_file = Path(f"accounts_{session_id}.json")
+        
+        # قراءة الحسابات الموجودة في ملف الجلسة
+        session_accounts = []
+        if session_file.exists():
+            try:
+                with open(session_file, 'r', encoding='utf-8') as f:
+                    session_accounts = json.load(f)
+                    if not isinstance(session_accounts, list):
+                        session_accounts = []
+            except Exception as e:
+                logging.warning(f"Failed to load session accounts: {e}")
+        
+        # التحقق من عدم وجود حساب بنفس الإيميل في نفس الجلسة
+        if any(acc.get('email') == account_data.get('email') for acc in session_accounts):
+            logging.warning(f"Account with email {account_data.get('email')} already exists in session {session_id}")
             return False
         
         # إضافة تاريخ الإنشاء
         account_data['created_at'] = datetime.now().isoformat()
         
-        accounts.append(account_data)
+        session_accounts.append(account_data)
         
-        # حفظ الملف
-        file_path = Path(ACCOUNTS_FILE)
-        with open(file_path, 'w', encoding='utf-8') as f:
-            json.dump(accounts, f, indent=2, ensure_ascii=False)
+        # حفظ ملف الجلسة
+        with open(session_file, 'w', encoding='utf-8') as f:
+            json.dump(session_accounts, f, indent=2, ensure_ascii=False)
         
-        logging.info(f"Account saved: {account_data.get('email')}")
+        # أيضاً حفظ في الملف الرئيسي للتوافق مع الكود القديم
+        accounts = load_accounts()
+        if not any(acc.get('email') == account_data.get('email') and acc.get('session_id') == session_id for acc in accounts):
+            accounts.append(account_data)
+            file_path = Path(ACCOUNTS_FILE)
+            with open(file_path, 'w', encoding='utf-8') as f:
+                json.dump(accounts, f, indent=2, ensure_ascii=False)
+        
+        logging.info(f"Account saved: {account_data.get('email')} (session: {session_id})")
         return True
     except Exception as e:
         logging.error(f"Failed to save account: {e}")
@@ -92,4 +119,51 @@ def update_account(email: str, updates: Dict) -> bool:
     except Exception as e:
         logging.error(f"Failed to update account: {e}")
         return False
+
+
+def get_latest_account(session_id: Optional[str] = None) -> Optional[Dict]:
+    """الحصول على آخر حساب تم إنشاؤه (الأحدث) - من نفس الجلسة إذا كان session_id محدداً"""
+    if session_id:
+        # البحث في ملف الجلسة المحدد
+        session_file = Path(f"accounts_{session_id}.json")
+        if session_file.exists():
+            try:
+                with open(session_file, 'r', encoding='utf-8') as f:
+                    session_accounts = json.load(f)
+                    if isinstance(session_accounts, list) and session_accounts:
+                        # ترتيب حسب تاريخ الإنشاء (الأحدث أولاً)
+                        sorted_accounts = sorted(
+                            session_accounts,
+                            key=lambda x: x.get('created_at', ''),
+                            reverse=True
+                        )
+                        return sorted_accounts[0] if sorted_accounts else None
+            except Exception as e:
+                logging.warning(f"Failed to load session accounts: {e}")
+    
+    # البحث في الملف الرئيسي
+    accounts = load_accounts()
+    if not accounts:
+        return None
+    
+    # إذا كان session_id محدداً، فلنبحث فقط في حسابات هذه الجلسة
+    if session_id:
+        session_accounts = [acc for acc in accounts if acc.get('session_id') == session_id]
+        if session_accounts:
+            sorted_accounts = sorted(
+                session_accounts,
+                key=lambda x: x.get('created_at', ''),
+                reverse=True
+            )
+            return sorted_accounts[0] if sorted_accounts else None
+        return None
+    
+    # ترتيب الحسابات حسب تاريخ الإنشاء (الأحدث أولاً)
+    sorted_accounts = sorted(
+        accounts,
+        key=lambda x: x.get('created_at', ''),
+        reverse=True
+    )
+    
+    return sorted_accounts[0] if sorted_accounts else None
 

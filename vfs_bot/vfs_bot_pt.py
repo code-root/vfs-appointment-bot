@@ -197,6 +197,45 @@ class VfsBotPt(VfsBot):
         elif "Abu" in initial_center or "abu" in initial_center.lower():
             centers_to_check = ["Abu Dhabi", "Dubai"]
         
+        # التحقق من الرابط الحالي والتأكد من أننا على صفحة المواعيد
+        current_url = page.url
+        target_urls = [
+            "https://visa.vfsglobal.com/are/en/prt/dashboard#/appointment-details",
+            "https://visa.vfsglobal.com/are/en/prt/application-detail"
+        ]
+        
+        # التحقق من أننا على إحدى الصفحات الصحيحة
+        is_on_correct_page = (
+            "#/appointment-details" in current_url and "dashboard" in current_url
+        ) or "application-detail" in current_url
+        
+        if not is_on_correct_page:
+            logging.info(f"📍 الرابط الحالي: {current_url}")
+            # محاولة الانتقال إلى الصفحات الصحيحة بالترتيب
+            navigation_success = False
+            for target_url in target_urls:
+                try:
+                    logging.info(f"🔄 محاولة الانتقال إلى: {target_url}")
+                    page.goto(target_url, wait_until="domcontentloaded", timeout=30000)
+                    page.wait_for_load_state("networkidle", timeout=20000)
+                    page.wait_for_timeout(2000)
+                    logging.info(f"✅ تم الانتقال إلى صفحة المواعيد بنجاح: {target_url}")
+                    navigation_success = True
+                    break
+                except Exception as nav_exc:
+                    logging.debug(f"⚠️ فشل الانتقال إلى {target_url}: {nav_exc}")
+                    continue
+            
+            if not navigation_success:
+                logging.warning("⚠️ فشل الانتقال إلى جميع صفحات المواعيد")
+        else:
+            logging.info(f"✅ الرابط الحالي صحيح: {current_url}")
+            # التأكد من أن الصفحة محملة بشكل صحيح
+            try:
+                page.wait_for_load_state("networkidle", timeout=10000)
+            except Exception:
+                pass
+        
         # التحقق من كل مركز
         for center_index, center_name in enumerate(centers_to_check):
             try:
@@ -205,21 +244,64 @@ class VfsBotPt(VfsBot):
                     logging.info(f"التحقق من مركز آخر: {center_name}")
                     # محاولة العودة إلى صفحة البداية
                     try:
-                        # البحث عن زر "Start New Booking" أو العودة للصفحة الرئيسية
+                        # التحقق من الرابط أولاً
+                        current_url = page.url
+                        is_on_correct_page = (
+                            "#/appointment-details" in current_url and "dashboard" in current_url
+                        ) or "application-detail" in current_url
+                        
+                        if not is_on_correct_page:
+                            # محاولة الانتقال إلى إحدى الصفحات الصحيحة
+                            for target_url in target_urls:
+                                try:
+                                    page.goto(target_url, wait_until="domcontentloaded", timeout=30000)
+                                    page.wait_for_timeout(2000)
+                                    break
+                                except Exception:
+                                    continue
+                        # البحث عن زر "Start New Booking"
                         start_booking_button = page.get_by_role("button", name="Start New Booking", timeout=5000)
                         start_booking_button.click(timeout=10000)
                         page.wait_for_timeout(1000)
                     except Exception:
                         # إذا لم نجد الزر، نحاول الانتقال مباشرة
                         logging.debug("محاولة الانتقال مباشرة لصفحة المواعيد")
-                        page.goto(page.url.split("#")[0] + "#/appointment-details", timeout=15000)
-                        page.wait_for_timeout(2000)
+                        for target_url in target_urls:
+                            try:
+                                page.goto(target_url, wait_until="domcontentloaded", timeout=15000)
+                                page.wait_for_timeout(2000)
+                                break
+                            except Exception:
+                                continue
                 else:
-                    # أول محاولة - النقر على "Start New Booking"
+                    # أول محاولة - التحقق من الرابط أولاً
                     logging.info(f"التحقق من مركز: {center_name}")
-                    start_booking_button = page.get_by_role("button", name="Start New Booking")
-                    start_booking_button.click(timeout=30000)
-                    page.wait_for_timeout(1000)
+                    current_url = page.url
+                    is_on_correct_page = (
+                        "#/appointment-details" in current_url and "dashboard" in current_url
+                    ) or "application-detail" in current_url
+                    
+                    if not is_on_correct_page:
+                        logging.info(f"🔄 الانتقال إلى صفحة المواعيد...")
+                        for target_url in target_urls:
+                            try:
+                                page.goto(target_url, wait_until="domcontentloaded", timeout=30000)
+                                page.wait_for_load_state("networkidle", timeout=20000)
+                                page.wait_for_timeout(2000)
+                                break
+                            except Exception:
+                                continue
+                    
+                    # محاولة النقر على "Start New Booking"
+                    try:
+                        start_booking_button = page.get_by_role("button", name="Start New Booking", timeout=5000)
+                        if start_booking_button.is_visible():
+                            start_booking_button.click(timeout=10000)
+                            page.wait_for_timeout(1000)
+                            logging.info("✅ تم النقر على 'Start New Booking'")
+                    except Exception:
+                        # لا مشكلة إذا لم نجد الزر - قد نكون بالفعل على الصفحة الصحيحة
+                        logging.debug("الزر 'Start New Booking' غير موجود - المتابعة مباشرة")
 
                 # Select Visa Centre (تقليل وقت الانتظار)
                 logging.info(f"Selecting visa center: {center_name}...")

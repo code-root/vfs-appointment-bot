@@ -43,7 +43,8 @@ def get_activation_link_from_email(
     imap_password: Optional[str] = None,
     sender: str = "donotreply@vfsglobal.com",
     subject_keyword: str = "Welcome",
-    timeout: int = 300
+    timeout: int = 300,
+    email_to: Optional[str] = None
 ) -> Optional[str]:
     """
     قراءة الإيميل من IMAP واستخراج رابط التفعيل
@@ -112,48 +113,54 @@ def get_activation_link_from_email(
                 time.sleep(10)
                 continue
             
-            # قراءة أحدث إيميل
-            latest_email_id = email_ids[-1]
-            status, msg_data = mail.fetch(latest_email_id, '(RFC822)')
-            
-            if status != 'OK':
-                logging.warning("Failed to fetch email")
-                mail.close()
-                mail.logout()
-                time.sleep(10)
-                continue
-            
-            email_body = msg_data[0][1]
-            email_message = email.message_from_bytes(email_body)
-            
-            # استخراج رابط التفعيل من محتوى الإيميل
+            # قراءة الإيميلات من الأحدث إلى الأقدم للبحث عن الإيميل المطلوب
             activation_link = None
-            
-            # البحث في النص العادي
-            if email_message.is_multipart():
-                for part in email_message.walk():
-                    content_type = part.get_content_type()
-                    if content_type == "text/html":
-                        body = part.get_payload(decode=True).decode('utf-8', errors='ignore')
-                        # البحث عن رابط التفعيل
-                        link_pattern = r'https://visa\.vfsglobal\.com/[^"\s]+activateemail[^"\s]+'
-                        matches = re.findall(link_pattern, body)
-                        if matches:
-                            activation_link = matches[0]
-                            break
-                    elif content_type == "text/plain":
-                        body = part.get_payload(decode=True).decode('utf-8', errors='ignore')
-                        link_pattern = r'https://visa\.vfsglobal\.com/[^"\s]+activateemail[^"\s]+'
-                        matches = re.findall(link_pattern, body)
-                        if matches:
-                            activation_link = matches[0]
-                            break
-            else:
-                body = email_message.get_payload(decode=True).decode('utf-8', errors='ignore')
-                link_pattern = r'https://visa\.vfsglobal\.com/[^"\s]+activateemail[^"\s]+'
-                matches = re.findall(link_pattern, body)
-                if matches:
-                    activation_link = matches[0]
+            for email_id in reversed(email_ids):
+                status, msg_data = mail.fetch(email_id, '(RFC822)')
+                
+                if status != 'OK':
+                    continue
+                
+                email_body = msg_data[0][1]
+                email_message = email.message_from_bytes(email_body)
+                
+                # إذا كان email_to محدداً، التحقق من أن الإيميل موجه لهذا العنوان
+                if email_to:
+                    to_addresses = email_message.get_all('To', [])
+                    if not any(email_to.lower() in str(addr).lower() for addr in to_addresses):
+                        # التحقق أيضاً في محتوى الإيميل (قد يكون في نص الرسالة)
+                        continue
+                
+                # استخراج رابط التفعيل من محتوى الإيميل
+                # البحث في النص العادي
+                if email_message.is_multipart():
+                    for part in email_message.walk():
+                        content_type = part.get_content_type()
+                        if content_type == "text/html":
+                            body = part.get_payload(decode=True).decode('utf-8', errors='ignore')
+                            # البحث عن رابط التفعيل
+                            link_pattern = r'https://visa\.vfsglobal\.com/[^"\s]+activateemail[^"\s]+'
+                            matches = re.findall(link_pattern, body)
+                            if matches:
+                                activation_link = matches[0]
+                                break
+                        elif content_type == "text/plain":
+                            body = part.get_payload(decode=True).decode('utf-8', errors='ignore')
+                            link_pattern = r'https://visa\.vfsglobal\.com/[^"\s]+activateemail[^"\s]+'
+                            matches = re.findall(link_pattern, body)
+                            if matches:
+                                activation_link = matches[0]
+                                break
+                else:
+                    body = email_message.get_payload(decode=True).decode('utf-8', errors='ignore')
+                    link_pattern = r'https://visa\.vfsglobal\.com/[^"\s]+activateemail[^"\s]+'
+                    matches = re.findall(link_pattern, body)
+                    if matches:
+                        activation_link = matches[0]
+                
+                # إذا وجدنا رابط التفعيل، نخرج من الحلقة
+                if activation_link:
+                    break
             
             mail.close()
             mail.logout()
@@ -162,7 +169,7 @@ def get_activation_link_from_email(
                 logging.info(f"Found activation link: {activation_link[:100]}...")
                 return activation_link
             else:
-                logging.warning("Activation link not found in email")
+                logging.warning("Activation link not found in emails")
                 time.sleep(10)
                 continue
                 

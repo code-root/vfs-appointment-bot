@@ -226,6 +226,10 @@ def main():
     # حد أقصى لعدد المحاولات (يمكنك تغييره)
     max_iterations = 100
     
+    # عدد النوافذ/البروفايلات التي تريد فتحها بشكل متوازي
+    # كل نافذة ستعمل بشكل مستقل للتحقق من الحجز
+    number_of_windows = 4  # قم بتغيير هذا الرقم حسب احتياجك (مثال: 3 نوافذ)
+    
     # ============================================
     # إعدادات GPM (GoLogin Profile Manager) - اختياري
     # ============================================
@@ -282,41 +286,101 @@ def main():
     args.appointment_params = appointment_params
     
     try:
-        iteration = 0
+        import time
+        import threading
+        from datetime import datetime, timedelta
+        
+        PROFILE_MAX_AGE_MINUTES = 20  # الحد الأقصى لعمر البروفايل: 20 دقيقة
         
         print(f"\n🚀 بدء تشغيل البوت...")
         print(f"البلد المصدر: {source_country_code}")
         print(f"البلد الوجهة: {destination_country_code}")
-        print(f"الحد الأقصى للمحاولات: {max_iterations}\n")
+        print(f"⏱️ مدة البروفايل: {PROFILE_MAX_AGE_MINUTES} دقيقة")
+        print(f"🔄 التحقق من الحجز: كل 5 ثواني")
+        print(f"🪟 عدد النوافذ: {number_of_windows}\n")
         
-        while iteration < max_iterations:
-            iteration += 1
-            logging.info(f"المحاولة رقم {iteration}")
-            print(f"\n{'='*50}")
-            print(f"المحاولة رقم {iteration}")
-            print(f"{'='*50}")
-            
-            # الحصول على البوت المناسب للبلد
-            vfs_bot = get_vfs_bot(source_country_code, destination_country_code)
-            
-            # تشغيل البوت والتحقق من المواعيد
-            appointment_found = vfs_bot.run(args)
-            
-            if appointment_found:
-                logging.info("تم العثور على موعد متاح! 🎉")
-                print("\n" + "="*50)
-                print("🎉 تم العثور على موعد متاح! 🎉")
-                print("="*50)
-                break
-            
-            # انتظار قبل المحاولة التالية (1-50 ثانية عشوائياً)
-            import random
-            base_interval = int(get_config_value("default", "interval", "30"))
-            # إضافة عشوائية بين 1-50 ثانية
-            interval = random.randint(1, 50)
-            logging.info(f"الانتظار {interval} ثانية قبل المحاولة التالية...")
-            print(f"\n⏳ الانتظار {interval} ثانية قبل المحاولة التالية...")
-            countdown(interval, "التحقق التالي من المواعيد في")
+        # متغير مشترك لتتبع العثور على موعد
+        appointment_found_global = threading.Event()
+        threads = []
+        
+        def run_bot_window(window_number: int):
+            """تشغيل نافذة واحدة من البوت"""
+            try:
+                iteration = 0
+                profile_start_time = None
+                
+                logging.info(f"🪟 بدء النافذة #{window_number}")
+                print(f"🪟 بدء النافذة #{window_number}")
+                
+                while not appointment_found_global.is_set():
+                    iteration += 1
+                    logging.info(f"[النافذة #{window_number}] المحاولة رقم {iteration}")
+                    
+                    # التحقق من عمر البروفايل - إنشاء بروفايل جديد كل 20 دقيقة
+                    current_time = datetime.now()
+                    if profile_start_time is None or (current_time - profile_start_time).total_seconds() >= (PROFILE_MAX_AGE_MINUTES * 60):
+                        if profile_start_time is not None:
+                            elapsed = (current_time - profile_start_time).total_seconds() / 60
+                            logging.info(f"[النافذة #{window_number}] ⏰ البروفايل تجاوز {PROFILE_MAX_AGE_MINUTES} دقيقة ({elapsed:.1f} دقيقة). إنشاء بروفايل جديد...")
+                        profile_start_time = current_time
+                        logging.info(f"[النافذة #{window_number}] 🆕 بروفايل جديد - الوقت: {profile_start_time.strftime('%Y-%m-%d %H:%M:%S')}")
+                    
+                    # الحصول على البوت المناسب للبلد
+                    vfs_bot = get_vfs_bot(source_country_code, destination_country_code)
+                    
+                    # تشغيل البوت والتحقق من المواعيد (مع حلقة داخلية كل 5 ثواني)
+                    # تمرير رقم النافذة وعدد النوافذ الإجمالي لترتيبها بجانب بعضها
+                    appointment_found = vfs_bot.run(
+                        args, 
+                        continuous_check=True, 
+                        check_interval=5,
+                        window_number=window_number,
+                        total_windows=number_of_windows
+                    )
+                    
+                    if appointment_found:
+                        logging.info(f"[النافذة #{window_number}] تم العثور على موعد متاح! 🎉")
+                        print(f"\n[النافذة #{window_number}] 🎉 تم العثور على موعد متاح! 🎉")
+                        appointment_found_global.set()  # إيقاف جميع النوافذ الأخرى
+                        break
+                    
+                    # إذا كان appointment_found = False بسبب Permission Issue، سيتم إعادة المحاولة تلقائياً
+                    # انتظار 5 ثواني قبل المحاولة التالية
+                    if not appointment_found_global.is_set():
+                        logging.info(f"[النافذة #{window_number}] الانتظار 5 ثواني قبل المحاولة التالية...")
+                        time.sleep(5)
+                        
+            except Exception as e:
+                logging.error(f"[النافذة #{window_number}] خطأ: {e}")
+                print(f"[النافذة #{window_number}] ❌ خطأ: {e}")
+        
+        # تشغيل عدة نوافذ بشكل متوازي
+        for i in range(1, number_of_windows + 1):
+            thread = threading.Thread(target=run_bot_window, args=(i,), daemon=True)
+            thread.start()
+            threads.append(thread)
+            time.sleep(2)  # تأخير بسيط بين بدء كل نافذة
+        
+        print(f"\n✅ تم بدء {number_of_windows} نافذة بشكل متوازي")
+        print("⏳ في انتظار العثور على موعد متاح...\n")
+        
+        # انتظار حتى يتم العثور على موعد أو إيقاف البرنامج
+        try:
+            while not appointment_found_global.is_set():
+                time.sleep(1)
+        except KeyboardInterrupt:
+            logging.info("تم إيقاف البوت بواسطة المستخدم")
+            print("\n⚠️ تم إيقاف البوت بواسطة المستخدم")
+            appointment_found_global.set()
+        
+        # انتظار انتهاء جميع الخيوط
+        for thread in threads:
+            thread.join(timeout=5)
+        
+        if appointment_found_global.is_set():
+            print("\n" + "="*50)
+            print("🎉 تم العثور على موعد متاح! 🎉")
+            print("="*50)
             
     except (UnsupportedCountryError, LoginError) as e:
         logging.error(f"خطأ: {e}")

@@ -1,11 +1,13 @@
 import argparse
 import json
 import logging
+import math
 import random
 import time
 import os
 from abc import ABC, abstractmethod
 from typing import Any, Dict, List, Optional, Tuple
+from datetime import datetime
 
 import playwright
 from playwright.sync_api import sync_playwright
@@ -124,7 +126,7 @@ class VfsBot(ABC):
         self.destination_country_code = None
         self.appointment_param_keys: List[str] = []
 
-    def run(self, args: argparse.Namespace = None) -> bool:
+    def run(self, args: argparse.Namespace = None, continuous_check: bool = False, check_interval: int = 5, window_number: int = 1, total_windows: int = 1) -> bool:
         """
         Starts the VFS bot for appointment checking and notification.
 
@@ -171,14 +173,105 @@ class VfsBot(ABC):
                         browser,
                         context,
                         started_profile_id,
-                    ) = self._connect_to_gpm(playwright_runner, gpm_section)
+                    ) = self._connect_to_gpm(playwright_runner, gpm_section, window_number, total_windows)
                 else:
                     browser = self._launch_browser(
                         playwright_runner, browser_type, headless, browser_section
                     )
                     context = self._create_context(browser, profile)
                 
+                # تشغيل إضافة OMO Captcha قبل أي تنقل
+                try:
+                    self._setup_omo_captcha_extension(context)
+                except Exception as e:
+                    logging.debug(f"OMO extension setup skipped: {e}")
+                
                 page = context.new_page()
+                
+                # ترتيب النوافذ بجانب بعضها البعض (بعد إنشاء الصفحة)
+                if not use_gpm_profile and browser and total_windows > 1:
+                    try:
+                        import math
+                        
+                        # حساب حجم وموضع النافذة
+                        window_width = profile["viewport"]["width"] + 100  # إضافة مساحة للأزرار
+                        window_height = profile["viewport"]["height"] + 150  # إضافة مساحة للشريط العلوي
+                        
+                        # حساب عدد الأعمدة والصفوف بناءً على عدد النوافذ
+                        cols = math.ceil(math.sqrt(total_windows))
+                        rows = math.ceil(total_windows / cols)
+                        
+                        # حساب موضع النافذة الحالية
+                        col = (window_number - 1) % cols
+                        row = (window_number - 1) // cols
+                        
+                        x_position = col * window_width
+                        y_position = row * window_height
+                        
+                        # استخدام CDP لضبط موضع وحجم النافذة
+                        try:
+                            # الحصول على CDP session من الصفحة
+                            cdp = page.context.new_cdp_session(page)
+                            
+                            # محاولة استخدام Browser.getWindowForTarget للحصول على window ID
+                            try:
+                                # الحصول على target ID
+                                target_id = page._target_id if hasattr(page, '_target_id') else None
+                                if target_id:
+                                    # محاولة الحصول على window ID
+                                    window_info = cdp.send('Browser.getWindowForTarget', {'targetId': target_id})
+                                    window_id = window_info.get('windowId', 1)
+                                else:
+                                    window_id = 1
+                                
+                                # استخدام Browser.setWindowBounds
+                                cdp.send('Browser.setWindowBounds', {
+                                    'windowId': window_id,
+                                    'bounds': {
+                                        'left': x_position,
+                                        'top': y_position,
+                                        'width': window_width,
+                                        'height': window_height,
+                                        'windowState': 'normal'
+                                    }
+                                })
+                                logging.info(f"🪟 النافذة #{window_number}: تم ضبط الموضع ({x_position}, {y_position}), الحجم ({window_width}x{window_height})")
+                            except Exception as cdp_error:
+                                # طريقة بديلة: استخدام JavaScript
+                                try:
+                                    page.evaluate(f"""
+                                        try {{
+                                            if (window.moveTo && window.resizeTo) {{
+                                                window.moveTo({x_position}, {y_position});
+                                                window.resizeTo({window_width}, {window_height});
+                                            }}
+                                        }} catch(e) {{
+                                            console.log('Window positioning not supported');
+                                        }}
+                                    """)
+                                    logging.info(f"🪟 النافذة #{window_number}: تم ضبط الموضع باستخدام JavaScript ({x_position}, {y_position})")
+                                except Exception as js_error:
+                                    logging.debug(f"Could not set window position via CDP or JS: {cdp_error}, {js_error}")
+                                    logging.info(f"🪟 النافذة #{window_number}: الموضع المخطط ({x_position}, {y_position}), الحجم ({window_width}x{window_height})")
+                        except Exception as cdp_init_error:
+                            # إذا فشل إنشاء CDP session، استخدام JavaScript فقط
+                            try:
+                                page.evaluate(f"""
+                                    try {{
+                                        if (window.moveTo && window.resizeTo) {{
+                                            window.moveTo({x_position}, {y_position});
+                                            window.resizeTo({window_width}, {window_height});
+                                        }}
+                                    }} catch(e) {{
+                                        console.log('Window positioning not supported');
+                                    }}
+                                """)
+                                logging.info(f"🪟 النافذة #{window_number}: تم ضبط الموضع باستخدام JavaScript ({x_position}, {y_position})")
+                            except Exception as js_error:
+                                logging.debug(f"Could not set window position: {cdp_init_error}, {js_error}")
+                                logging.info(f"🪟 النافذة #{window_number}: الموضع المخطط ({x_position}, {y_position}), الحجم ({window_width}x{window_height})")
+                    except Exception as e:
+                        logging.debug(f"Error setting window position: {e}")
                 
                 # تجاهل أخطاء CORS في console (لن تظهر في السجلات)
                 def handle_console(msg):
@@ -204,9 +297,6 @@ class VfsBot(ABC):
                 except Exception as e:
                     logging.debug(f"Stealth sync failed (may not be critical): {e}")
                 
-                # فتح وتشغيل إضافة OMO Captcha (إن كانت مثبتة في البروفايل)
-                self._setup_omo_captcha_extension(context)
-                
                 # تسجيل حساب جديد
                 logging.info("Registering new account...")
                 register_url = "https://visa.vfsglobal.com/are/en/prt/register"
@@ -216,9 +306,10 @@ class VfsBot(ABC):
                     logging.error("Failed to register and activate account")
                     return False
                 
-                # الحصول على بيانات الحساب المسجل
+                # الحصول على بيانات الحساب المسجل من نفس الجلسة
                 from utils.account_manager import get_latest_account
-                account_data = get_latest_account()
+                session_id = getattr(self, 'current_session_id', None)
+                account_data = get_latest_account(session_id=session_id)
                 if not account_data:
                     logging.error("Failed to get registered account data")
                     return False
@@ -244,23 +335,558 @@ class VfsBot(ABC):
                         "\033[1;31mLogin failed. "
                         "Please verify your username and password by logging in manually and try again.\033[0m"
                     ) from exc
+                
+                # التحقق من رسالة "This account is currently inactive" بعد تسجيل الدخول
+                try:
+                    inactive_selectors = [
+                        'text=This account is currently inactive',
+                        'text=click here',
+                        '.activate-email',
+                        'span.activate-email',
+                        'div.Warning',
+                        '.alert:has-text("inactive")'
+                    ]
+                    inactive_found = False
+                    for selector in inactive_selectors:
+                        try:
+                            inactive_element = page.locator(selector).first
+                            if inactive_element.is_visible(timeout=5000):
+                                logging.warning("⚠ Account is inactive. Checking email for activation link...")
+                                inactive_found = True
+                                break
+                        except Exception:
+                            continue
+                    
+                    # حلقة للتحقق من رسالة inactive وإعادة التفعيل إذا لزم الأمر
+                    max_activation_retries = 3
+                    activation_retry_count = 0
+                    
+                    while inactive_found and activation_retry_count < max_activation_retries:
+                        # البحث عن رابط التفعيل الأخير من الإيميل
+                        from utils.email_reader import get_activation_link_from_email
+                        logging.info(f"Searching for latest activation email (attempt {activation_retry_count + 1}/{max_activation_retries})...")
+                        activation_link = get_activation_link_from_email(
+                            sender="donotreply@vfsglobal.com",
+                            subject_keyword="Welcome",
+                            timeout=300,
+                            email_to=email_id  # البحث عن رسالة موجهة لهذا الحساب تحديداً
+                        )
+                        
+                        if activation_link:
+                            logging.info(f"Found activation link, opening: {activation_link[:100]}...")
+                            
+                            # فتح رابط التفعيل في تبويب جديد
+                            activation_page = context.new_page()
+                            activation_page.goto(activation_link, wait_until="domcontentloaded", timeout=90000)
+                            
+                            # انتظار تحميل الصفحة بالكامل
+                            try:
+                                activation_page.wait_for_load_state("networkidle", timeout=60000)
+                                logging.info("Activation page loaded successfully")
+                            except Exception:
+                                logging.debug("Networkidle timeout during activation, waiting additional time...")
+                            
+                            # انتظار عشوائي بين 25-35 ثانية لضمان اكتمال التفعيل
+                            wait_time = random.randint(25, 35)
+                            logging.info(f"Waiting {wait_time} seconds for activation to complete...")
+                            activation_page.wait_for_timeout(wait_time * 1000)
+                            
+                            # الانتظار حتى يظهر فورم تسجيل الدخول بعد التفعيل (حتى 30 ثانية)
+                            logging.info("Waiting for login form to appear after activation...")
+                            login_form_selectors = [
+                                '#email',
+                                '#password',
+                                'input[formcontrolname="username"]',
+                                'input[formcontrolname="password"]',
+                                '#mat-input-0',
+                                '#mat-input-1',
+                                'input[id="inputEmail"]',
+                                'button:has-text("Sign In")',
+                                'button[type="submit"]'
+                            ]
+                            
+                            login_form_found = False
+                            max_wait_time = 30  # انتظار حتى 30 ثانية
+                            wait_start = time.time()
+                            
+                            while (time.time() - wait_start) < max_wait_time:
+                                for selector in login_form_selectors:
+                                    try:
+                                        element = activation_page.locator(selector).first
+                                        if element.is_visible(timeout=2000):
+                                            logging.info(f"✅ Login form detected after activation (found: {selector})")
+                                            login_form_found = True
+                                            break
+                                    except Exception:
+                                        continue
+                                
+                                if login_form_found:
+                                    break
+                                
+                                # انتظار قليل قبل المحاولة التالية
+                                activation_page.wait_for_timeout(2000)
+                            
+                            if not login_form_found:
+                                logging.warning("Login form did not appear after waiting. Continuing anyway...")
+                            
+                            # إذا ظهر فورم تسجيل الدخول، تسجيل الدخول مباشرة من نفس الصفحة
+                            if login_form_found:
+                                logging.info("Login form found! Attempting to login from activation page...")
+                                try:
+                                    # تنفيذ خطوات ما قبل تسجيل الدخول
+                                    self.pre_login_steps(activation_page)
+                                    
+                                    # تسجيل الدخول مباشرة من نفس الصفحة
+                                    self.login(activation_page, email_id, password)
+                                    logging.info("✅ Successfully logged in from activation page!")
+                                    
+                                    # استخدام صفحة التفعيل (التي أصبحت الآن صفحة تسجيل الدخول) بدلاً من الصفحة القديمة
+                                    page.close()
+                                    page = activation_page
+                                    
+                                    # تحديث حالة الحساب
+                                    from utils.account_manager import update_account
+                                    update_account(email_id, {
+                                        'activated': True,
+                                        'activated_at': datetime.now().isoformat()
+                                    })
+                                    
+                                    logging.info(f"✅ Account {email_id} activated and logged in successfully!")
+                                    
+                                    # التحقق مرة أخرى من رسالة inactive بعد تسجيل الدخول
+                                    inactive_found = False
+                                    for selector in inactive_selectors:
+                                        try:
+                                            inactive_element = page.locator(selector).first
+                                            if inactive_element.is_visible(timeout=5000):
+                                                logging.warning("⚠ Account still inactive after activation. Retrying...")
+                                                inactive_found = True
+                                                activation_retry_count += 1
+                                                break
+                                        except Exception:
+                                            continue
+                                    
+                                    # إذا لم تظهر رسالة inactive، نخرج من الحلقة
+                                    if not inactive_found:
+                                        logging.info("✅ Account is now active and logged in!")
+                                        break
+                                    else:
+                                        continue
+                                        
+                                except Exception as login_error:
+                                    logging.warning(f"Login from activation page failed: {login_error}")
+                                    # إغلاق تبويب التفعيل والمحاولة من صفحة جديدة
+                                    activation_page.close()
+                                    
+                                    # تحديث حالة الحساب
+                                    from utils.account_manager import update_account
+                                    update_account(email_id, {
+                                        'activated': True,
+                                        'activated_at': datetime.now().isoformat()
+                                    })
+                                    
+                                    logging.info(f"✅ Account {email_id} activated successfully!")
+                                    
+                                    # إعادة تسجيل الدخول من صفحة جديدة
+                                    logging.info("Re-logging in after activation...")
+                                    login_page = context.new_page()
+                                    self._navigate_to_portal(login_page, vfs_url)
+                                    self.pre_login_steps(login_page)
+                                    
+                                    try:
+                                        self.login(login_page, email_id, password)
+                                        logging.info("Re-logged in successfully after activation")
+                                        
+                                        # استخدام الصفحة الجديدة
+                                        page.close()
+                                        page = login_page
+                                        
+                                        # التحقق مرة أخرى من رسالة inactive
+                                        inactive_found = False
+                                        for selector in inactive_selectors:
+                                            try:
+                                                inactive_element = page.locator(selector).first
+                                                if inactive_element.is_visible(timeout=5000):
+                                                    logging.warning("⚠ Account still inactive after activation. Retrying...")
+                                                    inactive_found = True
+                                                    activation_retry_count += 1
+                                                    break
+                                            except Exception:
+                                                continue
+                                        
+                                        if not inactive_found:
+                                            logging.info("✅ Account is now active!")
+                                            break
+                                        else:
+                                            continue
+                                            
+                                    except Exception as login_exc:
+                                        logging.warning(f"Login failed after activation: {login_exc}")
+                                        login_page.close()
+                                        activation_retry_count += 1
+                                        if activation_retry_count < max_activation_retries:
+                                            logging.info("Retrying activation...")
+                                            continue
+                                        else:
+                                            raise LoginError(
+                                                "\033[1;31mLogin failed after activation. "
+                                                "Please verify your account manually.\033[0m"
+                                            ) from login_exc
+                            else:
+                                # لم يظهر فورم تسجيل الدخول، إغلاق تبويب التفعيل والمتابعة بالطريقة العادية
+                                logging.info("Login form not found after activation, proceeding with normal login flow...")
+                                activation_page.close()
+                                
+                                # تحديث حالة الحساب
+                                from utils.account_manager import update_account
+                                update_account(email_id, {
+                                    'activated': True,
+                                    'activated_at': datetime.now().isoformat()
+                                })
+                                
+                                logging.info(f"✅ Account {email_id} activated successfully!")
+                                
+                                # إعادة تسجيل الدخول
+                                logging.info("Re-logging in after activation...")
+                                login_page = context.new_page()
+                                self._navigate_to_portal(login_page, vfs_url)
+                                self.pre_login_steps(login_page)
+                                
+                                try:
+                                    self.login(login_page, email_id, password)
+                                    logging.info("Re-logged in successfully after activation")
+                                    
+                                    # استخدام الصفحة الجديدة
+                                    page.close()
+                                    page = login_page
+                                    
+                                    # التحقق مرة أخرى من رسالة inactive بعد إعادة تسجيل الدخول
+                                    inactive_found = False
+                                    for selector in inactive_selectors:
+                                        try:
+                                            inactive_element = page.locator(selector).first
+                                            if inactive_element.is_visible(timeout=5000):
+                                                logging.warning("⚠ Account still inactive after activation. Retrying...")
+                                                inactive_found = True
+                                                activation_retry_count += 1
+                                                break
+                                        except Exception:
+                                            continue
+                                    
+                                    # إذا لم تظهر رسالة inactive، نخرج من الحلقة
+                                    if not inactive_found:
+                                        logging.info("✅ Account is now active!")
+                                        break
+                                    else:
+                                        continue
+                                        
+                                except Exception as login_exc:
+                                    logging.warning(f"Login failed after activation: {login_exc}")
+                                    login_page.close()
+                                    activation_retry_count += 1
+                                    if activation_retry_count < max_activation_retries:
+                                        logging.info("Retrying activation...")
+                                        continue
+                                    else:
+                                        raise LoginError(
+                                            "\033[1;31mLogin failed after activation. "
+                                            "Please verify your account manually.\033[0m"
+                                        ) from login_exc
+                            
+                            # التحقق مرة أخرى من رسالة inactive بعد إعادة تسجيل الدخول
+                            inactive_found = False
+                            for selector in inactive_selectors:
+                                try:
+                                    inactive_element = page.locator(selector).first
+                                    if inactive_element.is_visible(timeout=5000):
+                                        logging.warning("⚠ Account still inactive after activation. Retrying...")
+                                        inactive_found = True
+                                        activation_retry_count += 1
+                                        break
+                                except Exception:
+                                    continue
+                            
+                            # إذا لم تظهر رسالة inactive، نخرج من الحلقة
+                            if not inactive_found:
+                                logging.info("✅ Account is now active!")
+                                break
+                        else:
+                            logging.error("Could not find activation link in email. Please activate manually.")
+                            if activation_retry_count < max_activation_retries - 1:
+                                activation_retry_count += 1
+                                logging.info(f"Retrying... (attempt {activation_retry_count + 1}/{max_activation_retries})")
+                                time.sleep(5)
+                                continue
+                            else:
+                                return False
+                    
+                    if inactive_found and activation_retry_count >= max_activation_retries:
+                        logging.error("Failed to activate account after multiple attempts.")
+                        return False
+                except Exception as e:
+                    logging.debug(f"Error checking inactive account message: {e}")
 
                 logging.info(f"Checking appointments for {appointment_params}")
 
-                try:
-                    dates = self.check_for_appontment(page, appointment_params)
-                    if dates:
-                        logging.info(
-                            f"\033[1;32mFound appointments on: {', '.join(dates)} \033[0m"
-                        )
-                        self.notify_appointment(appointment_params, dates)
-                        appointment_found = True
-                    else:
-                        logging.info(
-                            "\033[1;33mNo appointments found for the specified criteria.\033[0m"
-                        )
-                except Exception as exc:
-                    logging.error(f"Appointment check failed: {exc}")
+                # حلقة مستمرة للتحقق من الحجز كل 5 ثواني
+                if continuous_check:
+                    check_count = 0
+                    # استخدام email_id و profile_id من النطاق الخارجي
+                    current_email = email_id  # email_id معرف في السطر 231
+                    current_profile = started_profile_id if started_profile_id else "N/A"
+                    
+                    logging.info(f"🔄 بدء حلقة التحقق المستمرة (كل {check_interval} ثواني)...")
+                    while True:
+                        check_count += 1
+                        try:
+                            # في كل محاولة، نتحقق من الرابط الحالي ونعود إلى صفحة المواعيد
+                            # ثم نعيد اختيار جميع الخيارات (visa center, category, sub-category)
+                            logging.info(f"🔄 إعادة اختيار الخيارات للمحاولة #{check_count}...")
+                            
+                            # التحقق من الرابط الحالي والتأكد من أننا على صفحة المواعيد
+                            current_url = page.url
+                            target_urls = [
+                                "https://visa.vfsglobal.com/are/en/prt/dashboard#/appointment-details",
+                                "https://visa.vfsglobal.com/are/en/prt/application-detail"
+                            ]
+                            
+                            # التحقق من أننا على إحدى الصفحات الصحيحة
+                            is_on_correct_page = (
+                                "#/appointment-details" in current_url and "dashboard" in current_url
+                            ) or "application-detail" in current_url
+                            
+                            if not is_on_correct_page:
+                                logging.info(f"📍 الرابط الحالي: {current_url}")
+                                # محاولة الانتقال إلى الصفحات الصحيحة بالترتيب
+                                navigation_success = False
+                                for target_url in target_urls:
+                                    try:
+                                        logging.info(f"🔄 محاولة الانتقال إلى: {target_url}")
+                                        page.goto(target_url, wait_until="domcontentloaded", timeout=30000)
+                                        page.wait_for_load_state("networkidle", timeout=20000)
+                                        page.wait_for_timeout(2000)
+                                        logging.info(f"✅ تم الانتقال إلى صفحة المواعيد بنجاح: {target_url}")
+                                        navigation_success = True
+                                        break
+                                    except Exception as nav_exc:
+                                        logging.debug(f"⚠️ فشل الانتقال إلى {target_url}: {nav_exc}")
+                                        continue
+                                
+                                if not navigation_success:
+                                    # محاولة بديلة - البحث عن زر "Start New Booking"
+                                    try:
+                                        start_booking_button = page.get_by_role("button", name="Start New Booking", timeout=5000)
+                                        if start_booking_button.is_visible():
+                                            start_booking_button.click(timeout=10000)
+                                            page.wait_for_timeout(2000)
+                                            logging.info("✅ تم النقر على 'Start New Booking'")
+                                    except Exception:
+                                        logging.warning("⚠️ فشل العثور على زر 'Start New Booking'")
+                            else:
+                                logging.info(f"✅ الرابط الحالي صحيح: {current_url}")
+                                # التأكد من أن الصفحة محملة بشكل صحيح
+                                try:
+                                    page.wait_for_load_state("networkidle", timeout=10000)
+                                except Exception:
+                                    pass
+                            
+                            # محاولة إضافية - البحث عن زر "Start New Booking" للتأكد
+                            try:
+                                start_booking_button = page.get_by_role("button", name="Start New Booking", timeout=3000)
+                                if start_booking_button.is_visible():
+                                    # إذا كان الزر مرئياً، ننتظر قليلاً للتأكد من تحميل الصفحة
+                                    page.wait_for_timeout(1000)
+                            except Exception:
+                                # لا مشكلة إذا لم نجد الزر - قد نكون بالفعل على الصفحة الصحيحة
+                                pass
+                            
+                            # التحقق من رسالة "Permission Issue (429201)" قبل التحقق من الحجز
+                            permission_issue_detected = False
+                            try:
+                                # البحث عن رسالة Permission Issue
+                                permission_selectors = [
+                                    'text=Permission Issue',
+                                    'text=429201',
+                                    'text=Cooldown Period',
+                                    'text=multiple requests within a short period',
+                                    'app-not-found:has-text("Permission Issue")',
+                                    'h2:has-text("Permission Issue")'
+                                ]
+                                
+                                for selector in permission_selectors:
+                                    try:
+                                        permission_element = page.locator(selector).first
+                                        if permission_element.is_visible(timeout=3000):
+                                            logging.warning(f"⚠️ [النافذة #{window_number}] تم اكتشاف رسالة Permission Issue (429201)!")
+                                            permission_issue_detected = True
+                                            break
+                                    except Exception:
+                                        continue
+                                
+                                # التحقق أيضاً من محتوى الصفحة
+                                if not permission_issue_detected:
+                                    try:
+                                        page_text = page.inner_text("body", timeout=3000)
+                                        if "Permission Issue" in page_text and "429201" in page_text:
+                                            logging.warning(f"⚠️ [النافذة #{window_number}] تم اكتشاف رسالة Permission Issue في محتوى الصفحة!")
+                                            permission_issue_detected = True
+                                    except Exception:
+                                        pass
+                                
+                            except Exception as e:
+                                logging.debug(f"Error checking for permission issue: {e}")
+                            
+                            # إذا ظهرت رسالة Permission Issue، إعادة إنشاء البروفايل والحساب
+                            if permission_issue_detected:
+                                logging.info(f"🔄 [النافذة #{window_number}] إعادة إنشاء البروفايل والحساب بسبب Permission Issue...")
+                                
+                                # إغلاق المتصفح الحالي
+                                try:
+                                    page.close()
+                                    context.close()
+                                    if browser:
+                                        browser.close()
+                                except Exception:
+                                    pass
+                                
+                                # إيقاف وحذف البروفايل GPM إذا كان موجوداً
+                                if use_gpm_profile and started_profile_id:
+                                    try:
+                                        import requests
+                                        api_url = gpm_section.get("api_url", "http://127.0.0.1:14517")
+                                        
+                                        # إيقاف البروفايل أولاً
+                                        try:
+                                            stop_path = f"/api/v3/profiles/stop/{started_profile_id}"
+                                            requests.get(f"{api_url}{stop_path}", timeout=10)
+                                            logging.info(f"✅ [النافذة #{window_number}] تم إيقاف البروفايل {started_profile_id}")
+                                        except Exception:
+                                            pass
+                                        
+                                        # حذف البروفايل
+                                        try:
+                                            delete_path = f"/api/v3/profiles/{started_profile_id}"
+                                            requests.delete(f"{api_url}{delete_path}", timeout=10)
+                                            logging.info(f"🗑️ [النافذة #{window_number}] تم حذف البروفايل {started_profile_id}")
+                                        except Exception:
+                                            logging.warning(f"⚠️ [النافذة #{window_number}] فشل حذف البروفايل {started_profile_id}")
+                                    except Exception as e:
+                                        logging.warning(f"⚠️ [النافذة #{window_number}] خطأ في إدارة البروفايل: {e}")
+                                
+                                # إعادة تشغيل البوت (سيتم إنشاء بروفايل وحساب جديد)
+                                logging.info(f"🔄 [النافذة #{window_number}] إعادة تشغيل البوت مع بروفايل جديد...")
+                                
+                                # تعيين browser و context إلى None لتجنب إغلاقهما مرة أخرى في finally
+                                browser = None
+                                context = None
+                                page = None
+                                
+                                return False  # إرجاع False لإعادة المحاولة من run_vfs_bot.py
+                            
+                            # الآن نتحقق من الحجز (سيقوم check_for_appontment بإعادة اختيار الخيارات)
+                            dates = self.check_for_appontment(page, appointment_params)
+                            if dates:
+                                logging.info(
+                                    f"\033[1;32mFound appointments on: {', '.join(dates)} \033[0m"
+                                )
+                                # إرسال إشعار مع تفاصيل كاملة
+                                self.notify_appointment(
+                                    appointment_params, 
+                                    dates,
+                                    profile_id=current_profile,
+                                    account_email=current_email
+                                )
+                                appointment_found = True
+                                break
+                            else:
+                                logging.info(
+                                    f"\033[1;33mNo appointments found (check #{check_count}). Waiting {check_interval} seconds...\033[0m"
+                                )
+                                page.wait_for_timeout(check_interval * 1000)
+                        except Exception as exc:
+                            logging.error(f"Appointment check failed: {exc}")
+                            # في حالة الخطأ، ننتظر ثم نحاول مرة أخرى
+                            page.wait_for_timeout(check_interval * 1000)
+                else:
+                    # التحقق مرة واحدة فقط (السلوك القديم)
+                    # التحقق من رسالة Permission Issue أولاً
+                    permission_issue_detected = False
+                    try:
+                        permission_selectors = [
+                            'text=Permission Issue',
+                            'text=429201',
+                            'text=Cooldown Period',
+                            'app-not-found:has-text("Permission Issue")',
+                            'h2:has-text("Permission Issue")'
+                        ]
+                        for selector in permission_selectors:
+                            try:
+                                if page.locator(selector).first.is_visible(timeout=3000):
+                                    logging.warning("⚠️ تم اكتشاف رسالة Permission Issue (429201)!")
+                                    permission_issue_detected = True
+                                    break
+                            except Exception:
+                                continue
+                        if not permission_issue_detected:
+                            try:
+                                page_text = page.inner_text("body", timeout=3000)
+                                if "Permission Issue" in page_text and "429201" in page_text:
+                                    logging.warning("⚠️ تم اكتشاف رسالة Permission Issue في محتوى الصفحة!")
+                                    permission_issue_detected = True
+                            except Exception:
+                                pass
+                    except Exception:
+                        pass
+                    
+                    if permission_issue_detected:
+                        logging.info("🔄 إعادة إنشاء البروفايل والحساب بسبب Permission Issue...")
+                        # إغلاق المتصفح الحالي
+                        try:
+                            page.close()
+                            context.close()
+                            if browser:
+                                browser.close()
+                        except Exception:
+                            pass
+                        # إيقاف وحذف البروفايل GPM إذا كان موجوداً
+                        if use_gpm_profile and started_profile_id:
+                            try:
+                                import requests
+                                api_url = gpm_section.get("api_url", "http://127.0.0.1:14517")
+                                try:
+                                    requests.get(f"{api_url}/api/v3/profiles/stop/{started_profile_id}", timeout=10)
+                                    logging.info(f"✅ تم إيقاف البروفايل {started_profile_id}")
+                                except Exception:
+                                    pass
+                                try:
+                                    requests.delete(f"{api_url}/api/v3/profiles/{started_profile_id}", timeout=10)
+                                    logging.info(f"🗑️ تم حذف البروفايل {started_profile_id}")
+                                except Exception:
+                                    logging.warning(f"⚠️ فشل حذف البروفايل {started_profile_id}")
+                            except Exception as e:
+                                logging.warning(f"⚠️ خطأ في إدارة البروفايل: {e}")
+                        
+                        # تعيين browser و context إلى None لتجنب إغلاقهما مرة أخرى في finally
+                        browser = None
+                        context = None
+                        page = None
+                        
+                        return False  # إرجاع False لإعادة المحاولة
+                    
+                    try:
+                        dates = self.check_for_appontment(page, appointment_params)
+                        if dates:
+                            logging.info(
+                                f"\033[1;32mFound appointments on: {', '.join(dates)} \033[0m"
+                            )
+                            self.notify_appointment(appointment_params, dates)
+                            appointment_found = True
+                        else:
+                            logging.info(
+                                "\033[1;33mNo appointments found for the specified criteria.\033[0m"
+                            )
+                    except Exception as exc:
+                        logging.error(f"Appointment check failed: {exc}")
             finally:
                 if browser is not None:
                     browser.close()
@@ -497,7 +1123,7 @@ class VfsBot(ABC):
         page.wait_for_timeout(human_pause)
 
     def _connect_to_gpm(
-        self, playwright_runner, gpm_section: Dict[str, str]
+        self, playwright_runner, gpm_section: Dict[str, str], window_number: int = 1, total_windows: int = 1
     ) -> Tuple[
         playwright.sync_api.Browser,
         playwright.sync_api.BrowserContext,
@@ -542,10 +1168,42 @@ class VfsBot(ABC):
         
         for retry_attempt in range(max_retries):
             try:
-                # بدء البروفايل عبر API
+                # بدء البروفايل عبر API مع معاملات التصغير والموضع
                 logging.info(f"Starting profile {profile_id} via GPM API...")
+                
+                # حساب معاملات التصغير والموضع
+                import math
+                win_scale = 0.5  # تصغير النافذة إلى النصف
+                
+                # حساب موضع النافذة بناءً على رقم النافذة وعدد النوافذ
+                # افتراض أن حجم النافذة الكاملة هو 1920x1080 (بعد التصغير: 960x540)
+                base_width = 960  # نصف 1920
+                base_height = 540  # نصف 1080
+                
+                # حساب عدد الأعمدة والصفوف
+                cols = math.ceil(math.sqrt(total_windows))
+                rows = math.ceil(total_windows / cols)
+                
+                # حساب موضع النافذة الحالية
+                col = (window_number - 1) % cols
+                row = (window_number - 1) // cols
+                
+                x_position = col * base_width
+                y_position = row * base_height
+                win_pos = f"{x_position},{y_position}"
+                
+                # بناء URL مع معاملات Query
+                start_url = f"{gpm_api_url}/api/v3/profiles/start/{profile_id}"
+                params = {
+                    "win_scale": str(win_scale),
+                    "win_pos": win_pos
+                }
+                
+                logging.info(f"🪟 [النافذة #{window_number}] فتح البروفايل بحجم {win_scale} وموضع {win_pos}")
+                
                 response = requests.get(
-                    f"{gpm_api_url}/api/v3/profiles/start/{profile_id}",
+                    start_url,
+                    params=params,
                     timeout=60,
                 )
                 
@@ -1356,21 +2014,43 @@ class VfsBot(ABC):
         
         return appointment_params
 
-    def notify_appointment(self, appointment_params: Dict[str, str], dates: List[str]):
+    def notify_appointment(self, appointment_params: Dict[str, str], dates: List[str], profile_id: str = "N/A", account_email: str = "N/A"):
         """
-        Sends appointment dates notification to the user.
+        Sends appointment dates notification to the user with full details.
 
         This method is responsible for notifying the appointment dates to the user configured channels
 
         Args:
             dates (List[str]): A list of appointment dates.
             appointment_params (Dict[str, str]): A dictionary containing appointment search criteria.
+            profile_id (str): The profile ID used for this check.
+            account_email (str): The account email used for login.
         """
+        from datetime import datetime
+        
+        current_time = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+        
         # التحقق من حالة "APPOINTMENTS_AVAILABLE" (مواعيد متاحة لكن بدون تواريخ محددة)
         if "APPOINTMENTS_AVAILABLE" in dates:
-            message = f"✅ مواعيد متاحة! تم تغيير رسالة 'لا توجد مواعيد' - Appointments available for {', '.join(appointment_params.values())}! The 'no slots available' message has changed."
+            message = (
+                f"✅ مواعيد متاحة!\n\n"
+                f"⏰ الوقت: {current_time}\n"
+                f"📅 التواريخ: {', '.join(dates)}\n"
+                f"🌍 المعاملات: {', '.join(appointment_params.values())}\n"
+                f"👤 الحساب: {account_email}\n"
+                f"🆔 البروفايل: {profile_id}\n\n"
+                f"تم تغيير رسالة 'لا توجد مواعيد' - Appointments available!"
+            )
         else:
-            message = f"Found appointment(s) for {', '.join(appointment_params.values())} on {', '.join(dates)}"
+            message = (
+                f"🎉 تم العثور على موعد متاح!\n\n"
+                f"⏰ الوقت: {current_time}\n"
+                f"📅 التواريخ: {', '.join(dates)}\n"
+                f"🌍 المعاملات: {', '.join(appointment_params.values())}\n"
+                f"👤 الحساب: {account_email}\n"
+                f"🆔 البروفايل: {profile_id}\n\n"
+                f"Found appointment(s) for {', '.join(appointment_params.values())} on {', '.join(dates)}"
+            )
         
         channels = get_config_value("notification", "channels")
         if len(channels) == 0:
@@ -1383,8 +2063,9 @@ class VfsBot(ABC):
             client = get_notification_client(channel)
             try:
                 client.send_notification(message)
-            except Exception:
-                logging.error(f"Failed to send {channel} notification")
+                logging.info(f"✅ Notification sent via {channel}")
+            except Exception as e:
+                logging.error(f"Failed to send {channel} notification: {e}")
 
     @abstractmethod
     def login(
@@ -1552,10 +2233,10 @@ class VfsBot(ABC):
         try:
             ext_page = context.new_page()
             if not self._open_omo_extension(ext_page):
-                logging.info("OMO extension not accessible; skipping setup.")
-                ext_page.close()
-                return False
+                logging.warning("OMO extension not accessible; attempting key entry on current page anyway.")
+            # لا إعادة تحميل؛ افتح مرة واحدة، اكتب الكي، انتظر، ثم تابع
             key_ok = self._enter_omo_key(ext_page)
+            ext_page.wait_for_timeout(2000)  # انتظار ثانيتين بعد إدخال الكي
             refresh_ok = self._click_omo_refresh(ext_page)
             ext_page.close()
             if key_ok:
@@ -1568,33 +2249,17 @@ class VfsBot(ABC):
             return False
 
     def _open_omo_extension(self, page: playwright.sync_api.Page) -> bool:
-        possible_urls = [
-            f"chrome-extension://{OMOCAPTCHA_EXTENSION_ID}/index.html",
-            f"chrome-extension://{OMOCAPTCHA_EXTENSION_ID}/popup.html",
-            f"chrome-extension://{OMOCAPTCHA_EXTENSION_ID}/options.html",
-            f"chrome-extension://{OMOCAPTCHA_EXTENSION_ID}/options/index.html",
-            f"chrome-extension://{OMOCAPTCHA_EXTENSION_ID}/",
-        ]
-        for extension_url in possible_urls:
-            try:
-                page.goto(extension_url, wait_until="domcontentloaded", timeout=8000)
-                page.wait_for_timeout(500)
-                current = page.url()
-                if "chrome-extension://" in current and OMOCAPTCHA_EXTENSION_ID in current:
-                    logging.info(f"Opened OMO extension URL: {current}")
-                    return True
-            except Exception:
-                continue
-        # محاولة بديلة
+        base = f"chrome-extension://{OMOCAPTCHA_EXTENSION_ID}"
+        target_url = f"{base}/index.html"
         try:
-            alt_url = f"chrome-extension://{OMOCAPTCHA_EXTENSION_ID}/index.html"
-            page.evaluate("url => window.location.href = url", alt_url)
-            page.wait_for_timeout(800)
-            if "chrome-extension://" in page.url() and OMOCAPTCHA_EXTENSION_ID in page.url():
-                logging.info("Opened OMO extension via alternative method.")
+            page.goto(target_url, wait_until="domcontentloaded", timeout=12000)
+            page.wait_for_timeout(1800)
+            current = page.url()
+            if "chrome-extension://" in current and OMOCAPTCHA_EXTENSION_ID in current:
+                logging.info(f"Opened OMO extension URL: {current}")
                 return True
-        except Exception:
-            pass
+        except Exception as e:
+            logging.debug(f"Extension nav failed for {target_url}: {e}")
         return False
 
     def _enter_omo_key(self, page: playwright.sync_api.Page) -> bool:
@@ -1603,10 +2268,12 @@ class VfsBot(ABC):
         logging.info(f"Entering OMO key: {key_preview}")
         xpath = '/html/body/div[1]/div/div[1]/div[2]/div[4]/input'
         selectors = [
-            xpath,
-            'input[type="text"]',
+            'input.chakra-input[placeholder*="client key" i]',
+            'input.css-1dksk0v',
             'input[placeholder*="key" i]',
             'input[placeholder*="api" i]',
+            'input[type="text"]',
+            xpath,
             'input',
         ]
         for selector in selectors:
@@ -1619,7 +2286,10 @@ class VfsBot(ABC):
                     continue
                 el.click()
                 page.wait_for_timeout(150)
-                el.fill("")
+                try:
+                    el.fill("")
+                except Exception:
+                    pass
                 page.wait_for_timeout(100)
                 el.fill(OMOCAPTCHA_KEY)
                 page.wait_for_timeout(200)
@@ -1772,16 +2442,24 @@ class VfsBot(ABC):
                 dial_code = '+971'
                 logging.info(f"Generated UAE phone number: {dial_code} {phone_number}")
             
-            # حفظ البيانات
+            # إنشاء session_id فريد لهذه الجلسة/النافذة
+            import uuid
+            session_id = str(uuid.uuid4())[:8]
+            # حفظ session_id في self للاستخدام لاحقاً
+            if not hasattr(self, 'current_session_id'):
+                self.current_session_id = session_id
+            
+            # حفظ البيانات مع session_id منفصل
             account_data = {
                 'email': email,
                 'password': password,
                 'phone_number': phone_number,
                 'dial_code': dial_code,
-                'activated': False
+                'activated': False,
+                'session_id': session_id
             }
-            save_account(account_data)
-            logging.info(f"Created new account and saved: {email}")
+            save_account(account_data, session_id=session_id)
+            logging.info(f"Created new account and saved: {email} (session: {session_id})")
             
             logging.info(f"Navigating to registration page: {register_url}")
             
@@ -1813,6 +2491,7 @@ class VfsBot(ABC):
                 pass
             
             # التحقق من وجود Cloudflare challenge وانتظار حله
+            # تسريع: تقليل عدد محاولات Cloudflare
             max_cloudflare_attempts = 5
             for cf_attempt in range(max_cloudflare_attempts):
                 try:
@@ -1902,7 +2581,8 @@ class VfsBot(ABC):
             ]
             
             cookie_accepted = False
-            max_attempts = 20  # 60 ثانية / 3 ثواني = 20 محاولة
+            # تسريع: تقليل الزمن الإجمالي لفحص الكوكيز
+            max_attempts = 10  # ~30 ثانية إذا فاصل 3 ثوانٍ
             check_interval = 3  # ثواني
             
             for attempt in range(max_attempts):
@@ -1943,8 +2623,8 @@ class VfsBot(ABC):
                             logging.info("✅ Cookies accepted successfully")
                             cookie_accepted = True
                             
-                            # انتظار 5-8 ثانية بعد قبول الكوكيز
-                            wait_time = int(random.uniform(5, 8) * 1000)
+                            # انتظار أقصر بعد قبول الكوكيز
+                            wait_time = int(random.uniform(2, 4) * 1000)
                             logging.info(f"Waiting {wait_time/1000:.1f} seconds after accepting cookies...")
                             page.wait_for_timeout(wait_time)
                             break
@@ -2263,36 +2943,54 @@ class VfsBot(ABC):
                 checkbox_name = checkbox_info['name']
                 checkbox_selector = checkbox_info['selector']
                 input_selector = checkbox_info['input_selector']
+                xpath_selector = checkbox_info.get('xpath')
                 
                 try:
                     # محاولة 1: استخدام mat-checkbox
                     checkbox = page.locator(checkbox_selector).first
                     if checkbox.is_visible(timeout=5000):
-                        # التحقق من حالة الـ checkbox
-                        is_checked = checkbox.is_checked()
+                        # التحقق من حالة الـ checkbox مع حماية من أخطاء النوع
+                        try:
+                            is_checked = checkbox.is_checked()
+                        except Exception:
+                            aria_checked = checkbox.get_attribute("aria-checked")
+                            is_checked = str(aria_checked).lower() == "true"
                         if not is_checked:
                             # النقر على الـ checkbox
                             checkbox.click()
                             page.wait_for_timeout(int(random.uniform(300, 600)))
                             
                             # التحقق من أن الـ checkbox تم تحديده
-                            if checkbox.is_checked():
+                            try:
+                                post_checked = checkbox.is_checked()
+                            except Exception:
+                                aria_checked = checkbox.get_attribute("aria-checked")
+                                post_checked = str(aria_checked).lower() == "true"
+                            if post_checked:
                                 logging.info(f"✓ {checkbox_name} checkbox checked successfully")
                             else:
                                 # محاولة 2: النقر على الـ input مباشرة
                                 try:
                                     input_element = page.locator(input_selector).first
                                     if input_element.is_visible(timeout=3000):
-                                        input_element.click()
-                                        page.wait_for_timeout(int(random.uniform(300, 600)))
-                                        logging.info(f"✓ {checkbox_name} checkbox checked via input element")
+                                        try:
+                                            already = input_element.is_checked()
+                                        except Exception:
+                                            aria_checked = input_element.get_attribute("aria-checked")
+                                            already = str(aria_checked).lower() == "true"
+                                        if not already:
+                                            input_element.click()
+                                            page.wait_for_timeout(int(random.uniform(300, 600)))
+                                            logging.info(f"✓ {checkbox_name} checkbox checked via input element")
+                                        else:
+                                            logging.info(f"✓ {checkbox_name} checkbox already checked (input)")
                                 except Exception:
                                     # محاولة 3: استخدام JavaScript
                                     try:
                                         page.evaluate(f"""
                                             const checkbox = document.querySelector('{checkbox_selector}');
                                             if (checkbox) {{
-                                                const input = checkbox.querySelector('input[type="checkbox"]');
+                                                const input = checkbox.querySelector('input[type="checkbox"]') || checkbox.querySelector('input');
                                                 if (input && !input.checked) {{
                                                     input.click();
                                                 }}
@@ -2327,9 +3025,8 @@ class VfsBot(ABC):
                         else:
                             # محاولة أخيرة عبر XPath محدد
                             try:
-                                xpath = checkbox_info.get('xpath')
-                                if xpath:
-                                    input_el = page.wait_for_selector(f"xpath={xpath}", timeout=3000)
+                                if xpath_selector:
+                                    input_el = page.wait_for_selector(f"xpath={xpath_selector}", timeout=3000)
                                     if input_el:
                                         input_el.click()
                                         page.wait_for_timeout(int(random.uniform(300, 600)))
@@ -2361,6 +3058,30 @@ class VfsBot(ABC):
             logging.info("Waiting for CAPTCHA/Turnstile to be solved...")
             page.wait_for_timeout(5000)
             
+            # الضغط على حقل الباسورد قبل الضغط على زر التسجيل
+            try:
+                password_selectors_for_click = [
+                    'input[formcontrolname="password"]',
+                    'input[type="password"]',
+                    'input[name="password"]',
+                ]
+                password_clicked = False
+                for selector in password_selectors_for_click:
+                    try:
+                        pwd_field = page.locator(selector).first
+                        if pwd_field.is_visible(timeout=3000):
+                            pwd_field.click()
+                            page.wait_for_timeout(int(random.uniform(200, 400)))
+                            logging.info("Clicked password field before registration button")
+                            password_clicked = True
+                            break
+                    except Exception:
+                        continue
+                if not password_clicked:
+                    logging.debug("Could not click password field, continuing anyway...")
+            except Exception as e:
+                logging.debug(f"Error clicking password field: {e}")
+            
             # النقر على زر التسجيل
             register_button = page.locator('button[type="submit"]').first
             register_button.wait_for(state="visible", timeout=15000)
@@ -2378,6 +3099,38 @@ class VfsBot(ABC):
             else:
                 logging.warning("Register button remained disabled, clicking anyway...")
                 register_button.click()
+            
+            # التحقق من رسالة تطابق كلمة المرور وإعادة المحاولة عند الحاجة
+            try:
+                error_selector = 'text=The password and confirm password do not match'
+                error_visible = False
+                try:
+                    page.locator(error_selector).first.wait_for(state="visible", timeout=5000)
+                    error_visible = True
+                except Exception:
+                    error_visible = False
+                
+                if error_visible:
+                    logging.warning("Password mismatch error detected. Retyping passwords and resubmitting.")
+                    # إعادة تعبئة كلمة المرور والتأكيد
+                    if password_input and password_input.is_visible():
+                        password_input.fill("")
+                        page.wait_for_timeout(200)
+                        password_input.fill(password)
+                    if confirm_password_input and confirm_password_input.is_visible():
+                        confirm_password_input.fill("")
+                        page.wait_for_timeout(200)
+                        confirm_password_input.fill(password)
+                    
+                    page.wait_for_timeout(500)
+                    # إعادة النقر على التسجيل
+                    try:
+                        register_button.click()
+                        logging.info("Resubmitted registration after password mismatch.")
+                    except Exception as e:
+                        logging.warning(f"Could not resubmit after password mismatch: {e}")
+            except Exception as e:
+                logging.debug(f"Password mismatch handling skipped: {e}")
             
             # انتظار رسالة النجاح
             logging.info("Waiting for registration success message...")
@@ -2404,16 +3157,18 @@ class VfsBot(ABC):
             except Exception as e:
                 logging.warning(f"Could not verify success message: {e}")
             
-            # قراءة رابط التفعيل من الإيميل
-            logging.info("Reading activation email...")
+            # قراءة رابط التفعيل من الإيميل مع انتظار أطول
+            # البحث عن آخر رسالة موجهة لنفس الإيميل المسجل
+            logging.info(f"Reading activation email for {email} (waiting up to 10 minutes)...")
             activation_link = get_activation_link_from_email(
                 sender="donotreply@vfsglobal.com",
                 subject_keyword="Welcome",
-                timeout=300
+                timeout=600,
+                email_to=email  # البحث عن رسالة موجهة لهذا الحساب تحديداً
             )
             
             if not activation_link:
-                logging.error("Failed to get activation link from email")
+                logging.error("Failed to get activation link from email after waiting.")
                 return False
             
             # فتح رابط التفعيل
@@ -2424,7 +3179,62 @@ class VfsBot(ABC):
             except Exception:
                 logging.debug("Networkidle timeout during activation, continuing...")
             
-            page.wait_for_timeout(5000)
+            # انتظار عشوائي بين 25-35 ثانية لضمان اكتمال التفعيل
+            wait_time = random.randint(25, 35)
+            logging.info(f"Waiting {wait_time} seconds for activation to complete...")
+            page.wait_for_timeout(wait_time * 1000)
+            
+            # الانتظار حتى يظهر فورم تسجيل الدخول بعد التفعيل (حتى 30 ثانية)
+            logging.info("Waiting for login form to appear after activation...")
+            login_form_selectors = [
+                '#email',
+                '#password',
+                'input[formcontrolname="username"]',
+                'input[formcontrolname="password"]',
+                '#mat-input-0',
+                '#mat-input-1',
+                'input[id="inputEmail"]',
+                'button:has-text("Sign In")',
+                'button[type="submit"]'
+            ]
+            
+            login_form_found = False
+            max_wait_time = 30  # انتظار حتى 30 ثانية
+            wait_start = time.time()
+            
+            while (time.time() - wait_start) < max_wait_time:
+                for selector in login_form_selectors:
+                    try:
+                        element = page.locator(selector).first
+                        if element.is_visible(timeout=2000):
+                            logging.info(f"✅ Login form detected after activation (found: {selector})")
+                            login_form_found = True
+                            break
+                    except Exception:
+                        continue
+                
+                if login_form_found:
+                    break
+                
+                # انتظار قليل قبل المحاولة التالية
+                page.wait_for_timeout(2000)
+            
+            if not login_form_found:
+                logging.warning("Login form did not appear after waiting. Continuing anyway...")
+            
+            # إذا ظهر فورم تسجيل الدخول، تسجيل الدخول مباشرة من نفس الصفحة
+            if login_form_found:
+                logging.info("Login form found! Attempting to login from activation page...")
+                try:
+                    # تنفيذ خطوات ما قبل تسجيل الدخول
+                    self.pre_login_steps(page)
+                    
+                    # تسجيل الدخول مباشرة من نفس الصفحة
+                    self.login(page, email, password)
+                    logging.info("✅ Successfully logged in from activation page!")
+                except Exception as login_error:
+                    logging.warning(f"Login from activation page failed: {login_error}")
+                    logging.info("Continuing anyway - account should be activated")
             
             # تحديث حالة الحساب في الملف
             from utils.account_manager import update_account
