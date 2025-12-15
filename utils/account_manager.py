@@ -4,9 +4,38 @@ import logging
 from pathlib import Path
 from typing import Dict, Optional, List
 from datetime import datetime
+import os
 
 
-ACCOUNTS_FILE = "accounts.json"
+# مجلد الحسابات
+ACCOUNTS_DIR = Path("accounts")
+ACCOUNTS_DIR.mkdir(exist_ok=True)  # إنشاء المجلد إذا لم يكن موجوداً
+
+ACCOUNTS_FILE = ACCOUNTS_DIR / "accounts.json"
+
+# نقل الملفات القديمة إلى المجلد الجديد (إذا كانت موجودة في المجلد الرئيسي)
+def _migrate_old_accounts_files():
+    """نقل ملفات الحسابات القديمة من المجلد الرئيسي إلى مجلد accounts"""
+    try:
+        old_accounts_file = Path("accounts.json")
+        if old_accounts_file.exists() and not ACCOUNTS_FILE.exists():
+            import shutil
+            shutil.move(str(old_accounts_file), str(ACCOUNTS_FILE))
+            logging.info(f"✅ تم نقل ملف accounts.json إلى مجلد accounts/")
+        
+        # نقل ملفات accounts_*.json القديمة
+        for old_file in Path(".").glob("accounts_*.json"):
+            if old_file.is_file():
+                new_file = ACCOUNTS_DIR / old_file.name
+                if not new_file.exists():
+                    import shutil
+                    shutil.move(str(old_file), str(new_file))
+                    logging.info(f"✅ تم نقل ملف {old_file.name} إلى مجلد accounts/")
+    except Exception as e:
+        logging.debug(f"خطأ في نقل الملفات القديمة: {e}")
+
+# تنفيذ النقل عند استيراد الوحدة
+_migrate_old_accounts_files()
 
 
 def load_accounts() -> List[Dict]:
@@ -36,8 +65,8 @@ def save_account(account_data: Dict, session_id: Optional[str] = None) -> bool:
         # إضافة session_id إلى بيانات الحساب
         account_data['session_id'] = session_id
         
-        # حفظ في ملف منفصل لكل session
-        session_file = Path(f"accounts_{session_id}.json")
+        # حفظ في ملف منفصل لكل session داخل مجلد accounts
+        session_file = ACCOUNTS_DIR / f"accounts_{session_id}.json"
         
         # قراءة الحسابات الموجودة في ملف الجلسة
         session_accounts = []
@@ -124,8 +153,8 @@ def update_account(email: str, updates: Dict) -> bool:
 def get_latest_account(session_id: Optional[str] = None) -> Optional[Dict]:
     """الحصول على آخر حساب تم إنشاؤه (الأحدث) - من نفس الجلسة إذا كان session_id محدداً"""
     if session_id:
-        # البحث في ملف الجلسة المحدد
-        session_file = Path(f"accounts_{session_id}.json")
+        # البحث في ملف الجلسة المحدد داخل مجلد accounts
+        session_file = ACCOUNTS_DIR / f"accounts_{session_id}.json"
         if session_file.exists():
             try:
                 with open(session_file, 'r', encoding='utf-8') as f:

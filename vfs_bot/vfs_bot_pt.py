@@ -139,8 +139,8 @@ class VfsBotPt(VfsBot):
         """
         try:
             # Wait for page to be fully interactive (تقليل الوقت)
-            page.wait_for_load_state("networkidle", timeout=10000)
-            page.wait_for_timeout(500)
+            page.wait_for_load_state("networkidle", timeout=5000)  # تقليل من 10000 إلى 5000
+            page.wait_for_timeout(300)  # تقليل من 500 إلى 300
             
             # Check if login form is ready
             try:
@@ -209,28 +209,50 @@ class VfsBotPt(VfsBot):
             "#/appointment-details" in current_url and "dashboard" in current_url
         ) or "application-detail" in current_url
         
-        if not is_on_correct_page:
-            logging.info(f"📍 الرابط الحالي: {current_url}")
-            # محاولة الانتقال إلى الصفحات الصحيحة بالترتيب
-            navigation_success = False
-            for target_url in target_urls:
-                try:
-                    logging.info(f"🔄 محاولة الانتقال إلى: {target_url}")
-                    page.goto(target_url, wait_until="domcontentloaded", timeout=30000)
-                    page.wait_for_load_state("networkidle", timeout=20000)
-                    page.wait_for_timeout(2000)
-                    logging.info(f"✅ تم الانتقال إلى صفحة المواعيد بنجاح: {target_url}")
-                    navigation_success = True
-                    break
-                except Exception as nav_exc:
-                    logging.debug(f"⚠️ فشل الانتقال إلى {target_url}: {nav_exc}")
-                    continue
+        # التحقق من رسالة "No Application(s) Found." - إذا ظهرت، نحن في صفحة dashboard وليس في صفحة الحجز
+        no_application_found = False
+        try:
+            no_app_selectors = [
+                'text=No Application(s) Found',
+                'text=No Application(s) Found.',
+                'div:has-text("No Application(s) Found")',
+                'mat-tab-body:has-text("No Application(s) Found")'
+            ]
             
-            if not navigation_success:
-                logging.warning("⚠️ فشل الانتقال إلى جميع صفحات المواعيد")
+            for selector in no_app_selectors:
+                try:
+                    element = page.locator(selector).first
+                    if element.is_visible(timeout=3000):
+                        logging.info(f"⚠️ تم العثور على رسالة 'No Application(s) Found' - نحن في صفحة dashboard")
+                        no_application_found = True
+                        break
+                except Exception:
+                    continue
+        except Exception:
+            pass
+        
+        # إذا ظهرت رسالة "No Application(s) Found." أو لم نكن على الصفحة الصحيحة، نحاول الضغط على زر "Start New Booking"
+        if not is_on_correct_page or no_application_found:
+            if no_application_found:
+                logging.info("📍 نحن في صفحة dashboard - نحتاج للضغط على 'Start New Booking' للانتقال إلى صفحة الحجز")
+            else:
+                logging.info(f"📍 الرابط الحالي: {current_url}")
+            
+            # لا نعمل refresh - فقط نحاول الضغط على زر "Start New Booking" للانتقال
+            logging.info("🔍 البحث عن زر 'Start New Booking' للانتقال إلى صفحة الحجز...")
+            try:
+                start_booking_button = page.get_by_role("button", name="Start New Booking", timeout=5000)
+                if start_booking_button.is_visible():
+                    start_booking_button.click(timeout=10000)
+                    page.wait_for_timeout(2000)
+                    logging.info("✅ تم الانتقال إلى صفحة المواعيد بنجاح عبر زر 'Start New Booking'")
+                else:
+                    logging.warning("⚠️ زر 'Start New Booking' غير مرئي - المتابعة على الصفحة الحالية")
+            except Exception:
+                logging.warning("⚠️ لم يتم العثور على زر 'Start New Booking' - المتابعة على الصفحة الحالية")
         else:
             logging.info(f"✅ الرابط الحالي صحيح: {current_url}")
-            # التأكد من أن الصفحة محملة بشكل صحيح
+            # التأكد من أن الصفحة محملة بشكل صحيح (بدون refresh)
             try:
                 page.wait_for_load_state("networkidle", timeout=10000)
             except Exception:
@@ -242,37 +264,18 @@ class VfsBotPt(VfsBot):
                 # إذا لم يكن هذا أول محاولة، نعود إلى صفحة "Start New Booking"
                 if center_index > 0:
                     logging.info(f"التحقق من مركز آخر: {center_name}")
-                    # محاولة العودة إلى صفحة البداية
+                    # لا نعمل refresh - فقط نحاول الضغط على زر "Start New Booking"
+                    # البحث عن زر "Start New Booking"
                     try:
-                        # التحقق من الرابط أولاً
-                        current_url = page.url
-                        is_on_correct_page = (
-                            "#/appointment-details" in current_url and "dashboard" in current_url
-                        ) or "application-detail" in current_url
-                        
-                        if not is_on_correct_page:
-                            # محاولة الانتقال إلى إحدى الصفحات الصحيحة
-                            for target_url in target_urls:
-                                try:
-                                    page.goto(target_url, wait_until="domcontentloaded", timeout=30000)
-                                    page.wait_for_timeout(2000)
-                                    break
-                                except Exception:
-                                    continue
-                        # البحث عن زر "Start New Booking"
                         start_booking_button = page.get_by_role("button", name="Start New Booking", timeout=5000)
-                        start_booking_button.click(timeout=10000)
-                        page.wait_for_timeout(1000)
+                        if start_booking_button.is_visible():
+                            start_booking_button.click(timeout=10000)
+                            page.wait_for_timeout(1000)
+                            logging.info("✅ تم النقر على 'Start New Booking' للعودة إلى صفحة الحجز")
+                        else:
+                            logging.debug("⚠️ زر 'Start New Booking' غير مرئي - المتابعة على الصفحة الحالية")
                     except Exception:
-                        # إذا لم نجد الزر، نحاول الانتقال مباشرة
-                        logging.debug("محاولة الانتقال مباشرة لصفحة المواعيد")
-                        for target_url in target_urls:
-                            try:
-                                page.goto(target_url, wait_until="domcontentloaded", timeout=15000)
-                                page.wait_for_timeout(2000)
-                                break
-                            except Exception:
-                                continue
+                        logging.debug("⚠️ لم يتم العثور على زر 'Start New Booking' - المتابعة على الصفحة الحالية")
                 else:
                     # أول محاولة - التحقق من الرابط أولاً
                     logging.info(f"التحقق من مركز: {center_name}")
@@ -281,17 +284,7 @@ class VfsBotPt(VfsBot):
                         "#/appointment-details" in current_url and "dashboard" in current_url
                     ) or "application-detail" in current_url
                     
-                    if not is_on_correct_page:
-                        logging.info(f"🔄 الانتقال إلى صفحة المواعيد...")
-                        for target_url in target_urls:
-                            try:
-                                page.goto(target_url, wait_until="domcontentloaded", timeout=30000)
-                                page.wait_for_load_state("networkidle", timeout=20000)
-                                page.wait_for_timeout(2000)
-                                break
-                            except Exception:
-                                continue
-                    
+                    # لا نعمل refresh - فقط نحاول الضغط على زر "Start New Booking" إذا كان موجوداً
                     # محاولة النقر على "Start New Booking"
                     try:
                         start_booking_button = page.get_by_role("button", name="Start New Booking", timeout=5000)
@@ -299,10 +292,107 @@ class VfsBotPt(VfsBot):
                             start_booking_button.click(timeout=10000)
                             page.wait_for_timeout(1000)
                             logging.info("✅ تم النقر على 'Start New Booking'")
+                        else:
+                            logging.debug("⚠️ زر 'Start New Booking' غير مرئي - المتابعة مباشرة")
                     except Exception:
                         # لا مشكلة إذا لم نجد الزر - قد نكون بالفعل على الصفحة الصحيحة
                         logging.debug("الزر 'Start New Booking' غير موجود - المتابعة مباشرة")
 
+                # التحقق من نافذة Cloudflare Captcha والضغط على زر Submit إذا ظهرت
+                cloudflare_dialog_found = False
+                try:
+                    cloudflare_selectors = [
+                        'mat-dialog-container:has-text("Verify Captcha")',
+                        'app-cloudflare-dialog',
+                        'text=Verify Captcha',
+                        'mat-dialog-title:has-text("Verify Captcha")',
+                        'mat-dialog-container[role="dialog"]'
+                    ]
+                    
+                    for selector in cloudflare_selectors:
+                        try:
+                            element = page.locator(selector).first
+                            if element.is_visible(timeout=3000):
+                                logging.info("🔍 تم اكتشاف نافذة Cloudflare Captcha - انتظار 5 ثوانٍ ثم الضغط على Submit...")
+                                cloudflare_dialog_found = True
+                                break
+                        except Exception:
+                            continue
+                    
+                    if cloudflare_dialog_found:
+                        # انتظار 5 ثوانٍ كما طلب المستخدم
+                        page.wait_for_timeout(5000)
+                        
+                        # محاولة الضغط على زر Submit
+                        submit_button_selectors = [
+                            '/html/body/div[4]/div[2]/div/mat-dialog-container/div/div/app-cloudflare-dialog/div/mat-dialog-actions/div/button',
+                            'mat-dialog-actions button:has-text("Submit")',
+                            'button.mat-mdc-raised-button:has-text("Submit")',
+                            'app-cloudflare-dialog button:has-text("Submit")',
+                            'mat-dialog-container button.btn-brand-orange'
+                        ]
+                        
+                        submit_clicked = False
+                        for submit_selector in submit_button_selectors:
+                            try:
+                                submit_button = page.locator(submit_selector).first
+                                if submit_button.is_visible(timeout=5000):
+                                    submit_button.click(timeout=10000)
+                                    logging.info("✅ تم الضغط على زر Submit في نافذة Cloudflare Captcha")
+                                    submit_clicked = True
+                                    page.wait_for_timeout(2000)  # انتظار بعد الضغط
+                                    break
+                            except Exception:
+                                continue
+                        
+                        if not submit_clicked:
+                            logging.warning("⚠️ لم يتم العثور على زر Submit في نافذة Cloudflare Captcha")
+                except Exception as cf_error:
+                    logging.debug(f"خطأ في التحقق من نافذة Cloudflare Captcha: {cf_error}")
+                
+                # التحقق من ظهور نموذج "Appointment Details" قبل بدء عملية الحجز
+                logging.info("🔍 التحقق من ظهور نموذج 'Appointment Details'...")
+                appointment_form_found = False
+                appointment_form_selectors = [
+                    'h1:has-text("Appointment Details")',
+                    'mat-card.form-card',
+                    'form:has(mat-form-field)',
+                    'mat-form-field[formcontrolname="centerCode"]',
+                    'mat-select[formcontrolname="centerCode"]',
+                    'text=Choose your Application Centre',
+                    'text=All fields are mandatory'
+                ]
+                
+                for selector in appointment_form_selectors:
+                    try:
+                        element = page.locator(selector).first
+                        if element.is_visible(timeout=5000):
+                            logging.info(f"✅ تم العثور على نموذج 'Appointment Details' (found: {selector})")
+                            appointment_form_found = True
+                            break
+                    except Exception:
+                        continue
+                
+                if not appointment_form_found:
+                    logging.warning("⚠️ نموذج 'Appointment Details' غير موجود - محاولة الانتظار...")
+                    # انتظار إضافي للتحقق مرة أخرى
+                    page.wait_for_timeout(3000)
+                    for selector in appointment_form_selectors:
+                        try:
+                            element = page.locator(selector).first
+                            if element.is_visible(timeout=5000):
+                                logging.info(f"✅ تم العثور على نموذج 'Appointment Details' بعد الانتظار (found: {selector})")
+                                appointment_form_found = True
+                                break
+                        except Exception:
+                            continue
+                
+                if not appointment_form_found:
+                    logging.error("❌ نموذج 'Appointment Details' غير موجود - لا يمكن المتابعة")
+                    return None
+                
+                logging.info("✅ نموذج 'Appointment Details' موجود - بدء إجراءات الحجز...")
+                
                 # Select Visa Centre (تقليل وقت الانتظار)
                 logging.info(f"Selecting visa center: {center_name}...")
                 visa_centre_dropdown = page.wait_for_selector("mat-form-field", timeout=15000)
@@ -395,7 +485,84 @@ class VfsBotPt(VfsBot):
                     page.wait_for_timeout(1500)  # انتظار تحميل النتائج
 
                 # Check for appointment availability
-                # التحقق من رسالة "no appointment slots are currently available"
+                # أولاً: التحقق من ظهور نموذج "Your Details" - هذا يعني وجود موعد متاح فعلاً
+                try:
+                    # استخدام JavaScript للتحقق السريع من وجود نموذج "Your Details"
+                    your_details_found = page.evaluate("""
+                        (function() {
+                            // التحقق من وجود عنوان "Your Details"
+                            const h1Elements = document.querySelectorAll('h1');
+                            for (const h1 of h1Elements) {
+                                if (h1.textContent && h1.textContent.includes('Your Details')) {
+                                    const style = window.getComputedStyle(h1);
+                                    if (style.display !== 'none' && style.visibility !== 'hidden' && h1.offsetParent !== null) {
+                                        return true;
+                                    }
+                                }
+                            }
+                            
+                            // التحقق من وجود حقول النموذج المميزة
+                            const firstNameInput = document.querySelector('input#mat-input-3');
+                            const lastNameInput = document.querySelector('input#mat-input-4');
+                            const passportInput = document.querySelector('input#mat-input-5');
+                            
+                            if (firstNameInput || lastNameInput || passportInput) {
+                                // التحقق من أن الحقول مرئية
+                                const checkVisible = (el) => {
+                                    if (!el) return false;
+                                    const style = window.getComputedStyle(el);
+                                    return style.display !== 'none' && style.visibility !== 'hidden' && el.offsetParent !== null;
+                                };
+                                
+                                if (checkVisible(firstNameInput) || checkVisible(lastNameInput) || checkVisible(passportInput)) {
+                                    return true;
+                                }
+                            }
+                            
+                            // التحقق من وجود placeholder يحتوي على "first name" أو "last name" أو "passport"
+                            const inputs = document.querySelectorAll('input[placeholder]');
+                            for (const input of inputs) {
+                                const placeholder = (input.getAttribute('placeholder') || '').toLowerCase();
+                                if ((placeholder.includes('first name') || 
+                                     placeholder.includes('last name') || 
+                                     placeholder.includes('passport number')) &&
+                                    input.offsetParent !== null) {
+                                    return true;
+                                }
+                            }
+                            
+                            // التحقق من وجود نص "First Name" أو "Last Name" في الصفحة
+                            const bodyText = document.body.textContent || '';
+                            if (bodyText.includes('First Name') && bodyText.includes('Last Name') && 
+                                bodyText.includes('Passport Number')) {
+                                // التحقق من أن النموذج مرئي
+                                const form = document.querySelector('form') || document.querySelector('mat-card');
+                                if (form) {
+                                    const style = window.getComputedStyle(form);
+                                    if (style.display !== 'none' && style.visibility !== 'hidden' && form.offsetParent !== null) {
+                                        return true;
+                                    }
+                                }
+                            }
+                            
+                            return false;
+                        })();
+                    """)
+                    
+                    if your_details_found:
+                        # إذا ظهر نموذج "Your Details"، فهذا يعني وجود موعد متاح
+                        # إرجاع قائمة بالمواعيد المتاحة
+                        appointment_dates = [f"Center: {center_name}", "APPOINTMENTS_AVAILABLE - Your Details Form Found"]
+                        logging.info(f"🎉🎉🎉 تم العثور على نموذج 'Your Details' في {center_name} - موعد متاح فعلاً! 🎉🎉🎉")
+                        logging.info(f"✅ Found appointments in {center_name}! (Your Details form is visible)")
+                        logging.info(f"📧 سيتم إرسال إشعار بالبريد الإلكتروني الآن...")
+                        return appointment_dates
+                    else:
+                        logging.debug(f"⚠️ لم يتم العثور على نموذج 'Your Details' في {center_name} - المتابعة للتحقق من الرسائل الأخرى")
+                except Exception as e:
+                    logging.debug(f"Error checking for 'Your Details' form: {e}")
+                
+                # ثانياً: التحقق من رسالة "no appointment slots are currently available"
                 no_slots_message = "We are sorry but no appointment slots are currently available"
                 try:
                     # انتظار ظهور رسالة أو تواريخ المواعيد
@@ -449,6 +616,49 @@ class VfsBotPt(VfsBot):
                         
                 except Exception as e:
                     logging.debug(f"Error checking appointments in {center_name}: {e}")
+                    # في حالة الخطأ، نتحقق من وجود نموذج "Your Details" أولاً
+                    try:
+                        # استخدام نفس التحقق المحسّن
+                        your_details_check = page.evaluate("""
+                            (function() {
+                                // التحقق من وجود عنوان "Your Details"
+                                const h1Elements = document.querySelectorAll('h1');
+                                for (const h1 of h1Elements) {
+                                    if (h1.textContent && h1.textContent.includes('Your Details')) {
+                                        const style = window.getComputedStyle(h1);
+                                        if (style.display !== 'none' && style.visibility !== 'hidden' && h1.offsetParent !== null) {
+                                            return true;
+                                        }
+                                    }
+                                }
+                                
+                                // التحقق من وجود حقول النموذج المميزة
+                                const firstNameInput = document.querySelector('input#mat-input-3');
+                                const lastNameInput = document.querySelector('input#mat-input-4');
+                                const passportInput = document.querySelector('input#mat-input-5');
+                                
+                                if (firstNameInput || lastNameInput || passportInput) {
+                                    const checkVisible = (el) => {
+                                        if (!el) return false;
+                                        const style = window.getComputedStyle(el);
+                                        return style.display !== 'none' && style.visibility !== 'hidden' && el.offsetParent !== null;
+                                    };
+                                    
+                                    if (checkVisible(firstNameInput) || checkVisible(lastNameInput) || checkVisible(passportInput)) {
+                                        return true;
+                                    }
+                                }
+                                
+                                return false;
+                            })();
+                        """)
+                        
+                        if your_details_check:
+                            logging.info(f"🎉 تم العثور على نموذج 'Your Details' في {center_name} (error case) - موعد متاح فعلاً!")
+                            return [f"Center: {center_name}", "APPOINTMENTS_AVAILABLE - Your Details Form Found"]
+                    except:
+                        pass
+                    
                     # في حالة الخطأ، نتحقق مرة أخرى من وجود رسالة "no slots"
                     try:
                         page_text = page.inner_text("body")
