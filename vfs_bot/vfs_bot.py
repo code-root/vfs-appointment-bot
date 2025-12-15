@@ -2850,10 +2850,104 @@ class VfsBot(ABC):
         try:
             from utils.account_manager import save_account, get_unused_account
             from utils.email_reader import get_activation_link_from_email
+            from utils.config_reader import get_config_value, initialize_config
             
-            # دائماً إنشاء بيانات جديدة وعدم استخدام أي حساب محفوظ لتجنب كلمات مرور ثابتة
-            random_name = ''.join(random.choices(string.ascii_lowercase, k=8))
-            email = f"{random_name}{email_domain}"
+            # تهيئة الإعدادات
+            initialize_config()
+            
+            # قراءة إعدادات إنشاء الإيميل
+            email_generation_mode = get_config_value("email-generation", "email_generation_mode", "random").lower()
+            fixed_email_base = get_config_value("email-generation", "fixed_email_base", "")
+            email_domain_from_config = get_config_value("email-generation", "email_domain", email_domain)
+            
+            # استخدام email_domain من الإعدادات إذا كان متوفراً
+            if email_domain_from_config and email_domain_from_config != email_domain:
+                email_domain = email_domain_from_config
+            
+            # إنشاء الإيميل بناءً على الوضع المحدد
+            if email_generation_mode == "fixed" and fixed_email_base:
+                # استخدام إيميل ثابت مع إضافة نقطة بناءً على عدد الأحرف
+                # وإضافة نص عشوائي لضمان أن الإيميل فريد في كل مرة
+                from utils.account_manager import get_account_by_email
+                
+                max_attempts = 10  # محاولات قصوى لإنشاء إيميل فريد
+                email = None
+                
+                for attempt in range(max_attempts):
+                    # حساب عدد الأحرف قبل @
+                    if "@" in fixed_email_base:
+                        local_part, domain_part = fixed_email_base.split("@", 1)
+                        # إضافة نص عشوائي قصير (3-4 أحرف) في نهاية الجزء المحلي لضمان التفرد
+                        random_suffix = ''.join(random.choices(string.ascii_lowercase + string.digits, k=4))
+                        
+                        # حساب عدد النقاط المطلوبة بناءً على طول الجزء المحلي
+                        num_chars = len(local_part)
+                        if num_chars > 1:
+                            # حساب عدد النقاط: نقطة واحدة لكل حرفين تقريباً
+                            num_dots = max(1, num_chars // 2)  # على الأقل نقطة واحدة إذا كان هناك أكثر من حرفين
+                            
+                            # إضافة النقاط بشكل عشوائي في مواضع مختلفة
+                            local_chars = list(local_part)
+                            # إنشاء قائمة بمواضع محتملة للنقاط (ولكن ليس في البداية أو النهاية)
+                            possible_dot_positions = [i for i in range(1, len(local_chars) - 1)]
+                            
+                            # اختيار مواضع عشوائية للنقاط
+                            if len(possible_dot_positions) > 0:
+                                num_dots_to_add = min(num_dots, len(possible_dot_positions))
+                                selected_positions = random.sample(possible_dot_positions, num_dots_to_add)
+                                selected_positions.sort(reverse=True)  # ترتيب عكسي لإدراج النقاط من النهاية للبداية
+                                
+                                # إضافة النقاط في المواضع المختارة
+                                for pos in selected_positions:
+                                    local_chars.insert(pos, '.')
+                            
+                            local_part_with_dots = ''.join(local_chars)
+                            # التأكد من عدم وجود نقطة في البداية أو النهاية
+                            local_part_with_dots = local_part_with_dots.strip('.')
+                            # التأكد من عدم وجود نقطة قبل @ مباشرة
+                            if local_part_with_dots.endswith('.'):
+                                local_part_with_dots = local_part_with_dots[:-1]
+                            
+                            # إضافة النص العشوائي قبل @ مباشرة
+                            email = f"{local_part_with_dots}.{random_suffix}@{domain_part}"
+                        else:
+                            # إذا كان الجزء المحلي قصيراً جداً، نضيف النص العشوائي فقط
+                            email = f"{local_part}.{random_suffix}@{domain_part}"
+                    else:
+                        # إذا لم يكن هناك @، نستخدم الإيميل كما هو مع إضافة نص عشوائي
+                        random_suffix = ''.join(random.choices(string.ascii_lowercase + string.digits, k=4))
+                        email = f"{fixed_email_base}.{random_suffix}"
+                    
+                    # التحقق من أن الإيميل غير مستخدم مسبقاً
+                    existing_account = get_account_by_email(email)
+                    if not existing_account:
+                        # الإيميل فريد، يمكن استخدامه
+                        logging.info(f"📧 استخدام إيميل ثابت فريد مع نقاط: {email}")
+                        break
+                    else:
+                        # الإيميل مستخدم مسبقاً، محاولة أخرى
+                        logging.debug(f"⚠️ الإيميل {email} مستخدم مسبقاً، محاولة أخرى...")
+                        if attempt == max_attempts - 1:
+                            # إذا فشلت جميع المحاولات، نستخدم إيميل عشوائي كبديل
+                            logging.warning(f"⚠️ فشل إنشاء إيميل فريد بعد {max_attempts} محاولات، استخدام إيميل عشوائي كبديل")
+                            random_name = ''.join(random.choices(string.ascii_lowercase, k=8))
+                            email = f"{random_name}{email_domain}"
+                            logging.info(f"📧 استخدام إيميل عشوائي كبديل: {email}")
+                
+                # إذا لم يتم إنشاء إيميل بعد جميع المحاولات، نستخدم الإيميل الأساسي مع نص عشوائي
+                if not email:
+                    random_suffix = ''.join(random.choices(string.ascii_lowercase + string.digits, k=4))
+                    if "@" in fixed_email_base:
+                        local_part, domain_part = fixed_email_base.split("@", 1)
+                        email = f"{local_part}.{random_suffix}@{domain_part}"
+                    else:
+                        email = f"{fixed_email_base}.{random_suffix}"
+                    logging.info(f"📧 استخدام إيميل ثابت مع نص عشوائي: {email}")
+            else:
+                # إنشاء إيميل عشوائي (السلوك الافتراضي)
+                random_name = ''.join(random.choices(string.ascii_lowercase, k=8))
+                email = f"{random_name}{email_domain}"
+                logging.info(f"📧 استخدام إيميل عشوائي: {email}")
             
             # Password ثابت حسب طلب المستخدم (مع تحقق السياسة)
             FIXED_PASSWORD = "SoFa100200@@"
