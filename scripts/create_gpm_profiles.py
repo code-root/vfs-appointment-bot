@@ -1,12 +1,16 @@
 """
 سكربت لإنشاء 100 بروفايل GPM في مجموعة VFS_Bot
 """
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+
 import requests
 import time
 import logging
 import random
 from datetime import datetime
-from pathlib import Path
 from utils.config_reader import get_config_section, initialize_config
 from utils.proxy_manager import load_proxies, format_proxy_for_gpm
 

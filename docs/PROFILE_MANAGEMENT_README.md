@@ -6,7 +6,7 @@
 
 ## الملفات المضافة
 
-1. **`create_gpm_profiles.py`** - سكربت لإنشاء 100 بروفايل GPM في مجموعة "VFS_Bot"
+1. **`scripts/create_gpm_profiles.py`** - سكربت لإنشاء 100 بروفايل GPM في مجموعة "VFS_Bot"
 2. **`utils/profile_manager.py`** - مدير البروفايلات لتتبع البروفايلات المستخدمة
 3. **`used_profiles.json`** - ملف لتتبع البروفايلات المستخدمة (يُنشأ تلقائياً)
 
@@ -17,7 +17,7 @@
 قم بتشغيل السكربت لإنشاء البروفايلات:
 
 ```bash
-python create_gpm_profiles.py
+python scripts/create_gpm_profiles.py
 ```
 
 السكربت سيقوم بـ:

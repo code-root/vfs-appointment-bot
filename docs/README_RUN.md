@@ -94,9 +94,20 @@ appointment_params = {
 
 ---
 
+## سكربتات المساعدة (`scripts/`)
+
+من **جذر المشروع**:
+
+```bash
+python scripts/test_gpm_connection.py
+python scripts/create_gpm_profile.py
+```
+
+راجع أيضاً `docs/README_GPM.md` و`docs/PROFILE_MANAGEMENT_README.md`.
+
 ## الدعم:
 
-للمزيد من المساعدة، راجع ملفات الإعدادات في مجلد `config/`
+للمزيد من المساعدة، راجع ملفات الإعدادات في مجلد `config/` ومجلد `docs/`.
 
 
 

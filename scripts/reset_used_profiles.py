@@ -1,6 +1,11 @@
 """
 سكربت لإعادة تعيين قائمة البروفايلات المستخدمة
 """
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+
 import logging
 from utils.profile_manager import reset_used_profiles, cleanup_used_profiles
 from utils.config_reader import get_config_section, initialize_config

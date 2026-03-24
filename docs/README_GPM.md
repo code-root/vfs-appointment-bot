@@ -12,8 +12,9 @@ GPM (GoLogin Profile Manager) هو أداة لإدارة بروفايلات ال
 
 ### 2. إنشاء بروفايل جديد
 ```bash
-python create_gpm_profile.py
+python scripts/create_gpm_profile.py
 ```
+(من جذر المشروع — المجلد الذي يحتوي `run_vfs_bot.py`.)
 
 أدخل:
 - اسم البروفايل
@@ -52,7 +53,7 @@ python run_vfs_bot.py
 **السبب:** معرف البروفايل غير موجود أو غير صحيح
 
 **الحل:**
-1. قم بإنشاء بروفايل جديد باستخدام `python create_gpm_profile.py`
+1. قم بإنشاء بروفايل جديد باستخدام `python scripts/create_gpm_profile.py`
 2. أو افتح GPM يدوياً وانسخ معرف البروفايل
 3. حدّث `profile_id` في `config/gpm.ini`
 

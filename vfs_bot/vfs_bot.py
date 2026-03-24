@@ -2755,8 +2755,10 @@ class VfsBot(ABC):
                 logging.error("❌ Email input field not found after all attempts")
                 # محاولة التقاط screenshot للمساعدة في التشخيص
                 try:
-                    page.screenshot(path="error_email_field_not_found.png")
-                    logging.info("Screenshot saved to error_email_field_not_found.png")
+                    _err_shot = current_dir / "docs" / "images" / "error_email_field_not_found.png"
+                    _err_shot.parent.mkdir(parents=True, exist_ok=True)
+                    page.screenshot(path=str(_err_shot))
+                    logging.info("Screenshot saved to %s", _err_shot)
                 except Exception:
                     pass
                 return False

@@ -1,0 +1,14 @@
+# Keeps GitHub Actions and Python dependencies up to date (optional; enable in repo Settings if desired)
+
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+
+  - package-ecosystem: pip
+    directory: /
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5

@@ -1,6 +1,11 @@
 """
 سكربت لملء ملف used_profiles.json بجميع البروفايلات الموجودة في مجموعة VFS_Bot
 """
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+
 import logging
 from utils.config_reader import get_config_section, initialize_config
 from utils.profile_manager import (

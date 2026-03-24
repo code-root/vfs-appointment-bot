@@ -1,12 +1,16 @@
 import argparse
 import logging
 import sys
+from pathlib import Path
 from typing import Dict
 
-from vfs_appointment_bot.utils.config_reader import get_config_value, initialize_config
-from vfs_appointment_bot.utils.timer import countdown
-from vfs_appointment_bot.vfs_bot.vfs_bot import LoginError
-from vfs_appointment_bot.vfs_bot.vfs_bot_factory import (
+# جذر المشروع (تشغيل من المجلد الجذر: python main.py ...)
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+from utils.config_reader import get_config_value, initialize_config
+from utils.timer import countdown
+from vfs_bot.vfs_bot import LoginError
+from vfs_bot.vfs_bot_factory import (
     UnsupportedCountryError,
     get_vfs_bot,
 )

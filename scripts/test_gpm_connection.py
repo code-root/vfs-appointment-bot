@@ -7,9 +7,7 @@ import requests
 import sys
 from pathlib import Path
 
-# إضافة المسار الحالي
-current_dir = Path(__file__).parent
-sys.path.insert(0, str(current_dir))
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from utils.config_reader import initialize_config, get_config_section
 

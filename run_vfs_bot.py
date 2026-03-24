@@ -20,7 +20,6 @@ current_dir = Path(__file__).parent
 sys.path.insert(0, str(current_dir))
 
 from utils.config_reader import get_config_value, initialize_config
-from utils.timer import countdown
 from vfs_bot.vfs_bot import LoginError
 from vfs_bot.vfs_bot_factory import (
     UnsupportedCountryError,

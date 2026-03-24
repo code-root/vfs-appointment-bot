@@ -6,9 +6,8 @@
 import sys
 from pathlib import Path
 
-# إضافة المسار الحالي إلى sys.path
-current_dir = Path(__file__).parent
-sys.path.insert(0, str(current_dir))
+# جذر المشروع (تشغيل من المجلد الجذر: python scripts/create_gpm_profile.py)
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from utils.gpm_selenium_client import GpmSeleniumClient, GpmSeleniumClientError
 import logging
