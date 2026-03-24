@@ -49,11 +49,14 @@ python playwright selenium automation vfs-global appointment-booking gologin bro
 
 ## Optional website URL
 
-If you publish docs only on GitHub:
+If you publish docs only on GitHub, point **Website** to the main README or a language-specific guide:
 
 ```
 https://github.com/code-root/vfs-appointment-bot#readme
 ```
+
+- English documentation file: `https://github.com/code-root/vfs-appointment-bot/blob/main/docs/README_EN.md`
+- التوثيق العربي: `https://github.com/code-root/vfs-appointment-bot/blob/main/docs/README_AR.md`
 
 ## Related: CI workflow
 

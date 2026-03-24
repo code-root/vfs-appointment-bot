@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 1220" width="920" height="1220">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#0f172a"/>
+      <stop offset="100%" style="stop-color:#1e293b"/>
+    </linearGradient>
+    <filter id="sh" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="3" stdDeviation="5" flood-opacity="0.3"/>
+    </filter>
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@500;700&amp;family=IBM+Plex+Sans:wght@500;600&amp;display=swap");
+      .step { fill: #1e3a5f; stroke: #38bdf8; stroke-width: 2; filter: url(#sh); }
+      .dec { fill: #422006; stroke: #fbbf24; stroke-width: 2; filter: url(#sh); }
+      .ok { fill: #14532d; stroke: #4ade80; stroke-width: 2; filter: url(#sh); }
+      .title { fill: #f8fafc; font-size: 22px; font-weight: 700; font-family: "IBM Plex Sans Arabic", Tahoma, sans-serif; }
+      .sub { fill: #94a3b8; font-size: 12px; font-family: "IBM Plex Sans", sans-serif; }
+      .ar { fill: #e2e8f0; font-size: 15px; font-weight: 600; font-family: "IBM Plex Sans Arabic", Tahoma, sans-serif; }
+      .en { fill: #cbd5e1; font-size: 11px; font-family: "IBM Plex Sans", sans-serif; }
+      .arrow { stroke: #94a3b8; stroke-width: 2.5; fill: none; marker-end: url(#m); }
+      .arrow-yes { stroke: #4ade80; stroke-width: 2.5; fill: none; marker-end: url(#mg); }
+      .arrow-no { stroke: #fbbf24; stroke-width: 2.5; fill: none; marker-end: url(#my); }
+    </style>
+    <marker id="m" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L7,3 z" fill="#94a3b8"/>
+    </marker>
+    <marker id="mg" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L7,3 z" fill="#4ade80"/>
+    </marker>
+    <marker id="my" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L7,3 z" fill="#fbbf24"/>
+    </marker>
+  </defs>
+  <rect width="100%" height="100%" fill="url(#bg)"/>
+  <text x="460" y="44" text-anchor="middle" class="title">???? ?????: ?? ??????? ??? ?????</text>
+  <text x="460" y="68" text-anchor="middle" class="sub">VFS Appointment Bot — conceptual flow</text>
+
+  <rect class="step" x="260" y="95" width="400" height="68" rx="10"/>
+  <text x="460" y="122" text-anchor="middle" class="ar">? — ????? ????????? ???????</text>
+  <text x="460" y="144" text-anchor="middle" class="en">config · vfs-url · credentials · optional GPM</text>
+
+  <rect class="step" x="260" y="198" width="400" height="68" rx="10"/>
+  <text x="460" y="225" text-anchor="middle" class="ar">? — ????? ??????? (Playwright / GPM)</text>
+  <text x="460" y="247" text-anchor="middle" class="en">Local launch or CDP profile</text>
+
+  <rect class="step" x="260" y="301" width="400" height="68" rx="10"/>
+  <text x="460" y="328" text-anchor="middle" class="ar">? — ??? ????? VFS Global</text>
+  <text x="460" y="350" text-anchor="middle" class="en">Navigate to portal login</text>
+
+  <rect class="step" x="260" y="404" width="400" height="68" rx="10"/>
+  <text x="460" y="431" text-anchor="middle" class="ar">? — ????? ?????? ???????</text>
+  <text x="460" y="453" text-anchor="middle" class="en">Login · activation email if needed</text>
+
+  <rect class="step" x="260" y="507" width="400" height="68" rx="10"/>
+  <text x="460" y="534" text-anchor="middle" class="ar">? — ???? ?????? (???? · ??? · ?????)</text>
+  <text x="460" y="556" text-anchor="middle" class="en">DE / IT / PT specific steps</text>
+
+  <rect class="dec" x="310" y="608" width="300" height="64" rx="10"/>
+  <text x="460" y="635" text-anchor="middle" class="ar">???? ?????</text>
+  <text x="460" y="656" text-anchor="middle" class="en">Slots available?</text>
+
+  <rect class="ok" x="520" y="708" width="320" height="64" rx="10"/>
+  <text x="680" y="735" text-anchor="middle" class="ar">??? ? ???????</text>
+  <text x="680" y="757" text-anchor="middle" class="en">Telegram · Email · Twilio</text>
+
+  <rect class="step" x="80" y="708" width="320" height="64" rx="10"/>
+  <text x="240" y="735" text-anchor="middle" class="ar">?? ? ?????? ?????? ???</text>
+  <text x="240" y="757" text-anchor="middle" class="en">Loop / multi-window runner</text>
+
+  <rect class="step" x="260" y="818" width="400" height="68" rx="10"/>
+  <text x="460" y="845" text-anchor="middle" class="ar">????? ??????</text>
+  <text x="460" y="867" text-anchor="middle" class="en">Close browser · stop GPM profile</text>
+
+  <!-- Vertical spine -->
+  <path class="arrow" d="M 460 163 L 460 198"/>
+  <path class="arrow" d="M 460 266 L 460 301"/>
+  <path class="arrow" d="M 460 369 L 460 404"/>
+  <path class="arrow" d="M 460 472 L 460 507"/>
+  <path class="arrow" d="M 460 575 L 460 608"/>
+
+  <!-- Decision branches -->
+  <path class="arrow-yes" d="M 610 672 L 650 672 L 650 708"/>
+  <text x="625" y="668" class="en" fill="#4ade80" font-size="11px">Yes</text>
+  <path class="arrow-no" d="M 310 640 L 240 640 L 240 708"/>
+  <text x="275" y="632" class="en" fill="#fbbf24" font-size="11px">No</text>
+
+  <!-- Merge to cleanup: from notify down, from retry loop back up (simplified: both to cleanup) -->
+  <path class="arrow" d="M 680 772 L 680 800 L 460 800 L 460 818"/>
+  <path class="arrow" d="M 240 772 L 240 790 L 460 790"/>
+  <path class="arrow" d="M 460 790 L 460 818"/>
+
+  <text x="460" y="1188" text-anchor="middle" class="sub" style="font-family:IBM Plex Sans Arabic, sans-serif">???? ??????? — ??????? ??????? ?? VFS ?? ?????</text>
+</svg>

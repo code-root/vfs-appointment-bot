@@ -1,5 +1,7 @@
 # دليل استخدام GPM مع VFS Bot
 
+للدليل الكامل: [README_AR.md](README_AR.md) · [README_EN.md](README_EN.md)
+
 ## ما هو GPM؟
 GPM (GoLogin Profile Manager) هو أداة لإدارة بروفايلات المتصفح المتعددة مع بصمات رقمية مختلفة.
 

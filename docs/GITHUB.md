@@ -1,5 +1,7 @@
 # GitHub: إنشاء المستودع والرفع
 
+للدليل الكامل: [README_AR.md](README_AR.md) · [README_EN.md](README_EN.md)
+
 ## إنشاء مستودع جديد
 
 إذا ظهر **"Repository not found"**، أنشئ المستودع على GitHub أولاً:
