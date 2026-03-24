@@ -1,6 +1,6 @@
 # أوامر تشغيل بوت مواعيد VFS
 
-للدليل الكامل: [README_AR.md](README_AR.md) (عربي) · [README_EN.md](README_EN.md) (English)
+للدليل الكامل: [README.md (English)](../README.md) · [README_AR.md (عربي)](README_AR.md)
 
 ## الطريقة الأولى: استخدام ملف التشغيل (الأسهل)
 

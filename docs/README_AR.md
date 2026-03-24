@@ -1,14 +1,13 @@
 # بوت مواعيد VFS — التوثيق (العربية)
 
-[← العودة لجذر المشروع](../README.md) · [English documentation](README_EN.md)
+[← README الرئيسي بالإنجليزية (الافتراضي)](../README.md)
 
 بوت بلغة **Python** للتعامل مع بوابات **VFS Global** (تسجيل دخول، مسارات مواعيد، وغيرها حسب تنفيذ كل بلد) لوجهات **ألمانيا (DE)** و**إيطاليا (IT)** و**البرتغال (PT)**، مع دعم اختياري لـ **GPM**، وتشغيل بعدة **نوافذ/خيوط**، وإشعارات عبر **Telegram** و**البريد** و**Twilio**.
 
 **المستودع:** [github.com/code-root/vfs-appointment-bot](https://github.com/code-root/vfs-appointment-bot)
 
-### GitHub: الوصف والوسوم وسير العمل
+### GitHub: CI والأتمتة
 
-- **الوصف المقترح ووسوم (Topics) المقترحة:** [`.github/REPOSITORY_METADATA.md`](../.github/REPOSITORY_METADATA.md) (عربي + إنجليزي).
 - **سير عمل CI:** [`.github/workflows/ci.yml`](../.github/workflows/ci.yml) عند الدفع إلى `main` أو `master`.
 - **Dependabot (اختياري):** [`.github/dependabot.yml`](../.github/dependabot.yml) لتحديثات pip وإجراءات GitHub.
 
@@ -139,7 +138,7 @@ playwright install firefox   # إذا كان browser.ini يستخدم firefox
 | [README_RUN.md](README_RUN.md) | طرق التشغيل (ويندوز/لينكس/ماك) |
 | [PROFILE_MANAGEMENT_README.md](PROFILE_MANAGEMENT_README.md) | إدارة مجموعات البروفايلات و`used_profiles.json` |
 | [GITHUB.md](GITHUB.md) | إنشاء المستودع على GitHub والرفع واستكشاف أخطاء git |
-| [README_EN.md](README_EN.md) | التوثيق بالإنجليزية |
+| [README.md](../README.md) | التوثيق بالإنجليزية (الافتراضي في جذر المشروع) |
 | [diagrams/PROCESS.md](diagrams/PROCESS.md) | **مخططات Mermaid:** إعداد → متصفح/GPM → دخول VFS → مسار الموعد → فحص → إشعار. |
 | [diagrams/vfs-journey-overview.svg](diagrams/vfs-journey-overview.svg) | **صورة SVG توضيحية** (عربي + إنجليزي). |
 

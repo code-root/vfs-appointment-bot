@@ -1,6 +1,6 @@
 # مخططات العملية — من الإعداد إلى الحجز / Process diagrams (login → booking)
 
-[← التوثيق العربي](../README_AR.md) · [← English docs](../README_EN.md) · [English summary below](#english-summary) · [صورة SVG توضيحية](vfs-journey-overview.svg)
+[← README الرئيسي (إنجليزي)](../../README.md) · [← التوثيق العربي](../README_AR.md) · [English summary below](#english-summary) · [صورة SVG](vfs-journey-overview.svg)
 
 تُعرض مخططات **Mermaid** تلقائياً على GitHub عند عرض هذا الملف. المسار الفعلي قد يختلف قليلاً حسب **البلد** (DE / IT / PT) وتغيّرات موقع VFS.
 

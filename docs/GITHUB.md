@@ -1,6 +1,6 @@
 # GitHub: إنشاء المستودع والرفع
 
-للدليل الكامل: [README_AR.md](README_AR.md) · [README_EN.md](README_EN.md)
+للدليل الكامل: [README.md (إنجليزي)](../README.md) · [README_AR.md (عربي)](README_AR.md)
 
 ## إنشاء مستودع جديد
 
