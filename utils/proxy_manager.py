@@ -76,9 +76,9 @@ def validate_proxy_format(proxy: str) -> bool:
     if len(parts) < 2:
         return False
     
-    # التحقق من أن الجزء الأول (IP) صحيح
-    ip = parts[0]
-    if not ip or len(ip) < 7:  # الحد الأدنى لطول IP صحيح
+    # التحقق من أن الجزء الأول (Host/IP) صحيح
+    host = parts[0]
+    if not host or len(host) < 3:  # الحد الأدنى لطول hostname/IP (مثل "a.b" أو "1.1.1")
         return False
     
     # التحقق من أن الجزء الثاني (Port) رقم صحيح
@@ -89,45 +89,61 @@ def validate_proxy_format(proxy: str) -> bool:
     except (ValueError, IndexError):
         return False
     
+    # إذا كان هناك username وpassword (4 أجزاء)، تأكد من أنهما غير فارغين
+    if len(parts) >= 4:
+        username = parts[2] if len(parts) > 2 else ""
+        password = parts[3] if len(parts) > 3 else ""
+        if not username or not password:
+            return False
+    
     return True
 
 
 def format_proxy_for_gpm(proxy: str) -> str:
     """
-    تحويل البروكسي إلى صيغة GPM
-    الصيغ المدعومة:
-    - HTTP proxy: IP:Port:User:Pass
+    تحويل البروكسي إلى صيغة GPM حسب وثائق API
+    
+    الصيغ المدعومة حسب GPM API:
+    - HTTP proxy: IP:Port:User:Pass (بدون http://)
     - Socks5: socks5://IP:Port:User:Pass
     - TMProxy: tm://API_KEY|True,False
     - TinProxy: tin://API_KEY|True,False
     - TinsoftProxy: tinsoft://API_KEY|True,False
+    
+    المرجع: GPM API Documentation
     """
     if not proxy:
         return ""
     
     proxy = proxy.strip()
     
-    # إذا كان البروكسي يحتوي على صيغة خاصة (tm://, tin://, etc.)، اتركه كما هو
+    # إذا كان البروكسي يحتوي على صيغة خاصة (tm://, tin://, tinsoft://, socks5://)، اتركه كما هو
     if proxy.startswith(("tm://", "tin://", "tinsoft://", "socks5://")):
         return proxy
     
-    # إذا كان البروكسي يحتوي على ://، اتركه كما هو
+    # إذا كان البروكسي يحتوي على :// (لكن ليس من الأنواع الخاصة أعلاه)، اتركه كما هو
     if "://" in proxy:
         return proxy
     
-    # إذا كان البروكسي يحتوي على 4 أجزاء (IP:Port:User:Pass)، استخدمه مباشرة
+    # تقسيم البروكسي إلى أجزاء
     parts = proxy.split(":")
+    
+    # HTTP proxy: IP:Port:User:Pass (4 أجزاء) - GPM يتعامل معها مباشرة بدون http://
     if len(parts) == 4:
+        # إرجاع الصيغة كما هي (GPM يتوقع IP:Port:User:Pass بدون http://)
         return proxy
     
-    # إذا كان البروكسي يحتوي على جزئين فقط (IP:Port)، أضف socks5://
+    # إذا كان البروكسي يحتوي على جزئين فقط (host:port) - HTTP بدون مصادقة
     if len(parts) == 2:
-        return f"socks5://{proxy}"
+        # GPM يتوقع IP:Port للبروكسيات HTTP بدون مصادقة
+        return proxy
     
-    # إذا كان البروكسي يحتوي على 3 أجزاء (IP:Port:User)، أضف socks5://
+    # إذا كان البروكسي يحتوي على 3 أجزاء (host:port:user) - HTTP مع username فقط
     if len(parts) == 3:
-        return f"socks5://{proxy}"
+        # GPM يتوقع IP:Port:User للبروكسيات HTTP مع username فقط
+        return proxy
     
+    # في حالة أخرى، إرجاع البروكسي كما هو
     return proxy
 
 

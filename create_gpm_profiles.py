@@ -4,8 +4,11 @@
 import requests
 import time
 import logging
+import random
 from datetime import datetime
+from pathlib import Path
 from utils.config_reader import get_config_section, initialize_config
+from utils.proxy_manager import load_proxies, format_proxy_for_gpm
 
 # إعدادات التسجيل
 logging.basicConfig(
@@ -13,7 +16,7 @@ logging.basicConfig(
     format='%(asctime)s - %(levelname)s - %(message)s'
 )
 
-def create_gpm_profile(gpm_url: str, profile_number: int, group_name: str = "VFS_Bot") -> str:
+def create_gpm_profile(gpm_url: str, profile_number: int, group_name: str = "VFS_Bot", proxy: str = None) -> str:
     """
     إنشاء بروفايل GPM واحد
     
@@ -21,18 +24,25 @@ def create_gpm_profile(gpm_url: str, profile_number: int, group_name: str = "VFS
         gpm_url: عنوان GPM API
         profile_number: رقم البروفايل
         group_name: اسم المجموعة
+        proxy: بروكسي للبروفايل (اختياري)
         
     Returns:
         معرف البروفايل أو None إذا فشل
     """
     profile_name = f"VFS_Bot_Profile_{profile_number:03d}"
     
+    # تنسيق البروكسي إذا كان متوفراً
+    raw_proxy = ""
+    if proxy:
+        raw_proxy = format_proxy_for_gpm(proxy)
+        logging.debug(f"Using proxy for {profile_name}: {raw_proxy[:50]}...")
+    
     payload = {
         "profile_name": profile_name,
         "group_name": group_name,
         "browser_core": "firefox",
         "browser_name": "firefox",
-        "raw_proxy": "",  # بدون بروكسي في البداية
+        "raw_proxy": raw_proxy,
         "is_random_os": True,
         "is_random_browser_version": True,
         # "browser_version": "137.0",
@@ -117,10 +127,21 @@ def main():
     group_name = "VFS_Bot"
     target_count = 3
     
+    # تحميل البروكسيات من الملف
+    proxy_file = Path("proxies.txt")
+    proxies_list = []
+    if proxy_file.exists() and proxy_file.stat().st_size > 0:
+        proxies_list = load_proxies("proxies.txt")
+        random.shuffle(proxies_list)  # خلط البروكسيات بشكل عشوائي
+        logging.info(f"📡 Loaded {len(proxies_list)} proxies from proxies.txt")
+    else:
+        logging.warning(f"⚠️ Proxies file not found or empty. Profiles will be created without proxies.")
+    
     logging.info(f"🚀 Starting GPM profile creation script")
     logging.info(f"   GPM URL: {gpm_url}")
     logging.info(f"   Group Name: {group_name}")
     logging.info(f"   Target: {target_count} profiles")
+    logging.info(f"   Available proxies: {len(proxies_list)}")
     
     # التحقق من توفر GPM
     try:
@@ -156,9 +177,18 @@ def main():
     
     for i in range(profiles_to_create):
         profile_number = start_number + i
-        logging.info(f"\n[{i+1}/{profiles_to_create}] Creating profile {profile_number}...")
         
-        profile_id = create_gpm_profile(gpm_url, profile_number, group_name)
+        # اختيار بروكسي عشوائي من القائمة (إذا كانت متوفرة)
+        proxy = None
+        if proxies_list:
+            # استخدام بروكسي مختلف لكل بروفايل (دوران في القائمة)
+            proxy = proxies_list[i % len(proxies_list)]
+        
+        logging.info(f"\n[{i+1}/{profiles_to_create}] Creating profile {profile_number}...")
+        if proxy:
+            logging.info(f"   Using proxy: {proxy[:50]}...")
+        
+        profile_id = create_gpm_profile(gpm_url, profile_number, group_name, proxy)
         
         if profile_id:
             created_count += 1

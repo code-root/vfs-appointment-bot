@@ -485,84 +485,7 @@ class VfsBotPt(VfsBot):
                     page.wait_for_timeout(1500)  # انتظار تحميل النتائج
 
                 # Check for appointment availability
-                # أولاً: التحقق من ظهور نموذج "Your Details" - هذا يعني وجود موعد متاح فعلاً
-                try:
-                    # استخدام JavaScript للتحقق السريع من وجود نموذج "Your Details"
-                    your_details_found = page.evaluate("""
-                        (function() {
-                            // التحقق من وجود عنوان "Your Details"
-                            const h1Elements = document.querySelectorAll('h1');
-                            for (const h1 of h1Elements) {
-                                if (h1.textContent && h1.textContent.includes('Your Details')) {
-                                    const style = window.getComputedStyle(h1);
-                                    if (style.display !== 'none' && style.visibility !== 'hidden' && h1.offsetParent !== null) {
-                                        return true;
-                                    }
-                                }
-                            }
-                            
-                            // التحقق من وجود حقول النموذج المميزة
-                            const firstNameInput = document.querySelector('input#mat-input-3');
-                            const lastNameInput = document.querySelector('input#mat-input-4');
-                            const passportInput = document.querySelector('input#mat-input-5');
-                            
-                            if (firstNameInput || lastNameInput || passportInput) {
-                                // التحقق من أن الحقول مرئية
-                                const checkVisible = (el) => {
-                                    if (!el) return false;
-                                    const style = window.getComputedStyle(el);
-                                    return style.display !== 'none' && style.visibility !== 'hidden' && el.offsetParent !== null;
-                                };
-                                
-                                if (checkVisible(firstNameInput) || checkVisible(lastNameInput) || checkVisible(passportInput)) {
-                                    return true;
-                                }
-                            }
-                            
-                            // التحقق من وجود placeholder يحتوي على "first name" أو "last name" أو "passport"
-                            const inputs = document.querySelectorAll('input[placeholder]');
-                            for (const input of inputs) {
-                                const placeholder = (input.getAttribute('placeholder') || '').toLowerCase();
-                                if ((placeholder.includes('first name') || 
-                                     placeholder.includes('last name') || 
-                                     placeholder.includes('passport number')) &&
-                                    input.offsetParent !== null) {
-                                    return true;
-                                }
-                            }
-                            
-                            // التحقق من وجود نص "First Name" أو "Last Name" في الصفحة
-                            const bodyText = document.body.textContent || '';
-                            if (bodyText.includes('First Name') && bodyText.includes('Last Name') && 
-                                bodyText.includes('Passport Number')) {
-                                // التحقق من أن النموذج مرئي
-                                const form = document.querySelector('form') || document.querySelector('mat-card');
-                                if (form) {
-                                    const style = window.getComputedStyle(form);
-                                    if (style.display !== 'none' && style.visibility !== 'hidden' && form.offsetParent !== null) {
-                                        return true;
-                                    }
-                                }
-                            }
-                            
-                            return false;
-                        })();
-                    """)
-                    
-                    if your_details_found:
-                        # إذا ظهر نموذج "Your Details"، فهذا يعني وجود موعد متاح
-                        # إرجاع قائمة بالمواعيد المتاحة
-                        appointment_dates = [f"Center: {center_name}", "APPOINTMENTS_AVAILABLE - Your Details Form Found"]
-                        logging.info(f"🎉🎉🎉 تم العثور على نموذج 'Your Details' في {center_name} - موعد متاح فعلاً! 🎉🎉🎉")
-                        logging.info(f"✅ Found appointments in {center_name}! (Your Details form is visible)")
-                        logging.info(f"📧 سيتم إرسال إشعار بالبريد الإلكتروني الآن...")
-                        return appointment_dates
-                    else:
-                        logging.debug(f"⚠️ لم يتم العثور على نموذج 'Your Details' في {center_name} - المتابعة للتحقق من الرسائل الأخرى")
-                except Exception as e:
-                    logging.debug(f"Error checking for 'Your Details' form: {e}")
-                
-                # ثانياً: التحقق من رسالة "no appointment slots are currently available"
+                # التحقق من رسالة "no appointment slots are currently available"
                 no_slots_message = "We are sorry but no appointment slots are currently available"
                 try:
                     # انتظار ظهور رسالة أو تواريخ المواعيد
@@ -616,49 +539,6 @@ class VfsBotPt(VfsBot):
                         
                 except Exception as e:
                     logging.debug(f"Error checking appointments in {center_name}: {e}")
-                    # في حالة الخطأ، نتحقق من وجود نموذج "Your Details" أولاً
-                    try:
-                        # استخدام نفس التحقق المحسّن
-                        your_details_check = page.evaluate("""
-                            (function() {
-                                // التحقق من وجود عنوان "Your Details"
-                                const h1Elements = document.querySelectorAll('h1');
-                                for (const h1 of h1Elements) {
-                                    if (h1.textContent && h1.textContent.includes('Your Details')) {
-                                        const style = window.getComputedStyle(h1);
-                                        if (style.display !== 'none' && style.visibility !== 'hidden' && h1.offsetParent !== null) {
-                                            return true;
-                                        }
-                                    }
-                                }
-                                
-                                // التحقق من وجود حقول النموذج المميزة
-                                const firstNameInput = document.querySelector('input#mat-input-3');
-                                const lastNameInput = document.querySelector('input#mat-input-4');
-                                const passportInput = document.querySelector('input#mat-input-5');
-                                
-                                if (firstNameInput || lastNameInput || passportInput) {
-                                    const checkVisible = (el) => {
-                                        if (!el) return false;
-                                        const style = window.getComputedStyle(el);
-                                        return style.display !== 'none' && style.visibility !== 'hidden' && el.offsetParent !== null;
-                                    };
-                                    
-                                    if (checkVisible(firstNameInput) || checkVisible(lastNameInput) || checkVisible(passportInput)) {
-                                        return true;
-                                    }
-                                }
-                                
-                                return false;
-                            })();
-                        """)
-                        
-                        if your_details_check:
-                            logging.info(f"🎉 تم العثور على نموذج 'Your Details' في {center_name} (error case) - موعد متاح فعلاً!")
-                            return [f"Center: {center_name}", "APPOINTMENTS_AVAILABLE - Your Details Form Found"]
-                    except:
-                        pass
-                    
                     # في حالة الخطأ، نتحقق مرة أخرى من وجود رسالة "no slots"
                     try:
                         page_text = page.inner_text("body")

@@ -228,7 +228,7 @@ def main():
     
     # عدد النوافذ/البروفايلات التي تريد فتحها بشكل متوازي
     # كل نافذة ستعمل بشكل مستقل للتحقق من الحجز
-    number_of_windows = 5  # قم بتغيير هذا الرقم حسب احتياجك (مثال: 3 نوافذ)
+    number_of_windows = 3  # قم بتغيير هذا الرقم حسب احتياجك (مثال: 3 نوافذ)
     
     # ============================================
     # إعدادات GPM (GoLogin Profile Manager) - اختياري
@@ -308,6 +308,8 @@ def main():
             try:
                 iteration = 0
                 profile_start_time = None
+                consecutive_errors = 0
+                max_consecutive_errors = 3
                 
                 logging.info(f"🪟 بدء النافذة #{window_number}")
                 print(f"🪟 بدء النافذة #{window_number}")
@@ -330,29 +332,56 @@ def main():
                     
                     # تشغيل البوت والتحقق من المواعيد (مع حلقة داخلية كل 5 ثواني)
                     # تمرير رقم النافذة وعدد النوافذ الإجمالي لترتيبها بجانب بعضها
-                    appointment_found = vfs_bot.run(
-                        args, 
-                        continuous_check=True, 
-                        check_interval=5,
-                        window_number=window_number,
-                        total_windows=number_of_windows
-                    )
-                    
-                    if appointment_found:
-                        logging.info(f"[النافذة #{window_number}] تم العثور على موعد متاح! 🎉")
-                        print(f"\n[النافذة #{window_number}] 🎉 تم العثور على موعد متاح! 🎉")
-                        appointment_found_global.set()  # إيقاف جميع النوافذ الأخرى
-                        break
-                    
-                    # إذا كان appointment_found = False بسبب Permission Issue، سيتم إعادة المحاولة تلقائياً
-                    # انتظار 5 ثواني قبل المحاولة التالية
-                    if not appointment_found_global.is_set():
-                        logging.info(f"[النافذة #{window_number}] الانتظار 5 ثواني قبل المحاولة التالية...")
-                        time.sleep(5)
+                    # المتصفح سيُغلق تلقائياً في finally block داخل vfs_bot.run()
+                    try:
+                        appointment_found = vfs_bot.run(
+                            args, 
+                            continuous_check=True, 
+                            check_interval=5,
+                            window_number=window_number,
+                            total_windows=number_of_windows
+                        )
+                        
+                        # إعادة تعيين عداد الأخطاء المتتالية عند النجاح
+                        consecutive_errors = 0
+                        
+                        if appointment_found:
+                            logging.info(f"[النافذة #{window_number}] تم العثور على موعد متاح! 🎉")
+                            print(f"\n[النافذة #{window_number}] 🎉 تم العثور على موعد متاح! 🎉")
+                            appointment_found_global.set()  # إيقاف جميع النوافذ الأخرى
+                            break
+                        
+                        # إذا كان appointment_found = False (مثل Permission Issue)، انتظر قبل إعادة المحاولة
+                        # هذا يضمن إغلاق المتصفح السابق قبل فتح متصفح جديد
+                        if not appointment_found and not appointment_found_global.is_set():
+                            wait_time = 20  # انتظار 20 ثانية بعد إغلاق المتصفح السابق
+                            logging.info(f"[النافذة #{window_number}] تم إغلاق المتصفح السابق. الانتظار {wait_time} ثانية قبل فتح متصفح جديد...")
+                            time.sleep(wait_time)
+                        
+                    except Exception as run_error:
+                        consecutive_errors += 1
+                        logging.error(f"[النافذة #{window_number}] خطأ في تشغيل البوت: {run_error}")
+                        print(f"[النافذة #{window_number}] ❌ خطأ في تشغيل البوت: {run_error}")
+                        
+                        # إذا حدثت أخطاء متتالية كثيرة، انتظر وقتاً أطول
+                        if consecutive_errors >= max_consecutive_errors:
+                            wait_time = 30  # انتظار 30 ثانية
+                            logging.warning(f"[النافذة #{window_number}] حدثت {consecutive_errors} أخطاء متتالية. الانتظار {wait_time} ثانية...")
+                            print(f"[النافذة #{window_number}] ⚠️ حدثت {consecutive_errors} أخطاء متتالية. الانتظار {wait_time} ثانية...")
+                            time.sleep(wait_time)
+                            consecutive_errors = 0  # إعادة تعيين العداد بعد الانتظار
+                        else:
+                            # انتظار قبل إعادة المحاولة بعد الخطأ
+                            wait_time = 20
+                            logging.info(f"[النافذة #{window_number}] الانتظار {wait_time} ثانية قبل إعادة المحاولة...")
+                            time.sleep(wait_time)
                         
             except Exception as e:
                 logging.error(f"[النافذة #{window_number}] خطأ: {e}")
                 print(f"[النافذة #{window_number}] ❌ خطأ: {e}")
+                # انتظار قبل إعادة المحاولة في حالة الخطأ
+                if not appointment_found_global.is_set():
+                    time.sleep(20)
         
         # تشغيل عدة نوافذ بشكل متوازي
         for i in range(1, number_of_windows + 1):
@@ -373,9 +402,11 @@ def main():
             print("\n⚠️ تم إيقاف البوت بواسطة المستخدم")
             appointment_found_global.set()
         
-        # انتظار انتهاء جميع الخيوط
+        # انتظار انتهاء جميع الخيوط (سيتم إغلاق المتصفحات تلقائياً عند انتهاء كل thread)
+        print("\n⏳ انتظار انتهاء جميع النوافذ...")
+        logging.info("انتظار انتهاء جميع النوافذ...")
         for thread in threads:
-            thread.join(timeout=5)
+            thread.join(timeout=10)  # زيادة timeout إلى 10 ثواني
         
         if appointment_found_global.is_set():
             print("\n" + "="*50)

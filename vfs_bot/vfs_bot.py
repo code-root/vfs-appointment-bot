@@ -1,7 +1,6 @@
 import argparse
 import json
 import logging
-import math
 import random
 import time
 import os
@@ -117,214 +116,6 @@ class VfsBot(ABC):
     Subclasses are responsible for implementing country-specific login and appointment checking logic.
     """
 
-    def _click_start_new_booking_button(self, page, context_name: str = "main") -> bool:
-        """
-        النقر على زر "Start New Booking" - حل جذري محسّن
-        
-        Args:
-            page: صفحة Playwright
-            context_name: اسم السياق للـ logging
-        
-        Returns:
-            True إذا نجح النقر، False إذا فشل
-        """
-        import random
-        
-        logging.info(f"🔍 [{context_name}] Searching for 'Start New Booking' button...")
-        page.wait_for_load_state("networkidle", timeout=10000)
-        page.wait_for_timeout(2000)
-        
-        # استخدام JavaScript للعثور على الزر والنقر عليه مباشرة
-        js_find_and_click = """
-            (function() {
-                try {
-                    let btn = null;
-                    
-                    // محاولة 1: XPath المحدد من المستخدم
-                    const xpathResult = document.evaluate(
-                        '/html/body/app-root/div/main/div/app-dashboard/section[1]/div/div[1]/div[2]/button',
-                        document,
-                        null,
-                        XPathResult.FIRST_ORDERED_NODE_TYPE,
-                        null
-                    );
-                    if (xpathResult.singleNodeValue) {
-                        btn = xpathResult.singleNodeValue;
-                    }
-                    
-                    // محاولة 2: البحث عن الزر للشاشات الكبيرة
-                    if (!btn) {
-                        btn = document.querySelector('button.btn-brand-orange.custom-height-button.d-lg-inline-block');
-                    }
-                    
-                    // محاولة 3: البحث عن أي زر btn-brand-orange يحتوي على النص
-                    if (!btn) {
-                        const buttons = Array.from(document.querySelectorAll('button.btn-brand-orange'));
-                        for (let b of buttons) {
-                            const label = b.querySelector('.mdc-button__label');
-                            if (label && label.textContent.includes('Start New Booking')) {
-                                btn = b;
-                                break;
-                            }
-                        }
-                    }
-                    
-                    // محاولة 4: البحث عن أي زر يحتوي على النص
-                    if (!btn) {
-                        const allButtons = Array.from(document.querySelectorAll('button'));
-                        for (let b of allButtons) {
-                            if (b.textContent && b.textContent.includes('Start New Booking')) {
-                                btn = b;
-                                break;
-                            }
-                        }
-                    }
-                    
-                    if (!btn) {
-                        return { found: false, error: 'Button not found' };
-                    }
-                    
-                    // جعل الزر مرئياً وقابلاً للنقر
-                    btn.style.cssText = 'display: block !important; visibility: visible !important; opacity: 1 !important; pointer-events: auto !important; position: relative !important; z-index: 9999 !important;';
-                    btn.classList.remove('d-none');
-                    
-                    // Scroll إلى الزر
-                    btn.scrollIntoView({ behavior: 'instant', block: 'center', inline: 'center' });
-                    
-                    // الحصول على الإحداثيات الدقيقة
-                    const rect = btn.getBoundingClientRect();
-                    const x = rect.left + rect.width / 2;
-                    const y = rect.top + rect.height / 2;
-                    
-                    // محاكاة events متعددة بشكل متسلسل مع انتظار بينها
-                    const eventSequence = [
-                        { type: 'mouseenter', bubbles: true, cancelable: true },
-                        { type: 'mouseover', bubbles: true, cancelable: true },
-                        { type: 'mousedown', bubbles: true, cancelable: true, buttons: 1, button: 0 },
-                        { type: 'focus', bubbles: true, cancelable: true },
-                        { type: 'mouseup', bubbles: true, cancelable: true, buttons: 1, button: 0 },
-                        { type: 'click', bubbles: true, cancelable: true, buttons: 1, button: 0 }
-                    ];
-                    
-                    eventSequence.forEach((eventConfig) => {
-                        const evt = new MouseEvent(eventConfig.type, {
-                            view: window,
-                            bubbles: eventConfig.bubbles,
-                            cancelable: eventConfig.cancelable,
-                            clientX: x,
-                            clientY: y,
-                            buttons: eventConfig.buttons || 0,
-                            button: eventConfig.button || 0
-                        });
-                        btn.dispatchEvent(evt);
-                    });
-                    
-                    // النقر المباشر على الزر
-                    btn.click();
-                    
-                    // محاولة النقر على span داخل الزر
-                    const span = btn.querySelector('.mdc-button__label');
-                    if (span) {
-                        span.click();
-                    }
-                    
-                    return { found: true, clicked: true };
-                } catch(e) {
-                    return { found: false, error: e.toString() };
-                }
-            })();
-        """
-        
-        # محاولة النقر باستخدام JavaScript مع محاولات متعددة
-        for attempt in range(5):
-            try:
-                logging.info(f"🔄 [{context_name}] Click attempt {attempt + 1}/5 using JavaScript...")
-                
-                # انتظار تحميل الصفحة قبل كل محاولة
-                page.wait_for_load_state("networkidle", timeout=10000)
-                page.wait_for_timeout(random.randint(1000, 2000))
-                
-                result = page.evaluate(js_find_and_click)
-                
-                if not result.get('found'):
-                    logging.warning(f"⚠️ [{context_name}] Button not found in attempt {attempt + 1}")
-                    page.wait_for_timeout(3000)
-                    continue
-                
-                if result.get('clicked'):
-                    # انتظار أطول للتحقق من النجاح
-                    page.wait_for_timeout(5000)
-                    
-                    # التحقق من نجاح النقر - محاولات متعددة
-                    for check_attempt in range(3):
-                        try:
-                            # التحقق من وجود عناصر صفحة الحجز
-                            page.wait_for_selector("mat-form-field", timeout=8000, state="visible")
-                            logging.info(f"✅ [{context_name}] Successfully clicked 'Start New Booking' button - form appeared")
-                            return True
-                        except:
-                            # التحقق من تغيير URL
-                            current_url = page.url
-                            if "appointment" in current_url.lower() or "application-detail" in current_url.lower() or "#/appointment-details" in current_url or "appointment-details" in current_url:
-                                logging.info(f"✅ [{context_name}] Successfully clicked 'Start New Booking' button - URL changed")
-                                return True
-                            
-                            # انتظار إضافي قبل المحاولة التالية
-                            if check_attempt < 2:
-                                page.wait_for_timeout(3000)
-                    
-                    # إذا لم ينجح التحقق، محاولة أخرى
-                    logging.debug(f"[{context_name}] Click executed but verification failed, retrying...")
-                    page.wait_for_timeout(3000)
-                    continue
-                
-                # إذا لم ينجح، محاولة أخرى
-                page.wait_for_timeout(3000)
-                
-            except Exception as e:
-                logging.debug(f"[{context_name}] Attempt {attempt + 1} failed: {e}")
-                page.wait_for_timeout(3000)
-                continue
-        
-        # إذا فشلت جميع المحاولات، محاولة استخدام Playwright مباشرة
-        logging.info(f"🔄 [{context_name}] JavaScript failed, trying Playwright direct click...")
-        for playwright_attempt in range(3):
-            try:
-                # استخدام XPath المحدد من المستخدم
-                button = page.locator('/html/body/app-root/div/main/div/app-dashboard/section[1]/div/div[1]/div[2]/button')
-                if button.count() > 0:
-                    button.scroll_into_view_if_needed()
-                    page.wait_for_timeout(1000)
-                    button.hover(timeout=5000)
-                    page.wait_for_timeout(500)
-                    button.click(timeout=15000)
-                    page.wait_for_timeout(5000)
-                    
-                    # التحقق من النجاح
-                    for check_attempt in range(3):
-                        try:
-                            page.wait_for_selector("mat-form-field", timeout=8000, state="visible")
-                            logging.info(f"✅ [{context_name}] Successfully clicked 'Start New Booking' button using Playwright")
-                            return True
-                        except:
-                            current_url = page.url
-                            if "appointment" in current_url.lower() or "application-detail" in current_url.lower() or "#/appointment-details" in current_url:
-                                logging.info(f"✅ [{context_name}] Successfully clicked 'Start New Booking' button using Playwright - URL changed")
-                                return True
-                            if check_attempt < 2:
-                                page.wait_for_timeout(3000)
-                
-                # محاولة أخرى
-                page.wait_for_timeout(3000)
-                
-            except Exception as e:
-                logging.debug(f"[{context_name}] Playwright attempt {playwright_attempt + 1} failed: {e}")
-                page.wait_for_timeout(3000)
-                continue
-        
-        logging.warning(f"⚠️ [{context_name}] Could not click 'Start New Booking' button after all attempts")
-        return False
-
     def __init__(self):
         """
         Initializes a VfsBot instance for a specific country.
@@ -399,6 +190,8 @@ class VfsBot(ABC):
                 # ترتيب النوافذ بجانب بعضها البعض (بعد إنشاء الصفحة)
                 if not use_gpm_profile and browser and total_windows > 1:
                     try:
+                        import math
+                        
                         # حساب حجم وموضع النافذة
                         window_width = profile["viewport"]["width"] + 100  # إضافة مساحة للأزرار
                         window_height = profile["viewport"]["height"] + 150  # إضافة مساحة للشريط العلوي
@@ -529,33 +322,18 @@ class VfsBot(ABC):
                 
                 logging.info(f"Using registered account: {email_id}")
                 
-                # التحقق من أننا لم نسجل الدخول بالفعل من صفحة التفعيل
-                skip_normal_login = getattr(self, 'skip_normal_login', False)
-                
-                if not skip_normal_login:
-                    # تسجيل الدخول
-                    self._navigate_to_portal(page, vfs_url)
-                    self.pre_login_steps(page)
+                # تسجيل الدخول
+                self._navigate_to_portal(page, vfs_url)
+                self.pre_login_steps(page)
 
-                    try:
-                        self.login(page, email_id, password)
-                        logging.info("Logged in successfully")
-                    except Exception as exc:
-                        raise LoginError(
-                            "\033[1;31mLogin failed. "
-                            "Please verify your username and password by logging in manually and try again.\033[0m"
-                        ) from exc
-                    
-                    # الضغط على "Start New Booking" بعد تسجيل الدخول (استخدام الدالة المحسنة)
-                    logging.info("🔄 Searching for 'Start New Booking' button after login...")
-                    start_booking_clicked = self._click_start_new_booking_button(page, "after login")
-                    
-                    if not start_booking_clicked:
-                        logging.warning("⚠️ Could not click 'Start New Booking' button after multiple attempts. Continuing anyway...")
-                else:
-                    logging.info("✅ Already logged in from activation page, skipping normal login flow...")
-                    # إعادة تعيين العلامة
-                    self.skip_normal_login = False
+                try:
+                    self.login(page, email_id, password)
+                    logging.info("Logged in successfully")
+                except Exception as exc:
+                    raise LoginError(
+                        "\033[1;31mLogin failed. "
+                        "Please verify your username and password by logging in manually and try again.\033[0m"
+                    ) from exc
                 
                 # التحقق من رسالة "This account is currently inactive" بعد تسجيل الدخول
                 try:
@@ -607,8 +385,8 @@ class VfsBot(ABC):
                             except Exception:
                                 logging.debug("Networkidle timeout during activation, waiting additional time...")
                             
-                            # انتظار عشوائي بين 20-30 ثانية لضمان اكتمال التفعيل (تقليل الوقت)
-                            wait_time = random.randint(20, 30)  # تقليل من 25-35 إلى 20-30
+                            # انتظار عشوائي بين 25-35 ثانية لضمان اكتمال التفعيل
+                            wait_time = random.randint(25, 35)
                             logging.info(f"Waiting {wait_time} seconds for activation to complete...")
                             activation_page.wait_for_timeout(wait_time * 1000)
                             
@@ -627,14 +405,14 @@ class VfsBot(ABC):
                             ]
                             
                             login_form_found = False
-                            max_wait_time = 15  # تقليل من 30 إلى 15 ثانية
+                            max_wait_time = 30  # انتظار حتى 30 ثانية
                             wait_start = time.time()
                             
                             while (time.time() - wait_start) < max_wait_time:
                                 for selector in login_form_selectors:
                                     try:
                                         element = activation_page.locator(selector).first
-                                        if element.is_visible(timeout=1000):  # تقليل من 2000 إلى 1000
+                                        if element.is_visible(timeout=2000):
                                             logging.info(f"✅ Login form detected after activation (found: {selector})")
                                             login_form_found = True
                                             break
@@ -645,38 +423,14 @@ class VfsBot(ABC):
                                     break
                                 
                                 # انتظار قليل قبل المحاولة التالية
-                                activation_page.wait_for_timeout(1000)  # تقليل من 2000 إلى 1000
-                            
-                            # التحقق من أن الصفحة تطلب تسجيل دخول (حتى لو لم يظهر الفورم بعد)
-                            # قد تكون الصفحة قد انتقلت إلى صفحة تسجيل الدخول مباشرة
-                            current_url = activation_page.url
-                            requires_login = False
-                            
-                            # التحقق من URL أو محتوى الصفحة
-                            if "login" in current_url.lower() or "signin" in current_url.lower():
-                                requires_login = True
-                                logging.info("🔐 Activation page redirected to login page. Login required.")
-                            
-                            # إذا لم يظهر فورم تسجيل الدخول، التحقق مرة أخرى بعد الانتظار
-                            if not login_form_found:
-                                logging.info("🔄 Login form not found immediately. Checking if login is required...")
                                 activation_page.wait_for_timeout(2000)
-                                
-                                # محاولة أخرى للعثور على فورم تسجيل الدخول
-                                for selector in login_form_selectors:
-                                    try:
-                                        element = activation_page.locator(selector).first
-                                        if element.is_visible(timeout=3000):
-                                            logging.info(f"✅ Login form detected after additional wait (found: {selector})")
-                                            login_form_found = True
-                                            requires_login = True
-                                            break
-                                    except Exception:
-                                        continue
                             
-                            # إذا ظهر فورم تسجيل الدخول أو تطلب تسجيل الدخول، تسجيل الدخول مباشرة من نفس الصفحة
-                            if login_form_found or requires_login:
-                                logging.info("🔐 Login required! Attempting to login from activation page...")
+                            if not login_form_found:
+                                logging.warning("Login form did not appear after waiting. Continuing anyway...")
+                            
+                            # إذا ظهر فورم تسجيل الدخول، تسجيل الدخول مباشرة من نفس الصفحة
+                            if login_form_found:
+                                logging.info("Login form found! Attempting to login from activation page...")
                                 try:
                                     # تنفيذ خطوات ما قبل تسجيل الدخول
                                     self.pre_login_steps(activation_page)
@@ -684,13 +438,6 @@ class VfsBot(ABC):
                                     # تسجيل الدخول مباشرة من نفس الصفحة
                                     self.login(activation_page, email_id, password)
                                     logging.info("✅ Successfully logged in from activation page!")
-                                    
-                                    # الضغط على "Start New Booking" بعد تسجيل الدخول من صفحة التفعيل
-                                    logging.info("🔄 Searching for 'Start New Booking' button after login from activation page...")
-                                    start_booking_clicked = self._click_start_new_booking_button(activation_page, "after login from activation page")
-                                    
-                                    if not start_booking_clicked:
-                                        logging.warning("⚠️ Could not click 'Start New Booking' button after login from activation page")
                                     
                                     # استخدام صفحة التفعيل (التي أصبحت الآن صفحة تسجيل الدخول) بدلاً من الصفحة القديمة
                                     page.close()
@@ -705,12 +452,12 @@ class VfsBot(ABC):
                                     
                                     logging.info(f"✅ Account {email_id} activated and logged in successfully!")
                                     
-                                    # التحقق بسرعة من رسالة inactive بعد تسجيل الدخول (تقليل الوقت)
+                                    # التحقق مرة أخرى من رسالة inactive بعد تسجيل الدخول
                                     inactive_found = False
                                     for selector in inactive_selectors:
                                         try:
                                             inactive_element = page.locator(selector).first
-                                            if inactive_element.is_visible(timeout=2000):  # تقليل من 5000 إلى 2000
+                                            if inactive_element.is_visible(timeout=5000):
                                                 logging.warning("⚠ Account still inactive after activation. Retrying...")
                                                 inactive_found = True
                                                 activation_retry_count += 1
@@ -718,11 +465,9 @@ class VfsBot(ABC):
                                         except Exception:
                                             continue
                                     
-                                    # إذا لم تظهر رسالة inactive، نخرج من الحلقة (لا حاجة لإعادة تسجيل الدخول)
+                                    # إذا لم تظهر رسالة inactive، نخرج من الحلقة
                                     if not inactive_found:
                                         logging.info("✅ Account is now active and logged in!")
-                                        # تخطي تسجيل الدخول مرة أخرى - نحن بالفعل مسجلين دخول
-                                        self.skip_normal_login = True
                                         break
                                     else:
                                         continue
@@ -750,13 +495,6 @@ class VfsBot(ABC):
                                     try:
                                         self.login(login_page, email_id, password)
                                         logging.info("Re-logged in successfully after activation")
-                                        
-                                        # الضغط على "Start New Booking" بعد إعادة تسجيل الدخول
-                                        logging.info("🔄 Searching for 'Start New Booking' button after re-login...")
-                                        start_booking_clicked = self._click_start_new_booking_button(login_page, "after re-login")
-                                        
-                                        if not start_booking_clicked:
-                                            logging.warning("⚠️ Could not click 'Start New Booking' button after re-login")
                                         
                                         # استخدام الصفحة الجديدة
                                         page.close()
@@ -816,78 +554,6 @@ class VfsBot(ABC):
                                 try:
                                     self.login(login_page, email_id, password)
                                     logging.info("Re-logged in successfully after activation")
-                                    
-                                    # الضغط على "Start New Booking" بعد إعادة تسجيل الدخول
-                                    logging.info("🔄 Searching for 'Start New Booking' button after re-login...")
-                                    start_booking_clicked = False
-                                    
-                                    # استخدام نفس قائمة selectors المتعددة
-                                    start_booking_selectors = [
-                                        ('xpath', '/html/body/app-root/div/main/div/app-dashboard/section[1]/div/div[1]/div[2]/button'),
-                                        ('role', 'button', {'name': 'Start New Booking'}),
-                                        ('xpath', '//app-dashboard//section[1]//button'),
-                                        ('xpath', '//button[contains(text(), "Start New Booking")]'),
-                                        ('xpath', '//button[contains(@class, "btn-brand-orange") and contains(., "Start New Booking")]'),
-                                        ('text', 'Start New Booking'),
-                                        ('button', 'text=Start New Booking'),
-                                        ('button:has-text("Start New Booking")'),
-                                        ('button[aria-label*="Start New Booking"]'),
-                                        ('button[aria-label*="start new booking"]'),
-                                    ]
-                                    
-                                    for attempt in range(5):  # زيادة عدد المحاولات إلى 5
-                                        try:
-                                            logging.info(f"🔄 Attempt {attempt + 1}/5 to find and click 'Start New Booking' button after re-login...")
-                                            
-                                            # انتظار تحميل الصفحة أولاً
-                                            login_page.wait_for_load_state("networkidle", timeout=8000)
-                                            login_page.wait_for_timeout(1500)
-                                            
-                                            # محاولة استخدام selectors مختلفة
-                                            for selector_item in start_booking_selectors:
-                                                try:
-                                                    selector_type = selector_item[0]
-                                                    selector_value = selector_item[1] if len(selector_item) > 1 else None
-                                                    
-                                                    button = None
-                                                    if selector_type == 'role':
-                                                        role_name = selector_value
-                                                        role_options = selector_item[2] if len(selector_item) > 2 else {}
-                                                        button = login_page.get_by_role(role_name, **role_options, timeout=8000)
-                                                    elif selector_type == 'xpath':
-                                                        button = login_page.locator(selector_value, timeout=8000)
-                                                    elif selector_type == 'text':
-                                                        button = login_page.get_by_text(selector_value, timeout=8000)
-                                                    else:
-                                                        button = login_page.locator(selector_value, timeout=8000)
-                                                    
-                                                    if button and button.is_visible(timeout=8000):
-                                                        selector_display = selector_value[:50] + '...' if selector_value and len(str(selector_value)) > 50 else selector_value
-                                                        logging.info(f"✅ Found 'Start New Booking' button using {selector_type}: {selector_display}")
-                                                        
-                                                        # محاولة النقر على الزر
-                                                        button.click(timeout=15000)
-                                                        login_page.wait_for_timeout(3000)
-                                                        logging.info("✅ Successfully clicked 'Start New Booking' button after re-login")
-                                                        start_booking_clicked = True
-                                                        break
-                                                except Exception as selector_exc:
-                                                    logging.debug(f"Selector {selector_item} failed: {selector_exc}")
-                                                    continue
-                                            
-                                            if start_booking_clicked:
-                                                break
-                                                
-                                            # انتظار قليل قبل المحاولة التالية
-                                            login_page.wait_for_timeout(2500)
-                                            
-                                        except Exception as attempt_exc:
-                                            logging.debug(f"Attempt {attempt + 1} failed: {attempt_exc}")
-                                            login_page.wait_for_timeout(2000)
-                                            continue
-                                    
-                                    if not start_booking_clicked:
-                                        logging.warning("⚠️ Could not click 'Start New Booking' button after re-login")
                                     
                                     # استخدام الصفحة الجديدة
                                     page.close()
@@ -988,176 +654,50 @@ class VfsBot(ABC):
                                 "#/appointment-details" in current_url and "dashboard" in current_url
                             ) or "application-detail" in current_url
                             
-                            # التحقق من وجود زر "Start New Booking" والضغط عليه إذا كان موجوداً (احتياطي)
-                            try:
-                                logging.info("🔍 التحقق من وجود زر 'Start New Booking' قبل بدء التحقق...")
-                                start_booking_clicked = self._click_start_new_booking_button(page, f"before check #{check_count}")
-                                if start_booking_clicked:
-                                    logging.info("✅ تم الضغط على 'Start New Booking' بنجاح قبل التحقق")
-                                    page.wait_for_timeout(2000)  # انتظار تحميل الصفحة
-                                else:
-                                    logging.debug("⚠️ لم يتم العثور على زر 'Start New Booking' أو فشل الضغط - المتابعة")
-                            except Exception as btn_check_error:
-                                logging.debug(f"خطأ في التحقق من زر 'Start New Booking': {btn_check_error} - المتابعة")
-                            
                             if not is_on_correct_page:
                                 logging.info(f"📍 الرابط الحالي: {current_url}")
-                                # لا نعمل refresh - فقط نحاول الضغط على زر "Start New Booking" للانتقال
-                                # محاولة البحث عن زر "Start New Booking" للانتقال إلى صفحة الحجز
+                                # محاولة الانتقال إلى الصفحات الصحيحة بالترتيب
                                 navigation_success = False
-                                try:
-                                    logging.info("🔍 البحث عن زر 'Start New Booking' للانتقال إلى صفحة الحجز...")
-                                    start_booking_clicked = self._click_start_new_booking_button(page, f"navigation before check #{check_count}")
-                                    if start_booking_clicked:
-                                        logging.info("✅ تم الانتقال إلى صفحة المواعيد بنجاح عبر زر 'Start New Booking'")
-                                        navigation_success = True
+                                for target_url in target_urls:
+                                    try:
+                                        logging.info(f"🔄 محاولة الانتقال إلى: {target_url}")
+                                        page.goto(target_url, wait_until="domcontentloaded", timeout=30000)
+                                        page.wait_for_load_state("networkidle", timeout=20000)
                                         page.wait_for_timeout(2000)
-                                except Exception as nav_exc:
-                                    logging.debug(f"⚠️ فشل العثور على زر 'Start New Booking': {nav_exc}")
+                                        logging.info(f"✅ تم الانتقال إلى صفحة المواعيد بنجاح: {target_url}")
+                                        navigation_success = True
+                                        break
+                                    except Exception as nav_exc:
+                                        logging.debug(f"⚠️ فشل الانتقال إلى {target_url}: {nav_exc}")
+                                        continue
                                 
                                 if not navigation_success:
-                                    logging.warning("⚠️ لم يتم العثور على زر 'Start New Booking' - المتابعة على الصفحة الحالية")
+                                    # محاولة بديلة - البحث عن زر "Start New Booking"
+                                    try:
+                                        start_booking_button = page.get_by_role("button", name="Start New Booking", timeout=5000)
+                                        if start_booking_button.is_visible():
+                                            start_booking_button.click(timeout=10000)
+                                            page.wait_for_timeout(2000)
+                                            logging.info("✅ تم النقر على 'Start New Booking'")
+                                    except Exception:
+                                        logging.warning("⚠️ فشل العثور على زر 'Start New Booking'")
                             else:
                                 logging.info(f"✅ الرابط الحالي صحيح: {current_url}")
-                                # التأكد من أن الصفحة محملة بشكل صحيح (بدون refresh)
+                                # التأكد من أن الصفحة محملة بشكل صحيح
                                 try:
                                     page.wait_for_load_state("networkidle", timeout=10000)
                                 except Exception:
                                     pass
                             
-                            # التحقق السريع من وجود زر "Start New Booking" والضغط عليه إذا كان موجوداً (احتياطي)
-                            # هذا مهم لأن الصفحة قد ترجع أحياناً إلى الصفحة السابقة التي تحتوي على الزر
-                            # نسريع العملية - محاولة واحدة فقط
+                            # محاولة إضافية - البحث عن زر "Start New Booking" للتأكد
                             try:
-                                # محاولة سريعة جداً باستخدام JavaScript فقط
-                                button_clicked = page.evaluate("""
-                                    (function() {
-                                        try {
-                                            let btn = null;
-                                            
-                                            // محاولة 1: XPath المحدد
-                                            const xpathResult = document.evaluate(
-                                                '/html/body/app-root/div/main/div/app-dashboard/section[1]/div/div[1]/div[2]/button',
-                                                document,
-                                                null,
-                                                XPathResult.FIRST_ORDERED_NODE_TYPE,
-                                                null
-                                            );
-                                            if (xpathResult.singleNodeValue) {
-                                                btn = xpathResult.singleNodeValue;
-                                            }
-                                            
-                                            // محاولة 2: البحث بالكلاس
-                                            if (!btn) {
-                                                btn = document.querySelector('button.btn-brand-orange');
-                                            }
-                                            
-                                            // محاولة 3: البحث بالنص
-                                            if (!btn) {
-                                                const allButtons = Array.from(document.querySelectorAll('button'));
-                                                for (let b of allButtons) {
-                                                    if (b.textContent && b.textContent.includes('Start New Booking')) {
-                                                        btn = b;
-                                                        break;
-                                                    }
-                                                }
-                                            }
-                                            
-                                            if (btn) {
-                                                // جعل الزر مرئياً
-                                                btn.style.cssText = 'display: block !important; visibility: visible !important; opacity: 1 !important;';
-                                                btn.classList.remove('d-none');
-                                                
-                                                // Scroll والنقر
-                                                btn.scrollIntoView({ behavior: 'instant', block: 'center' });
-                                                
-                                                const rect = btn.getBoundingClientRect();
-                                                const x = rect.left + rect.width / 2;
-                                                const y = rect.top + rect.height / 2;
-                                                
-                                                // محاكاة events
-                                                ['mouseenter', 'mouseover', 'mousedown', 'mouseup', 'click'].forEach(type => {
-                                                    const evt = new MouseEvent(type, {
-                                                        view: window,
-                                                        bubbles: true,
-                                                        cancelable: true,
-                                                        clientX: x,
-                                                        clientY: y,
-                                                        buttons: 1
-                                                    });
-                                                    btn.dispatchEvent(evt);
-                                                });
-                                                
-                                                btn.click();
-                                                
-                                                return true;
-                                            }
-                                            return false;
-                                        } catch(e) {
-                                            return false;
-                                        }
-                                    })();
-                                """)
-                                
-                                if button_clicked:
-                                    logging.info("✅ تم الضغط على 'Start New Booking' بنجاح (محاولة سريعة)")
-                                    page.wait_for_timeout(1500)  # انتظار قصير
-                                else:
-                                    logging.debug("ℹ️ لم يتم العثور على زر 'Start New Booking' - المتابعة مباشرة")
-                            except Exception as btn_check_error:
-                                logging.debug(f"ℹ️ خطأ في التحقق السريع من زر 'Start New Booking': {btn_check_error} - المتابعة مباشرة")
-                            
-                            # التحقق من نافذة Cloudflare Captcha والضغط على زر Submit إذا ظهرت
-                            try:
-                                cloudflare_selectors = [
-                                    'mat-dialog-container:has-text("Verify Captcha")',
-                                    'app-cloudflare-dialog',
-                                    'text=Verify Captcha',
-                                    'mat-dialog-title:has-text("Verify Captcha")',
-                                    'mat-dialog-container[role="dialog"]'
-                                ]
-                                
-                                cloudflare_dialog_found = False
-                                for selector in cloudflare_selectors:
-                                    try:
-                                        element = page.locator(selector).first
-                                        if element.is_visible(timeout=3000):
-                                            logging.info("🔍 تم اكتشاف نافذة Cloudflare Captcha - انتظار 5 ثوانٍ ثم الضغط على Submit...")
-                                            cloudflare_dialog_found = True
-                                            break
-                                    except Exception:
-                                        continue
-                                
-                                if cloudflare_dialog_found:
-                                    # انتظار 5 ثوانٍ كما طلب المستخدم
-                                    page.wait_for_timeout(5000)
-                                    
-                                    # محاولة الضغط على زر Submit
-                                    submit_button_selectors = [
-                                        '/html/body/div[4]/div[2]/div/mat-dialog-container/div/div/app-cloudflare-dialog/div/mat-dialog-actions/div/button',
-                                        'mat-dialog-actions button:has-text("Submit")',
-                                        'button.mat-mdc-raised-button:has-text("Submit")',
-                                        'app-cloudflare-dialog button:has-text("Submit")',
-                                        'mat-dialog-container button.btn-brand-orange'
-                                    ]
-                                    
-                                    submit_clicked = False
-                                    for submit_selector in submit_button_selectors:
-                                        try:
-                                            submit_button = page.locator(submit_selector).first
-                                            if submit_button.is_visible(timeout=5000):
-                                                submit_button.click(timeout=10000)
-                                                logging.info("✅ تم الضغط على زر Submit في نافذة Cloudflare Captcha")
-                                                submit_clicked = True
-                                                page.wait_for_timeout(2000)  # انتظار بعد الضغط
-                                                break
-                                        except Exception:
-                                            continue
-                                    
-                                    if not submit_clicked:
-                                        logging.warning("⚠️ لم يتم العثور على زر Submit في نافذة Cloudflare Captcha")
-                            except Exception as cf_error:
-                                logging.debug(f"خطأ في التحقق من نافذة Cloudflare Captcha: {cf_error}")
+                                start_booking_button = page.get_by_role("button", name="Start New Booking", timeout=3000)
+                                if start_booking_button.is_visible():
+                                    # إذا كان الزر مرئياً، ننتظر قليلاً للتأكد من تحميل الصفحة
+                                    page.wait_for_timeout(1000)
+                            except Exception:
+                                # لا مشكلة إذا لم نجد الزر - قد نكون بالفعل على الصفحة الصحيحة
+                                pass
                             
                             # التحقق من رسالة "Permission Issue (429201)" قبل التحقق من الحجز
                             permission_issue_detected = False
@@ -1268,10 +808,6 @@ class VfsBot(ABC):
                             page.wait_for_timeout(check_interval * 1000)
                 else:
                     # التحقق مرة واحدة فقط (السلوك القديم)
-                    # تعريف current_email و current_profile للاستخدام في notify_appointment
-                    current_email = email_id  # email_id معرف في السطر 231
-                    current_profile = started_profile_id if started_profile_id else "N/A"
-                    
                     # التحقق من رسالة Permission Issue أولاً
                     permission_issue_detected = False
                     try:
@@ -1342,13 +878,7 @@ class VfsBot(ABC):
                             logging.info(
                                 f"\033[1;32mFound appointments on: {', '.join(dates)} \033[0m"
                             )
-                            # إرسال إشعار مع تفاصيل كاملة (profile_id و account_email)
-                            self.notify_appointment(
-                                appointment_params, 
-                                dates,
-                                profile_id=current_profile,
-                                account_email=current_email
-                            )
+                            self.notify_appointment(appointment_params, dates)
                             appointment_found = True
                         else:
                             logging.info(
@@ -1574,21 +1104,21 @@ class VfsBot(ABC):
 
     def _navigate_to_portal(self, page: playwright.sync_api.Page, vfs_url: str) -> None:
         logging.info("Loading VFS Global portal...")
-        page.goto(vfs_url, wait_until="domcontentloaded", timeout=50000)  # تقليل من 70000 إلى 50000
+        page.goto(vfs_url, wait_until="domcontentloaded", timeout=70000)
 
         logging.info("Waiting for security checks to finish...")
         try:
-            page.wait_for_selector("#loader", state="hidden", timeout=20000)  # تقليل من 30000 إلى 20000
+            page.wait_for_selector("#loader", state="hidden", timeout=30000)
         except Exception:
             logging.debug("Loader element not found or still visible after timeout.")
 
         try:
-            page.wait_for_selector("app-root", timeout=20000)  # تقليل من 30000 إلى 20000
-            page.wait_for_load_state("networkidle", timeout=30000)  # تقليل من 45000 إلى 30000
+            page.wait_for_selector("app-root", timeout=30000)
+            page.wait_for_load_state("networkidle", timeout=45000)
         except Exception as exc:
             logging.debug(f"Angular shell did not fully stabilize: {exc}")
 
-        human_pause = random.randint(800, 1500)  # تقليل من 1200-2200 إلى 800-1500
+        human_pause = random.randint(1200, 2200)
         page.wait_for_timeout(human_pause)
 
     def _connect_to_gpm(
@@ -1633,7 +1163,7 @@ class VfsBot(ABC):
             raise GpmClientError("Failed to create new GPM profile")
         
         # بدء البروفايل
-        max_retries = 1
+        max_retries = 3  # زيادة عدد المحاولات للتعامل مع أخطاء البروكسي
         
         for retry_attempt in range(max_retries):
             try:
@@ -1641,12 +1171,13 @@ class VfsBot(ABC):
                 logging.info(f"Starting profile {profile_id} via GPM API...")
                 
                 # حساب معاملات التصغير والموضع
-                win_scale = 0.6  # تصغير النافذة إلى النصف
+                import math
+                win_scale = 0.5  # تصغير النافذة إلى النصف
                 
                 # حساب موضع النافذة بناءً على رقم النافذة وعدد النوافذ
                 # افتراض أن حجم النافذة الكاملة هو 1920x1080 (بعد التصغير: 960x540)
-                base_width = 900  # نصف 1920
-                base_height = 800  # نصف 1080
+                base_width = 960  # نصف 1920
+                base_height = 540  # نصف 1080
                 
                 # حساب عدد الأعمدة والصفوف
                 cols = math.ceil(math.sqrt(total_windows))
@@ -1736,6 +1267,39 @@ class VfsBot(ABC):
                             f"3. Update the browser version\n"
                             f"4. Or change browser_version in config/gpm.ini to an available version"
                         )
+                    
+                    # معالجة خاصة لخطأ الاتصال بالبروكسي - إعادة المحاولة بدون بروكسي
+                    if "can not connect to proxy" in error_message.lower() or "cannot connect to proxy" in error_message.lower():
+                        logging.warning(f"⚠️ Proxy connection failed for profile {profile_id}. Removing proxy and retrying...")
+                        try:
+                            # تحديث البروفايل لإزالة البروكسي
+                            update_response = requests.put(
+                                f"{gpm_api_url}/api/v3/profiles/{profile_id}",
+                                json={"raw_proxy": ""},
+                                timeout=10,
+                            )
+                            if update_response.status_code == 200:
+                                update_data = update_response.json()
+                                if isinstance(update_data, dict) and update_data.get("success", False):
+                                    logging.info(f"✅ Successfully removed proxy from profile {profile_id}. Retrying to start profile...")
+                                    # إعادة المحاولة لبدء البروفايل بدون بروكسي
+                                    time.sleep(0.5)
+                                    # إعادة المحاولة من بداية الحلقة
+                                    continue
+                                else:
+                                    logging.warning(f"Failed to update profile {profile_id}: {update_data.get('message', 'Unknown error')}")
+                            else:
+                                logging.warning(f"Failed to update profile {profile_id}: HTTP {update_response.status_code}")
+                        except Exception as e:
+                            logging.warning(f"Failed to update profile proxy: {e}")
+                        
+                        # إذا فشل التحديث أو إعادة المحاولة، استمر في رفع الخطأ
+                        if retry_attempt < max_retries - 1:
+                            logging.info(f"Retrying to start profile without proxy (attempt {retry_attempt + 2}/{max_retries})...")
+                            time.sleep(1)
+                            continue
+                        else:
+                            raise GpmClientError(f"GPM API error: {error_message}")
                     
                     if error_message:
                         raise GpmClientError(f"GPM API error: {error_message}")
@@ -2293,9 +1857,9 @@ class VfsBot(ABC):
         # تفعيل البروكسي من الملف (إن وجد)
         raw_proxy = self._get_proxy_for_profile(gpm_section)
         if raw_proxy:
-            logging.info("Applying proxy to new GPM profile")
+            logging.info(f"✅ Applying proxy to new GPM profile: {raw_proxy[:50]}...")
         else:
-            logging.info("No proxy applied to GPM profile (file empty or invalid)")
+            logging.warning("⚠️ No proxy applied to GPM profile (file empty or invalid)")
         
         # الحصول على إصدار Chrome المتاح من GPM
         chrome_versions = self._get_available_chrome_versions(gpm_url)
@@ -2365,7 +1929,8 @@ class VfsBot(ABC):
                         if profile_id:
                             config_file = "config/gpm.ini"
                             if save_config_value(config_file, "gpm", "profile_id", profile_id):
-                                logging.info(f"✅ Successfully created and saved Chrome profile '{profile_name}' (ID: {profile_id}) with specified settings (no proxy)")
+                                proxy_status = "with proxy" if raw_proxy else "without proxy"
+                                logging.info(f"✅ Successfully created and saved Chrome profile '{profile_name}' (ID: {profile_id}) with specified settings ({proxy_status})")
                                 initialize_config()
                                 # تحديث gpm_section للاستخدام اللاحق
                                 gpm_section["profile_id"] = profile_id
@@ -2500,29 +2065,15 @@ class VfsBot(ABC):
         
         # التحقق من حالة "APPOINTMENTS_AVAILABLE" (مواعيد متاحة لكن بدون تواريخ محددة)
         if "APPOINTMENTS_AVAILABLE" in dates:
-            # التحقق من وجود رسالة خاصة عن نموذج "Your Details"
-            your_details_found = any("Your Details" in str(date) for date in dates)
-            if your_details_found:
-                message = (
-                    f"🎉🎉🎉 موعد متاح فعلاً! 🎉🎉🎉\n\n"
-                    f"✅ تم اكتشاف نموذج 'Your Details' - موعد متاح للتسجيل!\n\n"
-                    f"⏰ الوقت: {current_time}\n"
-                    f"📅 الحالة: نموذج التسجيل ظهر - يمكنك المتابعة الآن!\n"
-                    f"🌍 المعاملات: {', '.join(appointment_params.values())}\n"
-                    f"👤 الحساب: {account_email}\n"
-                    f"🆔 البروفايل: {profile_id}\n\n"
-                    f"⚠️ مهم: يرجى تسجيل الدخول إلى الموقع فوراً لإكمال الحجز!"
-                )
-            else:
-                message = (
-                    f"✅ مواعيد متاحة!\n\n"
-                    f"⏰ الوقت: {current_time}\n"
-                    f"📅 التواريخ: {', '.join(dates)}\n"
-                    f"🌍 المعاملات: {', '.join(appointment_params.values())}\n"
-                    f"👤 الحساب: {account_email}\n"
-                    f"🆔 البروفايل: {profile_id}\n\n"
-                    f"تم تغيير رسالة 'لا توجد مواعيد' - Appointments available!"
-                )
+            message = (
+                f"✅ مواعيد متاحة!\n\n"
+                f"⏰ الوقت: {current_time}\n"
+                f"📅 التواريخ: {', '.join(dates)}\n"
+                f"🌍 المعاملات: {', '.join(appointment_params.values())}\n"
+                f"👤 الحساب: {account_email}\n"
+                f"🆔 البروفايل: {profile_id}\n\n"
+                f"تم تغيير رسالة 'لا توجد مواعيد' - Appointments available!"
+            )
         else:
             message = (
                 f"🎉 تم العثور على موعد متاح!\n\n"
@@ -2654,42 +2205,60 @@ class VfsBot(ABC):
                 proxy_uri = f"{scheme}://{user_pass}{host}:{port}"
                 return {"http": proxy_uri, "https": proxy_uri}
             
-            fast_candidate = None
-            best_latency = 10.0
-            max_checks = min(5, len(proxies_list))
+            # اختيار بروكسي عشوائي من القائمة (بدون اختبار طويل - GPM سيتحقق منه)
+            # اختبار سريع فقط للتحقق من الصيغة
+            import random
+            random.shuffle(proxies_list)
             
-            for proxy in proxies_list[:max_checks]:
-                formatted_proxy = format_proxy_for_gpm(proxy)
-                if not validate_proxy_format(formatted_proxy):
-                    logging.warning(f"⚠️ Invalid proxy format from file: {proxy[:50]}... Skipping.")
-                    continue
-                
-                req_proxy = to_requests_proxy(formatted_proxy)
-                if not req_proxy:
-                    # قبول الأنواع الخاصة مباشرة
-                    fast_candidate = formatted_proxy
-                    break
-                
+            # محاولة العثور على بروكسي صحيح الصيغة بسرعة
+            max_quick_checks = min(5, len(proxies_list))  # فحص سريع لـ 5 بروكسيات فقط
+            
+            for proxy in proxies_list[:max_quick_checks]:
                 try:
-                    resp = requests.get(
-                        "https://www.google.com/generate_204",
-                        proxies=req_proxy,
-                        timeout=3,
-                    )
-                    latency = resp.elapsed.total_seconds()
-                    if resp.status_code in (200, 204) and latency < best_latency:
-                        best_latency = latency
-                        fast_candidate = formatted_proxy
-                        if latency <= 1.2:
-                            break  # سريع بما فيه الكفاية
+                    formatted_proxy = format_proxy_for_gpm(proxy)
+                    
+                    # التحقق من صحة الصيغة فقط (بدون اختبار الاتصال - يوفر الوقت)
+                    if validate_proxy_format(formatted_proxy):
+                        # للأنواع الخاصة (tm://, tin://, etc.)، استخدمها مباشرة
+                        if formatted_proxy.startswith(("tm://", "tin://", "tinsoft://")):
+                            logging.info(f"✅ Using special proxy type: {formatted_proxy[:50]}...")
+                            return formatted_proxy
+                        
+                        # للبروكسيات العادية، اختبار سريع جداً (1 ثانية فقط)
+                        req_proxy = to_requests_proxy(formatted_proxy)
+                        if req_proxy:
+                            try:
+                                # اختبار سريع جداً على موقع واحد فقط
+                                resp = requests.get(
+                                    "https://www.google.com/generate_204",
+                                    proxies=req_proxy,
+                                    timeout=1,  # timeout قصير جداً للسرعة
+                                )
+                                if resp.status_code in (200, 204):
+                                    logging.info(f"✅ Selected proxy (quick test passed): {formatted_proxy[:50]}...")
+                                    return formatted_proxy
+                            except Exception:
+                                # البروكسي فشل في الاختبار السريع، جرب التالي
+                                continue
+                        else:
+                            # البروكسي بصيغة صحيحة لكن لا يمكن اختباره، استخدمه
+                            logging.info(f"✅ Selected proxy (format valid): {formatted_proxy[:50]}...")
+                            return formatted_proxy
                 except Exception:
                     continue
             
-            if fast_candidate:
-                logging.info(f"Using proxy from file (latency≈{best_latency:.2f}s): {str(fast_candidate)[:30]}...")
-                return fast_candidate
-            else:
-                logging.warning("⚠️ No fast/valid proxy found, continuing without proxy.")
+            # إذا لم نجد بروكسي يعمل، استخدم أول بروكسي صحيح الصيغة بدون اختبار
+            for proxy in proxies_list:
+                try:
+                    formatted_proxy = format_proxy_for_gpm(proxy)
+                    if validate_proxy_format(formatted_proxy):
+                        logging.warning(f"⚠️ Using proxy without connection test (format valid): {formatted_proxy[:50]}...")
+                        logging.warning(f"⚠️ If proxy fails, profile will be created without proxy automatically.")
+                        return formatted_proxy
+                except Exception:
+                    continue
+            
+            logging.warning(f"⚠️ No valid proxy format found. Profiles will be created without proxy.")
         
         # إذا لم يوجد بروكسي في الملف، إرجاع سلسلة فارغة
         return ""
@@ -2850,104 +2419,10 @@ class VfsBot(ABC):
         try:
             from utils.account_manager import save_account, get_unused_account
             from utils.email_reader import get_activation_link_from_email
-            from utils.config_reader import get_config_value, initialize_config
             
-            # تهيئة الإعدادات
-            initialize_config()
-            
-            # قراءة إعدادات إنشاء الإيميل
-            email_generation_mode = get_config_value("email-generation", "email_generation_mode", "random").lower()
-            fixed_email_base = get_config_value("email-generation", "fixed_email_base", "")
-            email_domain_from_config = get_config_value("email-generation", "email_domain", email_domain)
-            
-            # استخدام email_domain من الإعدادات إذا كان متوفراً
-            if email_domain_from_config and email_domain_from_config != email_domain:
-                email_domain = email_domain_from_config
-            
-            # إنشاء الإيميل بناءً على الوضع المحدد
-            if email_generation_mode == "fixed" and fixed_email_base:
-                # استخدام إيميل ثابت مع إضافة نقطة بناءً على عدد الأحرف
-                # وإضافة نص عشوائي لضمان أن الإيميل فريد في كل مرة
-                from utils.account_manager import get_account_by_email
-                
-                max_attempts = 10  # محاولات قصوى لإنشاء إيميل فريد
-                email = None
-                
-                for attempt in range(max_attempts):
-                    # حساب عدد الأحرف قبل @
-                    if "@" in fixed_email_base:
-                        local_part, domain_part = fixed_email_base.split("@", 1)
-                        # إضافة نص عشوائي قصير (3-4 أحرف) في نهاية الجزء المحلي لضمان التفرد
-                        random_suffix = ''.join(random.choices(string.ascii_lowercase + string.digits, k=4))
-                        
-                        # حساب عدد النقاط المطلوبة بناءً على طول الجزء المحلي
-                        num_chars = len(local_part)
-                        if num_chars > 1:
-                            # حساب عدد النقاط: نقطة واحدة لكل حرفين تقريباً
-                            num_dots = max(1, num_chars // 2)  # على الأقل نقطة واحدة إذا كان هناك أكثر من حرفين
-                            
-                            # إضافة النقاط بشكل عشوائي في مواضع مختلفة
-                            local_chars = list(local_part)
-                            # إنشاء قائمة بمواضع محتملة للنقاط (ولكن ليس في البداية أو النهاية)
-                            possible_dot_positions = [i for i in range(1, len(local_chars) - 1)]
-                            
-                            # اختيار مواضع عشوائية للنقاط
-                            if len(possible_dot_positions) > 0:
-                                num_dots_to_add = min(num_dots, len(possible_dot_positions))
-                                selected_positions = random.sample(possible_dot_positions, num_dots_to_add)
-                                selected_positions.sort(reverse=True)  # ترتيب عكسي لإدراج النقاط من النهاية للبداية
-                                
-                                # إضافة النقاط في المواضع المختارة
-                                for pos in selected_positions:
-                                    local_chars.insert(pos, '.')
-                            
-                            local_part_with_dots = ''.join(local_chars)
-                            # التأكد من عدم وجود نقطة في البداية أو النهاية
-                            local_part_with_dots = local_part_with_dots.strip('.')
-                            # التأكد من عدم وجود نقطة قبل @ مباشرة
-                            if local_part_with_dots.endswith('.'):
-                                local_part_with_dots = local_part_with_dots[:-1]
-                            
-                            # إضافة النص العشوائي قبل @ مباشرة
-                            email = f"{local_part_with_dots}.{random_suffix}@{domain_part}"
-                        else:
-                            # إذا كان الجزء المحلي قصيراً جداً، نضيف النص العشوائي فقط
-                            email = f"{local_part}.{random_suffix}@{domain_part}"
-                    else:
-                        # إذا لم يكن هناك @، نستخدم الإيميل كما هو مع إضافة نص عشوائي
-                        random_suffix = ''.join(random.choices(string.ascii_lowercase + string.digits, k=4))
-                        email = f"{fixed_email_base}.{random_suffix}"
-                    
-                    # التحقق من أن الإيميل غير مستخدم مسبقاً
-                    existing_account = get_account_by_email(email)
-                    if not existing_account:
-                        # الإيميل فريد، يمكن استخدامه
-                        logging.info(f"📧 استخدام إيميل ثابت فريد مع نقاط: {email}")
-                        break
-                    else:
-                        # الإيميل مستخدم مسبقاً، محاولة أخرى
-                        logging.debug(f"⚠️ الإيميل {email} مستخدم مسبقاً، محاولة أخرى...")
-                        if attempt == max_attempts - 1:
-                            # إذا فشلت جميع المحاولات، نستخدم إيميل عشوائي كبديل
-                            logging.warning(f"⚠️ فشل إنشاء إيميل فريد بعد {max_attempts} محاولات، استخدام إيميل عشوائي كبديل")
-                            random_name = ''.join(random.choices(string.ascii_lowercase, k=8))
-                            email = f"{random_name}{email_domain}"
-                            logging.info(f"📧 استخدام إيميل عشوائي كبديل: {email}")
-                
-                # إذا لم يتم إنشاء إيميل بعد جميع المحاولات، نستخدم الإيميل الأساسي مع نص عشوائي
-                if not email:
-                    random_suffix = ''.join(random.choices(string.ascii_lowercase + string.digits, k=4))
-                    if "@" in fixed_email_base:
-                        local_part, domain_part = fixed_email_base.split("@", 1)
-                        email = f"{local_part}.{random_suffix}@{domain_part}"
-                    else:
-                        email = f"{fixed_email_base}.{random_suffix}"
-                    logging.info(f"📧 استخدام إيميل ثابت مع نص عشوائي: {email}")
-            else:
-                # إنشاء إيميل عشوائي (السلوك الافتراضي)
-                random_name = ''.join(random.choices(string.ascii_lowercase, k=8))
-                email = f"{random_name}{email_domain}"
-                logging.info(f"📧 استخدام إيميل عشوائي: {email}")
+            # دائماً إنشاء بيانات جديدة وعدم استخدام أي حساب محفوظ لتجنب كلمات مرور ثابتة
+            random_name = ''.join(random.choices(string.ascii_lowercase, k=8))
+            email = f"{random_name}{email_domain}"
             
             # Password ثابت حسب طلب المستخدم (مع تحقق السياسة)
             FIXED_PASSWORD = "SoFa100200@@"
@@ -3673,188 +3148,40 @@ class VfsBot(ABC):
                     logging.debug(f"Register button is disabled, waiting... (attempt {attempt+1}/{max_wait_attempts})")
                     page.wait_for_timeout(2000)
             else:
-                logging.warning("Register button remained disabled, retyping password and confirm password...")
-                
-                # إعادة كتابة كلمة المرور وتأكيد كلمة المرور
-                try:
-                    # إعادة كتابة كلمة المرور
-                    if password_input and password_input.is_visible():
-                        password_input.click()
-                        password_input.clear()
-                        page.wait_for_timeout(300)
-                        logging.info("Retyping password character by character...")
-                        for char in password:
-                            password_input.type(char, delay=random.uniform(50, 150))
-                        page.wait_for_timeout(300)
-                        logging.info("✅ Password retyped successfully")
-                    else:
-                        # محاولة إيجاد حقل كلمة المرور مرة أخرى
-                        password_selectors = [
-                            'input[formcontrolname="password"]',
-                            'input[type="password"]',
-                            'input[name="password"]',
-                            'input[id*="password" i]'
-                        ]
-                        for selector in password_selectors:
-                            try:
-                                pwd_field = page.locator(selector).first
-                                if pwd_field.is_visible(timeout=3000):
-                                    pwd_field.click()
-                                    pwd_field.clear()
-                                    page.wait_for_timeout(300)
-                                    logging.info("Retyping password character by character...")
-                                    for char in password:
-                                        pwd_field.type(char, delay=random.uniform(50, 150))
-                                    page.wait_for_timeout(300)
-                                    logging.info("✅ Password retyped successfully")
-                                    break
-                            except Exception:
-                                continue
-                    
-                    # إعادة كتابة تأكيد كلمة المرور
-                    if confirm_password_input and confirm_password_input.is_visible():
-                        confirm_password_input.click()
-                        confirm_password_input.clear()
-                        page.wait_for_timeout(300)
-                        logging.info("Retyping confirm password character by character...")
-                        for char in password:
-                            confirm_password_input.type(char, delay=random.uniform(50, 150))
-                        page.wait_for_timeout(500)
-                        logging.info("✅ Confirm password retyped successfully")
-                    else:
-                        # محاولة إيجاد حقل تأكيد كلمة المرور مرة أخرى
-                        confirm_password_selectors = [
-                            'input[formcontrolname="confirmPassword"]',
-                            'input[formcontrolname="confirm_password"]',
-                            'input[name="confirmPassword"]',
-                            'input[name="confirm_password"]',
-                            'input[id*="confirm" i]'
-                        ]
-                        for selector in confirm_password_selectors:
-                            try:
-                                confirm_pwd_field = page.locator(selector).first
-                                if confirm_pwd_field.is_visible(timeout=3000):
-                                    confirm_pwd_field.click()
-                                    confirm_pwd_field.clear()
-                                    page.wait_for_timeout(300)
-                                    logging.info("Retyping confirm password character by character...")
-                                    for char in password:
-                                        confirm_pwd_field.type(char, delay=random.uniform(50, 150))
-                                    page.wait_for_timeout(500)
-                                    logging.info("✅ Confirm password retyped successfully")
-                                    break
-                            except Exception:
-                                continue
-                    
-                    # انتظار قليل بعد إعادة الكتابة
-                    page.wait_for_timeout(1000)
-                    
-                    # محاولة النقر على زر التسجيل مرة أخرى
-                    if register_button.is_enabled():
-                        register_button.click()
-                        logging.info("✅ Registration form submitted after retyping passwords")
-                    else:
-                        logging.warning("Register button still disabled after retyping, clicking anyway...")
-                        register_button.click()
-                except Exception as retype_error:
-                    logging.warning(f"Error retyping passwords: {retype_error}, clicking register button anyway...")
-                    register_button.click()
+                logging.warning("Register button remained disabled, clicking anyway...")
+                register_button.click()
             
             # التحقق من رسالة تطابق كلمة المرور وإعادة المحاولة عند الحاجة
-            # إضافة حلقة للتحقق من رسالة الخطأ وإعادة المحاولة حتى 3 مرات
-            max_password_retry = 3
-            password_retry_count = 0
-            
-            while password_retry_count < max_password_retry:
+            try:
+                error_selector = 'text=The password and confirm password do not match'
+                error_visible = False
                 try:
-                    # التحقق من رسالة الخطأ بعد النقر على زر التسجيل
-                    page.wait_for_timeout(1500)  # انتظار قليل لظهور رسالة الخطأ إن وجدت
-                    
-                    error_selectors = [
-                        'text=The password and confirm password do not match',
-                        '#errorConfirmPassword',
-                        '.errorMessage:has-text("password and confirm password do not match")',
-                        'div.errorMessage.c-brand-error:has-text("password and confirm password")',
-                        'div[id="errorConfirmPassword"]',
-                    ]
-                    
+                    page.locator(error_selector).first.wait_for(state="visible", timeout=5000)
+                    error_visible = True
+                except Exception:
                     error_visible = False
-                    for error_selector in error_selectors:
-                        try:
-                            error_element = page.locator(error_selector).first
-                            if error_element.is_visible(timeout=3000):
-                                logging.warning(f"⚠️ Password mismatch error detected: {error_selector}")
-                                error_visible = True
-                                break
-                        except Exception:
-                            continue
+                
+                if error_visible:
+                    logging.warning("Password mismatch error detected. Retyping passwords and resubmitting.")
+                    # إعادة تعبئة كلمة المرور والتأكيد
+                    if password_input and password_input.is_visible():
+                        password_input.fill("")
+                        page.wait_for_timeout(200)
+                        password_input.fill(password)
+                    if confirm_password_input and confirm_password_input.is_visible():
+                        confirm_password_input.fill("")
+                        page.wait_for_timeout(200)
+                        confirm_password_input.fill(password)
                     
-                    if error_visible:
-                        password_retry_count += 1
-                        logging.warning(f"🔄 Password mismatch error detected (attempt {password_retry_count}/{max_password_retry}). Retyping passwords and resubmitting...")
-                        
-                        # إعادة كتابة كلمة المرور والتأكيد بشكل صحيح
-                        if password_input and password_input.is_visible():
-                            password_input.click()
-                            password_input.clear()
-                            page.wait_for_timeout(300)
-                            # كتابة كلمة المرور حرفاً بحرف
-                            logging.info("Retyping password character by character...")
-                            for char in password:
-                                password_input.type(char, delay=random.uniform(50, 150))
-                            page.wait_for_timeout(300)
-                        
-                        if confirm_password_input and confirm_password_input.is_visible():
-                            confirm_password_input.click()
-                            confirm_password_input.clear()
-                            page.wait_for_timeout(300)
-                            # كتابة كلمة المرور التأكيد حرفاً بحرف
-                            logging.info("Retyping confirm password character by character...")
-                            for char in password:
-                                confirm_password_input.type(char, delay=random.uniform(50, 150))
-                            page.wait_for_timeout(500)
-                        
-                        # إعادة النقر على زر التسجيل
-                        try:
-                            register_button = page.locator('button[type="submit"]').first
-                            if register_button.is_visible():
-                                register_button.click()
-                                logging.info(f"✅ Resubmitted registration after password mismatch (attempt {password_retry_count}).")
-                                page.wait_for_timeout(2000)  # انتظار بعد إعادة الإرسال
-                                
-                                # التحقق مرة أخرى من رسالة الخطأ بعد إعادة الإرسال
-                                page.wait_for_timeout(1500)
-                                error_still_visible = False
-                                for error_selector in error_selectors:
-                                    try:
-                                        error_element = page.locator(error_selector).first
-                                        if error_element.is_visible(timeout=2000):
-                                            error_still_visible = True
-                                            logging.warning(f"⚠️ Password mismatch error still present after retry {password_retry_count}.")
-                                            break
-                                    except Exception:
-                                        continue
-                                
-                                # إذا لم تظهر رسالة الخطأ، نجحت العملية
-                                if not error_still_visible:
-                                    logging.info("✅ Password mismatch resolved! Registration should proceed.")
-                                    break
-                                else:
-                                    # إذا كانت هذه آخر محاولة، تسجيل تحذير
-                                    if password_retry_count >= max_password_retry:
-                                        logging.error(f"❌ Password mismatch error persists after {max_password_retry} attempts.")
-                                        break
-                        except Exception as e:
-                            logging.warning(f"⚠️ Could not resubmit after password mismatch: {e}")
-                            break
-                    else:
-                        # لا توجد رسالة خطأ، نجحت العملية
-                        logging.info("✅ No password mismatch error detected. Registration should proceed.")
-                        break
-                        
-                except Exception as e:
-                    logging.debug(f"Password mismatch handling error: {e}")
-                    break
+                    page.wait_for_timeout(500)
+                    # إعادة النقر على التسجيل
+                    try:
+                        register_button.click()
+                        logging.info("Resubmitted registration after password mismatch.")
+                    except Exception as e:
+                        logging.warning(f"Could not resubmit after password mismatch: {e}")
+            except Exception as e:
+                logging.debug(f"Password mismatch handling skipped: {e}")
             
             # انتظار رسالة النجاح
             logging.info("Waiting for registration success message...")
