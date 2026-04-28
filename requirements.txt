@@ -1,7 +1,7 @@
 playwright>=1.43.0
 playwright-stealth>=1.0.6
 selenium>=4.15.0
-twilio>=9.0.4
+twilio>=9.10.5
 tqdm>=4.66.2
 requests>=2.32.0
 
